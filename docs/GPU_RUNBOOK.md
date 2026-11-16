@@ -52,6 +52,38 @@ scripts/gpu_setup.sh stack            # 환경, 대회 데이터, core 입력, �
 scripts/gpu_setup.sh images gram      # E2 이미지 arm·E3, E4를 돌릴 때 추가
 ```
 
+### 기존 환경에서 E1 시작
+
+런처는 활성 Conda가 아니라 저장소의 `.venv/bin/python`을 사용한다. 이 환경에
+`requirements-gpu.txt`가 설치되어 있고 core 입력 4개의 해시가 검증되었다면 환경 설치를 반복할 필요 없다.
+E1에는 `images`, `gram`, `stack` 입력이 필요 없다.
+
+대회 데이터가 없다면 먼저 Kaggle 대회 페이지에서 참가·규칙 동의를 완료한다.
+[API 설정](https://www.kaggle.com/settings/api)에서 발급한 토큰은 채팅이나 명령행에 쓰지 말고
+아래 로그인 프롬프트에 입력한다.
+
+```sh
+.venv/bin/python -c 'import kagglehub; kagglehub.login(); print(kagglehub.competition_download("ssu-data-science-amazon-top-k-recommendation"))'
+```
+
+저장소 루트에서 실행한다. 검증 실패 시 학습을 시작하지 않으며, 성공하면 터미널 연결이 끊겨도 계속 학습한다.
+RTX 4090 한 장·CPU 32스레드에서는 seed 5개, 프로세스당 CPU 4스레드로 시작한다.
+
+```sh
+mkdir -p runs/gpu_ladder/logs
+if .venv/bin/python -m src.gpu.inputs verify --group core &&
+   .venv/bin/python -m src.gpu.worlds verify; then
+  nohup env CUDA_VISIBLE_DEVICES=0 THREADS=4 SEEDS="0 1 2 3 4" scripts/gpu_run.sh e1 \
+    > runs/gpu_ladder/logs/e1.log 2>&1 < /dev/null &
+  echo "E1 PID: $!"
+fi
+```
+
+진행 로그: `tail -F runs/gpu_ladder/logs/gpu_noid_s5_seed0.log runs/gpu_ladder/logs/gpu_mi4_s5_seed0.log`.
+MI4 로그는 NoID 학습이 끝난 뒤 생성된다. 전체 실행 오류·최종 보고서는 `runs/gpu_ladder/logs/e1.log`에 남는다.
+이 명령은 expert 학습만 한다. 이후 재랭커 검증·제출 CSV 생성에는 완성된
+`src/gpu/stack.lock.json`과 `stack` Release 입력이 별도로 필요하다.
+
 `gpu_setup.sh`는 다음을 확인하고 실패하면 멈춘다. 다시 실행하면 끝난 부분은 건너뛴다.
 
 - `src.gpu.worlds verify`: 세계 7개(g1, g2, g3, s0, s1, s2, test)의 분할이 Mac과 비트 단위로 같은지.
