@@ -1,0 +1,34 @@
+# environments / caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+
+# competition data and anything derived from it (never commit: Kaggle rules + size)
+data/*
+!data/kaggle_data_download.py
+submissions/
+bundles/
+
+# binary artifacts; keep the small written reports
+artifacts/*
+!artifacts/*.md
+!artifacts/submission-results.json
+
+# run caches (168GB locally); keep reports and the ad-hoc scripts that are part of provenance
+runs/**/*
+!runs/**/
+!runs/**/*.md
+!runs/**/*.sh
+!runs/**/*.py
+runs/**/__pycache__/
+runs/**/vendor/
+runs/gpu_ladder/
+
+# local agent tooling
+.agents/
+.claude/
+.aris/
+.omo/

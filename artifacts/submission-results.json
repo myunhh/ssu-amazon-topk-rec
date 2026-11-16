@@ -1,0 +1,1043 @@
+{
+ "competition": "ssu-data-science-amazon-top-k-recommendation",
+ "scoreSource": "https://www.kaggle.com/competitions/ssu-data-science-amazon-top-k-recommendation/submissions",
+ "scoreObservedAt": "2026-11-13 (26–33 user-reported)",
+ "scoreType": "Public Score",
+ "observation": "Read-only signed-in Kaggle Submissions UI: ten completed entries observed; unobserved files retain null. Leaderboard showed m_yunhh rank 1, score 0.07220, 10 entries, and states it uses all test data.",
+ "generationProvenance": {
+  "session": "01a1b0ee-2cb5-7e14-8577-dc37f0d96c12",
+  "description": "Original generation tool calls and completed background outputs; source code and checkpoint summaries cross-checked.",
+  "seedValidation": {
+   "timestamp": "2026-11-06T16:35:01.101Z",
+   "attention3Recall20": 0.05016103778100484,
+   "easeAttention3Recall20": 0.05386044474010855,
+   "easeAttention3Ndcg20": 0.036221039794186526
+  },
+  "sessions": [
+   "01a1b0ee-2cb5-7e14-8577-dc37f0d96c12",
+   "01a1b479-8586-7edb-961a-03de887cb9cb",
+   "01a1b5ae-b7ef-78a3-9e8c-cd7ec1a59a68"
+  ]
+ },
+ "submissions": [
+  {
+   "id": "01",
+   "file": "01_ensemble3_ease500_lgcn_attnmeta.csv",
+   "title": "EASE + LightGCN + 메타 Attention",
+   "short": "3개 모델 앙상블",
+   "publicScore": 0.05688,
+   "localScore": 0.052924933524238084,
+   "localLabel": "랜덤 10% · 3개 모델",
+   "weights": [
+    0.25,
+    0.5,
+    1
+   ],
+   "sources": [
+    "runs/ensemble_val.log",
+    "runs/attn_meta/summary.json",
+    "runs/attn_meta_full/summary.json",
+    "runs/lgcn_full/summary.json",
+    "src/ensemble.py"
+   ],
+   "intro": "상품 간 공동 이용, 사용자·상품 그래프, 상품 메타정보를 읽는 Attention을 결합한 첫 앙상블입니다.",
+   "method": "서로 다른 구조가 계산한 점수를 사용자별 미관측 상품 안에서 z-score로 표준화한 뒤 더합니다. 동일한 상품을 서로 다른 관점에서 평가하도록 만든 구성입니다.",
+   "formula": "최종 점수 = 0.25 × z(EASE) + 0.50 × z(LightGCN) + 1.00 × z(Attention)",
+   "steps": [
+    [
+     "EASE · 상품 간 관계",
+     "0/1 이력 행렬의 XᵀX에 규제를 더해 상품 간 가중치를 직접 계산합니다. λ=500."
+    ],
+    [
+     "LightGCN · 그래프 전파",
+     "사용자·상품 연결에서 이웃 정보를 3층 전달합니다. 64차원 표현, BPR 순위 손실로 학습합니다."
+    ],
+    [
+     "Attention · 이력과 메타",
+     "상품·평점에 텍스트·범주 특징을 더해 2층 Transformer로 취향을 요약합니다."
+    ]
+   ],
+   "settings": [
+    [
+     "EASE 규제",
+     "λ = 500"
+    ],
+    [
+     "LightGCN",
+     "64차원 · 3층"
+    ],
+    [
+     "Attention",
+     "128차원 · 2층 · 4 heads"
+    ],
+    [
+     "전체 재학습",
+     "LightGCN 50 / Attention 6 epoch"
+    ],
+    [
+     "메타정보",
+     "텍스트 384차원 + 범주 토큰"
+    ],
+    [
+     "Attention seed",
+     "0 · 1개 모델"
+    ]
+   ],
+   "interpretation": "로컬 랜덤 10% 검증에서 가장 높았던 초기 구성이며, 실제 Public Score도 확인됐습니다. 다만 현재 제출 중 최고는 14번입니다. 로컬 0.05292와 Public 0.05688은 서로 다른 정답 집합에서 얻은 값입니다.",
+   "extra": "LightGCN은 평점 크기나 텍스트를 사용하지 않고 연결 여부만 사용합니다. 현재 구현의 BPR 비교 상품은 전체 상품에서 균등 추출하며, 기존 연결인지 별도로 거르지 않습니다."
+  },
+  {
+   "id": "02",
+   "file": "02_ease500_single.csv",
+   "title": "EASE 단일 모델",
+   "short": "시간 가중치 없는 EASE",
+   "publicScore": 0.05072,
+   "localScore": 0.047470512033817414,
+   "localLabel": "랜덤 10% · 단일 모델",
+   "weights": [
+    1
+   ],
+   "sources": [
+    "src/models/ease.py",
+    "runs/baselines.log",
+    "src/predict.py"
+   ],
+   "intro": "사용자들이 함께 이용한 상품의 관계만으로 추천하는 선형 협업 필터링 기준선입니다.",
+   "method": "사용자×상품 행렬 X에서 이력이 있으면 1, 없으면 0을 넣습니다. P=(XᵀX+λI)⁻¹를 계산하고, Bᵢⱼ=−Pᵢⱼ/Pⱼⱼ로 상품 간 가중치를 만듭니다. 자기 자신을 복사하지 못하도록 B의 대각 성분은 0으로 둡니다.",
+   "formula": "전체 추천 점수 = 이력 행렬 X × 상품 간 가중치 B",
+   "steps": [
+    [
+     "0/1 상호작용 행렬",
+     "평점·상품 텍스트·이미지 없이 관측 여부만 사용합니다."
+    ],
+    [
+     "규제된 역행렬 계산",
+     "Cholesky 기반 행렬 계산으로 B를 구합니다. 여러 epoch를 돌리는 신경망이 아닙니다."
+    ],
+    [
+     "기존 상품 제외 후 Top-20",
+     "X×B로 점수를 만들고 이미 이용한 상품은 최종 추천에서 제외합니다."
+    ]
+   ],
+   "settings": [
+    [
+     "선택한 규제",
+     "λ = 500"
+    ],
+    [
+     "원래 탐색한 λ",
+     "200 / 500 / 1000 / 3000"
+    ],
+    [
+     "상품 간 행렬",
+     "19,547 × 19,547"
+    ],
+    [
+     "시간 가중치",
+     "없음 · 모든 이력 값 1"
+    ],
+    [
+     "입력",
+     "상품 ID 관측 여부"
+    ],
+    [
+     "최적화 방식",
+     "닫힌 형태의 행렬 해법"
+    ]
+   ],
+   "interpretation": "Public 0.05072는 시간 가중치 실험의 비교 기준입니다. 최근 상품에 더 무게를 준 03번과 오래된 상품에 더 무게를 준 06번은 이번 Public 평가에서 이 기준보다 낮았습니다.",
+   "extra": "λ는 상품 간 관계를 지나치게 강하게 학습하지 않도록 조절하는 규제 강도입니다. 작은 λ가 항상 좋은 것은 아니므로 같은 분할에서 비교했습니다."
+  },
+  {
+   "id": "03",
+   "file": "03_ease1000_recency0.9.csv",
+   "title": "EASE + 최근 이력 가중치",
+   "short": "최근 상품을 더 크게 반영",
+   "publicScore": 0.04486,
+   "localScore": 0.035420199086506086,
+   "localLabel": "최근 20% · 시간순 검증",
+   "weights": [
+    1
+   ],
+   "sources": [
+    "src/data.py",
+    "src/predict.py",
+    "runs/ease_recency20.log"
+   ],
+   "intro": "최근에 이용한 상품이 앞으로의 관심을 더 잘 나타낼 것이라는 가정을 적용한 EASE입니다.",
+   "method": "EASE는 기본 0/1 행렬로 먼저 학습합니다. 추론할 때만 사용자 이력의 값을 0.9ʳ로 바꿉니다. r은 가장 최근 상품에서부터 센 순번이며, 실제 경과 일수가 아닙니다.",
+   "formula": "최근 → 과거 순서의 이력 가중치: 1.00, 0.90, 0.81, 0.729, …",
+   "steps": [
+    [
+     "EASE를 먼저 학습",
+     "λ=1000, 기본 0/1 상호작용 행렬로 B를 계산합니다."
+    ],
+    [
+     "추론 이력을 시간순 가중",
+     "가장 최근 이력의 r=0. 한 단계 오래될 때마다 0.9를 곱합니다."
+    ],
+    [
+     "가중 이력 × B",
+     "최근 이력의 기여가 더 큰 추천 점수를 만듭니다."
+    ]
+   ],
+   "settings": [
+    [
+     "EASE 규제",
+     "λ = 1000"
+    ],
+    [
+     "시간 계수",
+     "decay = 0.90"
+    ],
+    [
+     "적용 위치",
+     "추론 이력 · 학습 후"
+    ],
+    [
+     "시간 기준",
+     "사용자 안의 순번"
+    ],
+    [
+     "선택 기준",
+     "최근 20% 검증"
+    ],
+    [
+     "로컬 비교 기준",
+     "같은 분할의 EASE500 = 0.03339"
+    ]
+   ],
+   "interpretation": "최근 20%를 숨기는 로컬 검증에서는 시간 가중치 없는 EASE500보다 높았지만, 실제 Public에서는 02번보다 낮았습니다. 최근성 가정이 이번 제출 성능을 개선하지 못한 결과이며, 이것만으로 실제 test 분할 방식을 확정할 수는 없습니다.",
+   "extra": "03번은 λ와 시간 가중치가 함께 바뀌었습니다. Public 차이를 시간 가중치 하나의 효과로 완전히 분리해서 해석하지 않습니다."
+  },
+  {
+   "id": "04",
+   "file": "04_temporal_ease1000r0.9_attnpos3seed.csv",
+   "title": "시간 가중 EASE + 위치 Attention 3-seed",
+   "short": "최근성 표현과 seed 평균",
+   "publicScore": null,
+   "localScore": 0.04127759343842029,
+   "localLabel": "최근 20% · 1 seed 조합 참고",
+   "weights": [
+    0.25,
+    0.666667,
+    0.666667,
+    0.666667
+   ],
+   "sources": [
+    "runs/ens_temporal20.log",
+    "runs/a20_pos_temporal/summary.json",
+    "runs/apos_full_s0/summary.json",
+    "src/models/attention_rec.py"
+   ],
+   "intro": "최근 이력에 가중치를 주는 EASE에, 이력의 상대적 위치를 읽는 Attention 3개를 결합한 후보입니다.",
+   "method": "Attention 입력을 시간순으로 유지하고 가장 최근 상품으로부터의 거리 순번에 위치 임베딩을 더합니다. 학습 시 절반의 사용자에서는 마지막 상품들을 복원 정답으로 삼고, 나머지는 랜덤으로 가립니다. 양방향 Transformer 구조는 유지합니다.",
+   "formula": "점수 = 0.25 × z(EASE1000, decay 0.9) + Σₛ 0.666667 × z(위치 Attentionₛ)",
+   "steps": [
+    [
+     "최근성 특징 추가",
+     "상품·평점·텍스트·범주 벡터에 최근성 위치 임베딩을 더합니다."
+    ],
+    [
+     "시간순 마스킹",
+     "chrono=true, last_frac=0.5. 입력 순서를 유지하고 최근 상품 복원도 섞습니다."
+    ],
+    [
+     "3 seed 결합",
+     "seed 0·1·2를 각각 전체 데이터로 4 epoch 학습하고 점수를 결합했습니다."
+    ]
+   ],
+   "settings": [
+    [
+     "EASE",
+     "λ=1000 · decay=0.90"
+    ],
+    [
+     "위치 표현",
+     "pos = recency"
+    ],
+    [
+     "학습 정답 구성",
+     "최근 정답 50% + 랜덤 50%"
+    ],
+    [
+     "Attention 크기",
+     "128차원 · 2층 · 4 heads"
+    ],
+    [
+     "전체 재학습",
+     "3 seed · 각 4 epoch"
+    ],
+    [
+     "개별 seed 가중치",
+     "0.666667 · 합계 약 2.0"
+    ]
+   ],
+   "interpretation": "CSV는 생성됐지만 확인한 Kaggle 채점 목록에는 없습니다. 표시한 로컬 0.04128은 EASE와 위치 Attention 1개를 합친 참고 실험으로, 이 3-seed 파일 자체의 검증값은 아닙니다.",
+   "extra": "위치 정보를 추가했어도 causal mask는 사용하지 않습니다. 단방향 다음 상품 생성 모델과는 학습 방식이 다릅니다."
+  },
+  {
+   "id": "05",
+   "file": "05_random_ease500_attnbase3seed.csv",
+   "title": "EASE + Attention 3-seed 앙상블",
+   "short": "메타 Attention 3개 결합",
+   "publicScore": 0.05964,
+   "localScore": 0.05386044474010855,
+   "localLabel": "랜덤 20% · 3 seed 조합",
+   "weights": [
+    0.25,
+    0.666667,
+    0.666667,
+    0.666667
+   ],
+   "sources": [
+    "runs/a20_base_random/summary.json",
+    "runs/a20_base_random_s1/summary.json",
+    "runs/a20_base_random_s2/summary.json",
+    "runs/abase_full_s0/summary.json",
+    "src/ensemble.py"
+   ],
+   "intro": "같은 구조의 Attention을 seed 0·1·2로 따로 학습하고, 세 모델의 점수에 EASE를 더한 앙상블입니다.",
+   "method": "모델 구조는 같고 초기 가중치·마스킹 순서 등 학습 난수만 달리합니다. 각 모델의 상품 점수를 사용자별로 표준화하고 같은 가중치로 더해 seed에 따른 변동을 줄이는 방식입니다. 여기서 base는 위치 임베딩이 없다는 뜻이며, 상품 텍스트와 범주형 메타정보는 사용합니다.",
+   "formula": "점수 = 0.25 × z(EASE500) + Σₛ₌₀² 0.666667 × z(Attentionₛ)",
+   "steps": [
+    [
+     "메타 Attention 3개 학습",
+     "상품·평점 + 텍스트 384차원 + 범주 특징. 위치 임베딩 없이 이력을 집합으로 읽습니다."
+    ],
+    [
+     "seed별 점수 결합",
+     "각 모델의 미관측 상품 점수를 z-score로 바꾼 뒤 동일한 비중으로 더합니다."
+    ],
+    [
+     "EASE와 합쳐 추천",
+     "EASE 가중치는 0.25. Attention 세 모델의 가중치 합은 약 2.0입니다."
+    ]
+   ],
+   "settings": [
+    [
+     "Attention seed",
+     "0 / 1 / 2"
+    ],
+    [
+     "전체 재학습",
+     "각 7 epoch"
+    ],
+    [
+     "구조",
+     "128차원 · 2층 · 4 heads"
+    ],
+    [
+     "메타정보",
+     "텍스트 + 카테고리·판매처·가격"
+    ],
+    [
+     "순서 표현",
+     "pos=none · chrono=false"
+    ],
+    [
+     "결합 방식",
+     "각 seed 표준화 후 가중합"
+    ]
+   ],
+   "interpretation": "Public 0.05964입니다. 이후 08번의 10-seed 조합은 0.05984로 소폭 상승했습니다. 로컬 랜덤 20%에서는 3-seed 조합 0.05386, 같은 EASE와 단일 Attention 조합 0.05225였습니다. 01번과는 구성·비중·학습 길이도 달라 상승을 seed 수 하나의 효과로 단정하지 않습니다.",
+   "extra": "로컬 3-seed 값은 저장된 최고 검증 체크포인트들을 사용한 조합입니다. 제출용 전체 데이터 모델은 세 seed 모두 7 epoch로 재학습했습니다. 구조·seed는 같지만 학습 데이터와 선택 시점은 다릅니다."
+  },
+  {
+   "id": "06",
+   "file": "06_ease500_oldfirst1.06.csv",
+   "title": "EASE + 오래된 이력 가중치 1.06",
+   "short": "과거 상품의 기여를 확대",
+   "publicScore": 0.04947,
+   "localScore": 0.04302994410325889,
+   "localLabel": "랜덤 20% · EASE 단일",
+   "weights": [
+    1
+   ],
+   "sources": [
+    "runs/decay_sweep.log",
+    "src/data.py",
+    "src/predict.py"
+   ],
+   "intro": "03번과 반대로 오래된 이용 이력이 더 큰 기여를 하도록 추론 가중치를 바꾼 EASE입니다.",
+   "method": "기본 0/1 이력으로 EASE500을 학습한 뒤 추론 이력만 1.06ʳ로 바꿉니다. 최신 이력의 가중치는 1이고, 과거로 한 단계 갈 때마다 1.06배가 됩니다.",
+   "formula": "최근 → 과거 순서의 이력 가중치: 1.00, 1.06, 1.1236, 1.1910, …",
+   "steps": [
+    [
+     "기준 모델 유지",
+     "02번과 같은 λ=500의 EASE를 사용합니다."
+    ],
+    [
+     "추론 이력만 변경",
+     "학습한 B는 유지하고 오래된 상품의 점수 기여를 키웁니다."
+    ],
+    [
+     "가정의 방향 검증",
+     "오래된 상품을 숨기는 검증에서의 이득이 Public에도 이어지는지 비교했습니다."
+    ]
+   ],
+   "settings": [
+    [
+     "EASE 규제",
+     "λ = 500"
+    ],
+    [
+     "시간 계수",
+     "decay = 1.06"
+    ],
+    [
+     "적용 위치",
+     "추론 이력 · 학습 후"
+    ],
+    [
+     "랜덤 20% 검증",
+     "0.04303"
+    ],
+    [
+     "과거 20% 검증",
+     "0.03357"
+    ],
+    [
+     "같은 과거 검증의 기본 EASE",
+     "0.03157"
+    ]
+   ],
+   "interpretation": "과거 20%를 숨기는 로컬 실험에서는 기본 EASE보다 높았지만, Public 0.04947은 02번의 0.05072보다 낮았습니다. 과거 이력을 키운 가정 역시 현재 Public 결과에서는 개선으로 이어지지 않았습니다.",
+   "extra": "최근성 실험과 과거 가중 실험의 성적을 함께 보면 검증 분할 가정에 따라 모델 순위가 달라집니다. Public 결과를 이용해 실제 test의 생성 규칙을 역으로 확정하지 않습니다."
+  },
+  {
+   "id": "07",
+   "file": "07_ease500_oldfirst1.1.csv",
+   "title": "EASE + 오래된 이력 가중치 1.10",
+   "short": "과거 가중치를 더 강하게",
+   "publicScore": null,
+   "localScore": 0.041301931642098604,
+   "localLabel": "랜덤 20% · EASE 단일",
+   "weights": [
+    1
+   ],
+   "sources": [
+    "runs/decay_sweep.log",
+    "src/data.py",
+    "src/predict.py"
+   ],
+   "intro": "06번보다 오래된 이력을 더 강하게 반영하는 시간 가중치 비교 후보입니다.",
+   "method": "EASE500의 추론 이력 가중치를 1.10ʳ로 설정했습니다. 과거 이력의 상대적 기여를 얼마나 키우는 것이 좋은지 1.06과 비교하는 실험입니다.",
+   "formula": "최근 → 과거 순서의 이력 가중치: 1.00, 1.10, 1.21, 1.331, …",
+   "steps": [
+    [
+     "동일한 EASE500",
+     "모델과 λ를 유지합니다."
+    ],
+    [
+     "시간 계수만 1.10으로",
+     "한 단계 과거로 갈 때마다 가중치가 10% 커집니다."
+    ],
+    [
+     "로컬에서 가정 비교",
+     "랜덤 분할과 과거 상품 hold-out에서 서로 다른 결과가 나왔습니다."
+    ]
+   ],
+   "settings": [
+    [
+     "EASE 규제",
+     "λ = 500"
+    ],
+    [
+     "시간 계수",
+     "decay = 1.10"
+    ],
+    [
+     "비교 대상",
+     "06번 · decay=1.06"
+    ],
+    [
+     "랜덤 20% 검증",
+     "0.04130"
+    ],
+    [
+     "과거 20% 검증",
+     "0.03403"
+    ],
+    [
+     "채점 상태",
+     "관측 목록에 없음"
+    ]
+   ],
+   "interpretation": "같은 랜덤 20% 검증에서는 06번보다 낮고, 과거 20% 검증에서는 더 높았습니다. 로컬 CSV는 있지만 확인한 Kaggle 목록에는 채점 기록이 없어 Public 성능은 판단하지 않습니다.",
+   "extra": "가중치는 실제 시각의 차이를 쓰지 않고 정렬된 이력의 순번으로 결정합니다. 오래된 이력의 가중치를 높인다는 것은 입력 기여를 늘린다는 뜻입니다."
+  },
+  {
+   "id": "08",
+   "file": "08_ease500_attnbase10seed.csv",
+   "title": "EASE + Attention 10-seed 앙상블",
+   "short": "05번의 seed 수를 확장",
+   "publicScore": 0.05984,
+   "localScore": null,
+   "localLabel": "10 seed 조합 미측정",
+   "weights": [
+    0.25,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2
+   ],
+   "sources": [
+    "runs/abase_full_s0/summary.json",
+    "runs/abase_full_s9/summary.json",
+    "runs/seedfull.log",
+    "src/ensemble.py"
+   ],
+   "intro": "05번의 모델 설정과 전체 Attention 비중을 유지하면서, seed 수를 3개에서 10개로 늘린 후속 후보입니다.",
+   "method": "seed 0~9의 메타 Attention을 전체 데이터로 각각 7 epoch 학습했습니다. EASE에는 0.25, 각 Attention에는 0.2를 곱하므로 Attention 전체 비중은 05번과 같이 2.0입니다. 구조와 비중을 유지하며 seed 평균 효과를 더 확인하려는 실험입니다.",
+   "formula": "점수 = 0.25 × z(EASE500) + Σₛ₌₀⁹ 0.20 × z(Attentionₛ)",
+   "steps": [
+    [
+     "10개 seed 전체 학습",
+     "05번과 같은 구조. seed 0~9, 메타정보 사용, 위치 임베딩 없음."
+    ],
+    [
+     "전체 Attention 비중 유지",
+     "각 seed 0.2 × 10개 = 2.0. EASE 비중은 0.25 그대로입니다."
+    ],
+    [
+     "추천 파일 생성·검증",
+     "08 CSV 생성이 끝났고, 제출 검증기를 다시 실행해 OK를 확인했습니다."
+    ]
+   ],
+   "settings": [
+    [
+     "Attention seed",
+     "0~9 · 10개"
+    ],
+    [
+     "전체 재학습",
+     "각 7 epoch"
+    ],
+    [
+     "개별 seed 가중치",
+     "0.20"
+    ],
+    [
+     "Attention 전체 비중",
+     "2.0"
+    ],
+    [
+     "EASE 비중",
+     "0.25 · λ=500"
+    ],
+    [
+     "파일 상태",
+     "생성·검증 완료"
+    ]
+   ],
+   "interpretation": "Public 0.05984로 05번 0.05964보다 0.00020 높습니다. 같은 계열의 seed 수 확장이 소폭 개선으로 이어졌습니다. 10-seed 조합의 별도 로컬 검증값은 기록되지 않았습니다.",
+   "extra": "현재 최고는 14번 0.07220입니다. 08번은 이후 텍스트 후보 생성과 LightGBM 재정렬 실험의 비교 기준입니다."
+  },
+  {
+   "id": "09",
+   "file": "09_rp3_attnbase10seed.csv",
+   "title": "RP3Beta + Attention 10-seed",
+   "short": "EASE 대신 그래프 경로 점수",
+   "publicScore": null,
+   "localScore": null,
+   "localLabel": "이 10-seed 파일은 미측정",
+   "weights": [
+    0.25,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2
+   ],
+   "sources": [
+    "src/models/rp3.py",
+    "src/predict.py",
+    "runs/rp3_ens.log"
+   ],
+   "intro": "08번의 EASE를 RP3Beta로 바꿔, 사용자·상품 그래프의 3단계 경로를 추천 신호로 사용한 후보입니다.",
+   "method": "사용자→상품→사용자→상품 경로로 연결 강도를 계산합니다. 전이 확률의 α 지수와 상품 인기도의 β 보정으로 인기 상품에 점수가 과도하게 모이는 현상을 줄이고, 10개 Attention과 결합합니다.",
+   "formula": "점수 = 0.25 × z(RP3Beta) + Σₛ₌₀⁹ 0.20 × z(Attentionₛ)",
+   "steps": [
+    [
+     "그래프의 경로 계산",
+     "0/1 이력을 사용자 방향·상품 방향으로 정규화합니다."
+    ],
+    [
+     "인기도 보정",
+     "α=0.3, β=0.2. 자기 자신으로 이어지는 상품 관계는 제외합니다."
+    ],
+    [
+     "Attention과 결합",
+     "전체 데이터 Attention seed 0~9의 표준화 점수를 더해 Top-20을 만듭니다."
+    ]
+   ],
+   "settings": [
+    [
+     "RP3Beta",
+     "α=0.3 · β=0.2"
+    ],
+    [
+     "RP3Beta 가중치",
+     "0.25"
+    ],
+    [
+     "Attention",
+     "10 seed · 각 0.2"
+    ],
+    [
+     "Attention 합계",
+     "2.0"
+    ],
+    [
+     "비교 기준",
+     "08번의 EASE를 교체"
+    ],
+    [
+     "채점 상태",
+     "관측 목록에 없음"
+    ]
+   ],
+   "interpretation": "로컬 CSV는 있지만 이번 Kaggle 목록에서 채점값은 확인되지 않았습니다. runs/rp3_ens.log의 0.05402는 3-seed 참고 실험으로, 이 10-seed 제출 파일의 점수가 아닙니다.",
+   "extra": "RP3Beta는 이력 그래프를 사용하며 상품 텍스트나 평점 크기를 직접 읽지 않습니다."
+  },
+  {
+   "id": "10",
+   "file": "10_ease500_attn10seed_text100p6.csv",
+   "title": "EASE + Attention + 텍스트 KNN",
+   "short": "상품 의미 유사도를 추가",
+   "publicScore": null,
+   "localScore": 0.060091024881756896,
+   "localLabel": "랜덤 20% · 3 seed 참고",
+   "weights": [
+    0.25,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.25
+   ],
+   "sources": [
+    "src/models/textknn.py",
+    "src/predict.py",
+    "runs/pred_val_text.log",
+    "runs/pred_test_10.log"
+   ],
+   "intro": "EASE와 Attention 10개에 상품 텍스트의 의미가 비슷한 이웃 상품을 추천하는 TextKNN을 더했습니다.",
+   "method": "정규화된 텍스트 임베딩 사이의 cosine 유사도를 계산합니다. 상품마다 상위 100개 이웃을 남기고 양수 유사도를 6제곱해 가까운 이웃을 더 강하게 반영합니다. 사용자의 이력 상품에서 이웃 상품으로 점수를 전달합니다.",
+   "formula": "점수 = 0.25 z(EASE) + Σₛ 0.20 z(Attentionₛ) + 0.25 z(TextKNN)",
+   "steps": [
+    [
+     "텍스트 이웃 만들기",
+     "각 상품의 의미 벡터로 cosine 유사도를 계산합니다."
+    ],
+    [
+     "가까운 100개 강조",
+     "자기 자신은 제외하고 max(cosine, 0)⁶을 이웃 가중치로 사용합니다."
+    ],
+    [
+     "세 신호 결합",
+     "공동 이용·Attention·텍스트의 표준화 점수를 더해 추천합니다."
+    ]
+   ],
+   "settings": [
+    [
+     "TextKNN",
+     "k=100 · p=6"
+    ],
+    [
+     "텍스트 비중",
+     "0.25"
+    ],
+    [
+     "EASE",
+     "λ=500 · 비중 0.25"
+    ],
+    [
+     "Attention",
+     "10 seed · 각 0.2"
+    ],
+    [
+     "로컬 참고값",
+     "Attention 3 seed로 재현"
+    ],
+    [
+     "채점 상태",
+     "관측 목록에 없음"
+    ]
+   ],
+   "interpretation": "3-seed 로컬 조합에서 0.06009가 재현됐습니다. 제출 파일은 Attention 10개를 사용하므로 이 값을 파일 자체의 10-seed 검증값으로 읽지 않습니다. Kaggle 채점값은 확인되지 않았습니다.",
+   "extra": "코드의 text:100:6 설정입니다. 뒤의 11번부터는 BGE 및 리뷰 기반 이웃 점수와 학습된 재정렬을 함께 사용합니다."
+  },
+  {
+   "id": "11",
+   "file": "11_rerank_lgbm_time_bge_review.csv",
+   "title": "LightGBM 리랭커 + 시간·텍스트",
+   "short": "후보를 뽑은 뒤 학습해 재정렬",
+   "publicScore": 0.06923,
+   "localScore": 0.06481263639534979,
+   "localLabel": "랜덤 20% · 사용자 2-fold",
+   "weights": null,
+   "sources": [
+    "src/rerank.py",
+    "src/models/textknn.py",
+    "runs/rerank_cv_200.log",
+    "runs/rerank_test.log"
+   ],
+   "intro": "여러 추천 모델이 뽑은 상위 200개 후보를 LightGBM이 다시 정렬하는 2단계 추천으로 전환했습니다.",
+   "method": "EASE, Attention, BGE 상품 텍스트, 관측 리뷰 임베딩 KNN의 점수를 결합해 후보를 뽑습니다. 후보가 숨긴 정답인지 0/1로 학습하고, 모델 점수·인기도·평점·가격·이력 유사도·시간 특징을 함께 사용해 Top-20을 다시 고릅니다.",
+   "formula": "후보 Top-200 → 특징 19개 → LightGBM binary 예측 → 상위 20개",
+   "steps": [
+    [
+     "여러 신호로 후보 검색",
+     "EASE·Attention·BGE·리뷰 점수의 선형 결합으로 200개를 뽑습니다."
+    ],
+    [
+     "시간과 취향 특징",
+     "월별 사용자·상품 활동 분포의 겹침과 시간 차이, 이력과의 의미 유사도를 계산합니다."
+    ],
+    [
+     "정답 여부 학습",
+     "LightGBM의 binary 분류 점수로 후보 순위를 다시 정합니다."
+    ]
+   ],
+   "settings": [
+    [
+     "후보 수",
+     "사용자당 200개"
+    ],
+    [
+     "목표 함수",
+     "binary · LambdaRank 아님"
+    ],
+    [
+     "LightGBM",
+     "15 leaves · lr=0.03"
+    ],
+    [
+     "학습 길이",
+     "600 rounds"
+    ],
+    [
+     "후보 결합",
+     "EASE .25 / Attn 2 / BGE .25 / 리뷰 .1"
+    ],
+    [
+     "제출 Attention",
+     "전체 학습 10 seed"
+    ]
+   ],
+   "interpretation": "Public 0.06923으로 08번 0.05984보다 0.00939 높습니다. 후보 생성과 특징·재정렬이 함께 바뀌었으므로 전부를 LightGBM 하나의 효과로 분리할 수는 없습니다.",
+   "extra": "로컬 점수는 사용자 ID의 짝·홀로 나눈 리랭커 2-fold 평가입니다. 기본 모델 선택과 특징 튜닝에도 같은 hold-out을 사용했으므로 전체 파이프라인의 독립적인 외부 검증은 아닙니다. 리뷰 특징은 검증 정답 행을 제외한 관측 리뷰에서 집계합니다."
+  },
+  {
+   "id": "12",
+   "file": "12_rerank_v3_episode_easeev_expertcand.csv",
+   "title": "Episode 그래프 + 전문가 후보 확장",
+   "short": "놓친 후보와 이력 근거를 보강",
+   "publicScore": 0.07181,
+   "localScore": 0.06670290354769882,
+   "localLabel": "랜덤 20% · 사용자 2-fold",
+   "weights": null,
+   "sources": [
+    "src/rerank.py",
+    "src/models/episode.py",
+    "runs/rerank_v3_frame.json",
+    "runs/rerank_v3_cv.log",
+    "runs/rerank_test12.log"
+   ],
+   "intro": "같은 사용자가 가까운 시기에 이용한 상품 관계와 각 추천 모델의 개별 후보를 추가한 리랭커입니다.",
+   "method": "90일 안에 함께 관측된 상품을 잇는 EpisodeKNN을 추가합니다. 혼합 점수 상위 200개에 EASE·Attention·BGE·리뷰·Episode 각각의 상위 30개를 합치고 중복을 제거합니다. EASE가 어떤 이력 상품에서 지지를 받는지, 전문가별 순위, 범주 일치도와 상대 가격도 특징으로 넣습니다.",
+   "formula": "후보 = Top-200(혼합) ∪ 각 전문가 Top-30 → v2 특징 → LightGBM",
+   "steps": [
+    [
+     "90일 Episode 그래프",
+     "동일 사용자 안에서 90일 이내인 상품 쌍을 연결하고 정규화합니다."
+    ],
+    [
+     "전문가별 후보 합집합",
+     "혼합 순위에서 밀린 상품도 각 모델의 Top-30이면 다시 포함합니다."
+    ],
+    [
+     "순위·근거 특징 추가",
+     "EASE 기여 최댓값·상위 3개·양수 비중, 범주·가격 관계를 학습합니다."
+    ]
+   ],
+   "settings": [
+    [
+     "실행 특징 옵션",
+     "--feats v2"
+    ],
+    [
+     "후보 검색",
+     "200 + 모델별 30 · 중복 제거"
+    ],
+    [
+     "Episode 기본값",
+     "90일 · k=100"
+    ],
+    [
+     "Episode 혼합 비중",
+     "0.25"
+    ],
+    [
+     "Attention 검증 모델",
+     "10 seed"
+    ],
+    [
+     "LightGBM",
+     "binary · 15 leaves · 600 rounds"
+    ]
+   ],
+   "interpretation": "Public 0.07181로 11번보다 0.00258 높습니다. 파일명의 v3는 실험 프레임 이름이고, 실제 실행 옵션은 --feats v2입니다. 13번에서 다중 시간창 특징을 추가합니다.",
+   "extra": "후보 수는 합집합이라 사용자마다 달라집니다. 전문가 5개 기준 중복 제거 전 최대 350개이며, 최종 제출은 항상 20개입니다. 90일은 사용자별 이력의 순번이 아닌 실제 경과 시간입니다."
+  },
+  {
+   "id": "13",
+   "file": "13_rerank_v3_multiepisode.csv",
+   "title": "다중 시간창 Episode 리랭커",
+   "short": "30일·1년 관계를 함께 학습",
+   "publicScore": 0.07205,
+   "localScore": 0.06718155488670566,
+   "localLabel": "랜덤 20% · 사용자 2-fold",
+   "weights": null,
+   "sources": [
+    "src/rerank.py",
+    "src/models/episode.py",
+    "runs/rerank_ep_ablate.log",
+    "runs/rerank_ep_seed.log",
+    "runs/rerank_test13.log"
+   ],
+   "intro": "12번의 후보 생성은 유지하고, 서로 다른 시간 간격에서 나타나는 상품 관계를 재정렬 특징으로 더했습니다.",
+   "method": "기본 90일 Episode 점수에 30일, 365일, 365일 안에서 60일 지수 감쇠를 적용한 세 그래프 점수를 추가합니다. 단기 공동 관심과 장기 연결을 별도 특징으로 주면 LightGBM이 다른 모델 점수와의 조합을 학습합니다.",
+   "formula": "v3 특징 = v2 특징 + z(Episode30) + z(Episode365) + z(Episode365, decay60)",
+   "steps": [
+    [
+     "기존 후보 유지",
+     "12번의 혼합 Top-200 + 전문가별 Top-30을 사용합니다."
+    ],
+    [
+     "시간창 세 가지 추가",
+     "30일·365일·365일/감쇠60일 그래프의 점수를 각각 계산합니다."
+    ],
+    [
+     "동일한 리랭커로 비교",
+     "한 개 LightGBM(seed 0)으로 600 rounds 학습해 재정렬합니다."
+    ]
+   ],
+   "settings": [
+    [
+     "실행 특징 옵션",
+     "--feats v3"
+    ],
+    [
+     "추가 시간창",
+     "30일 / 365일"
+    ],
+    [
+     "감쇠 그래프",
+     "365일 · exp(−Δt/60일)"
+    ],
+    [
+     "그래프 이웃 수",
+     "각 k=100"
+    ],
+    [
+     "LightGBM seed",
+     "0 · 1개"
+    ],
+    [
+     "후보·기본 모델",
+     "12번과 동일"
+    ]
+   ],
+   "interpretation": "Public 0.07205로 12번보다 0.00024 높습니다. 로컬 seed 0·1·2 비교에서도 v2 대비 같은 방향의 소폭 개선이 기록됐습니다. split seed가 세 개인 독립 검증을 뜻하지는 않습니다.",
+   "extra": "시간창 그래프는 별도 신호로 들어갑니다. 365일 그래프가 모든 이력을 최근 365일로 잘라낸다는 뜻은 아니며, 각 상품 쌍의 시간 간격을 제한합니다."
+  },
+  {
+   "id": "14",
+   "file": "14_rerank_v3_bag5.csv",
+   "title": "다중 시간창 리랭커 5-seed 결합",
+   "short": "현재 최고 · 리랭커 5개 결합",
+   "publicScore": 0.0722,
+   "localScore": 0.06744116239260768,
+   "localLabel": "랜덤 20% · 2-fold · bag 5",
+   "weights": null,
+   "sources": [
+    "src/rerank.py",
+    "runs/rerank_tune.log",
+    "runs/rerank_v3_frame.json",
+    "runs/rerank_test14.log"
+   ],
+   "intro": "13번의 후보와 특징을 유지하고 LightGBM seed 0~4 다섯 개의 예측 순위를 합친 현재 최고 제출입니다.",
+   "method": "각 LightGBM의 예측값을 평가 대상 후보 행 안의 백분위 순위로 변환하고 합산합니다. 모델마다 예측값의 범위가 다른 영향을 줄이고 seed에 따른 순위 변동을 완화한 뒤, 사용자별 최종 Top-20을 고릅니다.",
+   "formula": "최종 점수 = Σₛ₌₀⁴ percentile_rank(LightGBMₛ 예측값)",
+   "steps": [
+    [
+     "13번과 같은 입력",
+     "다중 Episode 특징과 전문가 후보 합집합을 그대로 사용합니다."
+    ],
+    [
+     "리랭커 5개 학습",
+     "binary 목적 함수, seed 0·1·2·3·4, 각 600 rounds입니다."
+    ],
+    [
+     "백분위 순위를 결합",
+     "후보 행 전체에서 모델별 순위를 계산해 합산하고 사용자별로 정렬합니다."
+    ]
+   ],
+   "settings": [
+    [
+     "실행 옵션",
+     "--feats v3 --bag 5"
+    ],
+    [
+     "LightGBM seed",
+     "0~4 · 5개"
+    ],
+    [
+     "모델당 설정",
+     "15 leaves · lr=0.03"
+    ],
+    [
+     "모델당 학습",
+     "600 rounds"
+    ],
+    [
+     "결합 방식",
+     "예측의 백분위 순위 합"
+    ],
+    [
+     "추가 content 옵션",
+     "사용하지 않음"
+    ]
+   ],
+   "interpretation": "Public 0.07220으로 13번보다 0.00015 높으며, 확인 시점 리더보드 1위입니다. 로컬 bag5는 0.06744입니다. 관측된 최고점과 수학적 최댓값 1.0은 다릅니다.",
+   "extra": "별도 실험의 rich BGE·상품 출시일·Department 특징(--content)은 이 제출에 포함되지 않았습니다. 그 조합의 bag5 로컬 0.06738과 이 제출의 0.06744를 혼동하지 않습니다. 모든 기본 추천 모델과 리랭커를 합한 전체 모델 수가 5개라는 뜻도 아닙니다."
+  },
+  {
+   "id": "26",
+   "file": "26_rerank_aug3split_xgb_calib0.15_edge1.5.csv",
+   "title": "XGB 리랭커 3-split 학습",
+   "short": "XGB 리랭커 3-split 학습",
+   "publicScore": 0.07492,
+   "localScore": 0.071189,
+   "localLabel": "augmented 3-split CV (contaminated, see clean-validation-protocol)",
+   "sources": [
+    "src/boost_split.py"
+   ],
+   "interpretation": ""
+  },
+  {
+   "id": "27",
+   "file": "27_rerank_blend3_aug3split_aug4split_attn2rt_calib0.15_edge1.5.csv",
+   "title": "XGB 3개 bag 순위 블렌드",
+   "short": "XGB 3개 bag 순위 블렌드",
+   "publicScore": 0.075,
+   "localScore": 0.071425,
+   "localLabel": "augmented 3-split CV (contaminated, see clean-validation-protocol)",
+   "sources": [
+    "src/attn2_rerank.py"
+   ],
+   "interpretation": ""
+  },
+  {
+   "id": "29",
+   "file": "29_rerank_aug3split_xgb_countfix0.8_calib0.15_edgecons1.5.csv",
+   "title": "26 + count fix ×0.8 + edge 재계산",
+   "short": "26 + count fix ×0.8 + edge 재계산",
+   "publicScore": 0.07539,
+   "localScore": null,
+   "localLabel": null,
+   "sources": [
+    "runs/sim_v1/make_29_30_edgecons.py"
+   ],
+   "interpretation": ""
+  },
+  {
+   "id": "30",
+   "file": "30_rerank_blend3_countfix0.8_calib0.15_edgecons1.5.csv",
+   "title": "27 블렌드 + count fix",
+   "short": "27 블렌드 + count fix",
+   "publicScore": 0.07566,
+   "localScore": null,
+   "localLabel": null,
+   "sources": [
+    "runs/sim_v1/make_29_30_edgecons.py"
+   ],
+   "interpretation": ""
+  },
+  {
+   "id": "31",
+   "file": "31_rerank_xgbd5L_it1500_countfix0.8_calib0.15_edgecons1.5.csv",
+   "title": "XGB eta0.02·1500 단일",
+   "short": "XGB eta0.02·1500 단일",
+   "publicScore": 0.07552,
+   "localScore": 0.071214,
+   "localLabel": "deployment A, leaky meta cols, count fix, bag 3",
+   "sources": [
+    "src/rr_v2.py (x_d5L)"
+   ],
+   "interpretation": "29(0.07539) 대비 +0.00013. 로컬 +0.00055의 약 1/4이 전이."
+  },
+  {
+   "id": "32",
+   "file": "32_rerank_blend3d5L_it1500_countfix0.8_calib0.15_edgecons1.5.csv",
+   "title": "30 블렌드에서 sub26→x_d5L 교체",
+   "short": "30 블렌드에서 sub26→x_d5L 교체",
+   "publicScore": 0.0758,
+   "localScore": 0.071214,
+   "localLabel": "deployment A, leaky meta cols, count fix, bag 3 (x_d5L component only)",
+   "sources": [
+    "runs/auto_submit/auto31.py"
+   ],
+   "interpretation": "현재 최고. 30 대비 +0.00014."
+  },
+  {
+   "id": "33",
+   "file": "33_rerank_xgbd5N_nometa_it2000_countfix0.8_calib0.15_edgecons1.5.csv",
+   "title": "x_d5L에서 meta 누수 피처 2개 제거",
+   "short": "x_d5L에서 meta 누수 피처 2개 제거",
+   "publicScore": 0.07506,
+   "localScore": 0.068934,
+   "localLabel": "deployment A without meta_log_nrating/meta_avg_rating, count fix, bag 3",
+   "sources": [
+    "runs/auto_submit/probe_nometa.py"
+   ],
+   "interpretation": "31 대비 −0.00046. 로컬 −0.00228의 약 1/5. meta 피처 제거는 LB에서도 손해 → 유지."
+  }
+ ],
+ "leaderboard": {
+  "source": "https://www.kaggle.com/competitions/ssu-data-science-amazon-top-k-recommendation/leaderboard",
+  "rank": 2,
+  "score": 0.0758,
+  "allTestData": true,
+  "leader": 0.07811,
+  "observedAt": "2026-11-13"
+ },
+ "metric": {
+  "name": "micro Recall@20 with capped denominator",
+  "formula": "sum_u |Top20_u ∩ GT_u| / sum_u min(|GT_u|, 20)",
+  "higherIsBetter": true,
+  "minimum": 0,
+  "maximum": 1,
+  "source": "src/metrics.py"
+ }
+}
