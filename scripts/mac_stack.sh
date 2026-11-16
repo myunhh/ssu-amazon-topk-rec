@@ -19,14 +19,15 @@ ${MI4:-$P/fashion/attention_mi4_id/features_seed0} ${NOID:-$P/fashion/attention_
 GROUP="rich_temporal_preference_${LABEL}_virtual"
 VARIANT="${LABEL}_50"
 case "$MODE" in
-  validate) FLAG=() ; SUB=validation ;;
-  deploy) FLAG=(--deployment) ; SUB=deployment ;;
+  validate) FLAG="" ; SUB=validation ;;
+  deploy) FLAG=--deployment ; SUB=deployment ;;
   *) echo "unknown mode: $MODE" >&2; exit 2 ;;
 esac
 CAT_DIR="$P/catboost_virtual/$LABEL/fashion_d6_it1000_seed0/$SUB"
 
-$PY -m src.push_virtual --base-group rich_temporal_preference --roots "${ROOTS[@]}" --label "$LABEL" --seeds 0 1 2 "${FLAG[@]}"
-$PY -m src.push_cat_virtual --roots "${ROOTS[@]}" --label "$LABEL" --iterations 1000 --seed 0 "${FLAG[@]}"
+# ${FLAG:+...} instead of an array: macOS ships bash 3.2, where "${EMPTY[@]}" is an unbound variable under `set -u`
+$PY -m src.push_virtual --base-group rich_temporal_preference --roots "${ROOTS[@]}" --label "$LABEL" --seeds 0 1 2 ${FLAG:+"$FLAG"}
+$PY -m src.push_cat_virtual --roots "${ROOTS[@]}" --label "$LABEL" --iterations 1000 --seed 0 ${FLAG:+"$FLAG"}
 if [ "$MODE" = validate ]; then
   $PY -m src.push_blend_variant --variant "$VARIANT" --group "$GROUP" --cat-dir "$CAT_DIR" --iterations 1000 --fraction 0.5
   $PY -m src.gpu.compare --label "$LABEL" --variant "$VARIANT"

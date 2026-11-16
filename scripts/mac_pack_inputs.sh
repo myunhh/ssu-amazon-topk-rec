@@ -15,7 +15,7 @@ case "$GROUP" in
   images) FILES=("$F/images" "$F/images_manifest.json" "$F/model") ;;
   *) echo "unknown group: $GROUP" >&2; exit 2 ;;
 esac
-tar -cf "bundles/gpu-inputs-$GROUP.tar" "${FILES[@]}"
+COPYFILE_DISABLE=1 tar -cf "bundles/gpu-inputs-$GROUP.tar" "${FILES[@]}"  # no AppleDouble ._* entries for the Linux box
 gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "GPU ladder binary inputs" \
   --notes "Binary inputs for src/gpu (extract at the repo root). Hashes: src/gpu/inputs.lock.json."
 gh release upload "$TAG" "bundles/gpu-inputs-$GROUP.tar" --clobber

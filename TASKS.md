@@ -2,6 +2,10 @@
 
 ## Active
 
+- [ ] **GPU 사다리 실행 (24GB CUDA 장비)** - 2026-11-16 사용자 요청. 코드는 `src/gpu/`, 절차는 `docs/GPU_RUNBOOK.md`, Mac 검증 기록은 `docs/GPU_VERIFICATION.md`. 저장소 `myunhh/ssu-amazon-topk-rec`(비공개), 입력 묶음은 Release `gpu-inputs-v1`.
+  - GPU 장비에서 `scripts/gpu_setup.sh` → `scripts/gpu_run.sh e1` → `scripts/gpu_push_factors.sh gpu_noid_s5 gpu_mi4_s5`. CUDA에서는 아직 한 번도 실행하지 않았다.
+  - Mac에서 `scripts/mac_fetch_factors.sh` → `src.gpu.emit` → `scripts/mac_stack.sh validate e1`. `promote: true`일 때만 `deploy`.
+  - 이후 E2(Qwen3-8B, SigLIP2-so400m) → E3(이미지 타워 미세조정) → E4(Content-Gram 교체). 각 단계 게이트는 runbook에 고정했다.
 - [ ] **로컬 CV로 최종 앙상블 비중 튜닝** - 2026-11-14 사용자 요청. 다음 실험으로 대기하며, 지금은 학습·제출을 시작하지 않는다. 실행 시점 미정.
   - 근거: 사용자 제공 제출 완료 화면에서40번(순위1:1:1)0.07731,41번(4:1:1)0.07821. 같은 주력 모델에서 최종 비중 변경으로 Public+0.00090을 관측했다. 스크린샷과 수치는 runs/leaderboard_push_20261114/browser/user_scores_40_41_20261114.{png,json}에 보관한다.
   - 먼저 새 주력과 기존 두 모델 모두 같은 분할의 out-of-sample 예측으로 전체 앙상블 CV를 재현한다. 기존9,001/123,263은 주력 구성 요소만의 점수이므로 최종 블렌드 CV로 재사용하지 않는다. 메타데이터·통계·보정 추정에 검증 정답이 들어가지 않게 한다.

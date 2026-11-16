@@ -30,4 +30,6 @@ print({"torch": torch.__version__, "cuda": torch.cuda.is_available(),
        "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None,
        "vram_gb": round(torch.cuda.get_device_properties(0).total_memory / 2**30, 1) if torch.cuda.is_available() else None})
 PY
-.venv/bin/python -m pytest tests/test_gpu_factors.py tests/test_gpu_encode.py -q
+# the remaining test files (emit, gram_swap) need the Mac-only reranker stack
+.venv/bin/python -m pytest tests/test_gpu_factors.py tests/test_gpu_encode.py tests/test_gpu_inputs.py tests/test_gpu_ft.py \
+  tests/test_gpu_worlds.py -q

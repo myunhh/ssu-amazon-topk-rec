@@ -121,19 +121,27 @@ s0만 오르고 s1이 따라오지 않으면 과적합이므로 중단한다. �
 Content-Gram은 지금까지 가장 큰 단일 이득(+114)을 낸 특징군이다. E2 이미지 임베딩이 있을 때만 한다.
 
 ```sh
+export DYLD_LIBRARY_PATH=$PWD/.venv/lib/python3.13/site-packages/torch/lib   # Mac에서 lightgbm/xgboost가 쓰는 libomp
 scripts/mac_fetch_factors.sh --embeddings
-DYLD_LIBRARY_PATH=$PWD/.venv/lib/python3.13/site-packages/torch/lib \
-  .venv/bin/python -m src.gpu.gram_swap --image artifacts/gpu/item_image_siglip2_so400m.npy --tag so400m --worlds g1 g2 g3 s0
+.venv/bin/python -m src.gpu.gram_swap --image artifacts/gpu/item_image_siglip2_so400m.npy --tag so400m --worlds g1 g2 g3 s0
 GRAM=runs/gpu_ladder/gram_so400m scripts/mac_stack.sh validate gram_so400m
+# 게이트 통과 후 배포: 나머지 세계의 Gram 특징을 만든 뒤 deploy
+.venv/bin/python -m src.gpu.gram_swap --image artifacts/gpu/item_image_siglip2_so400m.npy --tag so400m --worlds s1 s2 test
+GRAM=runs/gpu_ladder/gram_so400m scripts/mac_stack.sh deploy gram_so400m
 ```
 
 이미지 가중치는 조정 대상이 아니다. 새 Gram의 평균 질량을 원본과 같게 자동으로 맞춘다.
 
 ## 4. Mac: 특징 생성, 재랭커, 제출 파일
 
+Mac의 `src.gpu.emit`, `src.gpu.compare`, `src.gpu.gram_swap`은 lightgbm/xgboost를 불러오므로 셸마다 한 번
+`DYLD_LIBRARY_PATH`를 설정한다(`mac_stack.sh`는 스스로 설정한다).
+
 ```sh
+export DYLD_LIBRARY_PATH=$PWD/.venv/lib/python3.13/site-packages/torch/lib
 scripts/mac_fetch_factors.sh gpu_noid_s5 gpu_mi4_s5
-.venv/bin/python -m src.gpu.emit --expert gpu_noid_s5 --worlds g1 g2 g3 s0     # MI4도 동일
+.venv/bin/python -m src.gpu.emit --expert gpu_noid_s5 --worlds g1 g2 g3 s0
+.venv/bin/python -m src.gpu.emit --expert gpu_mi4_s5 --worlds g1 g2 g3 s0
 NOID=runs/gpu_ladder/gpu_noid_s5/features MI4=runs/gpu_ladder/gpu_mi4_s5/features scripts/mac_stack.sh validate e1
 ```
 
@@ -147,12 +155,18 @@ NOID=runs/gpu_ladder/gpu_noid_s5/features MI4=runs/gpu_ladder/gpu_mi4_s5/feature
 | 사용자 짝·홀 | 둘 다 ≥ 0 |
 | CatBoost 50:50 혼합 | 대조군 대비 ≥ +30 |
 
-`promote: true`일 때만 배포 학습을 한다. 이후 단계는 직전 통과 스택을 대조군으로 삼는다
-(`python -m src.gpu.compare --label e2 --variant e2_50 --control e1 --control-variant e1_50`).
+`promote: true`일 때만 배포 학습을 한다. 이후 단계는 직전 통과 스택을 대조군으로 삼는다.
 
 ```sh
-.venv/bin/python -m src.gpu.emit --expert gpu_noid_s5 --worlds s1 s2 test      # MI4도 동일
-NOID=... MI4=... scripts/mac_stack.sh deploy e1
+.venv/bin/python -m src.gpu.compare --label e2 --variant e2_50 --control e1 --control-variant e1_50
+```
+
+배포:
+
+```sh
+.venv/bin/python -m src.gpu.emit --expert gpu_noid_s5 --worlds s1 s2 test
+.venv/bin/python -m src.gpu.emit --expert gpu_mi4_s5 --worlds s1 s2 test
+NOID=runs/gpu_ladder/gpu_noid_s5/features MI4=runs/gpu_ladder/gpu_mi4_s5/features scripts/mac_stack.sh deploy e1
 ```
 
 `deploy`는 s0·s1·s2로 학습해 test를 예측하고 `submissions/`에 CSV 두 개를 만든다: 순위 결합 1:1:1과

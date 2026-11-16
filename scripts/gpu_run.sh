@@ -22,14 +22,15 @@ F=runs/leaderboard_push_20261114/fashion/item_fashion_siglip.npy
 mkdir -p "$LOG"
 
 parallel_seeds() {  # MODULE EXPERT "WORLDS" "SEEDS" [extra args...]
-  local MODULE=$1 NAME=$2 WORLDS=$3 LIST=$4 PIDS=() S PID
+  local MODULE=$1 NAME=$2 WORLDS=$3 LIST=$4 PIDS=() FAILED=0 S PID
   shift 4
   for S in $LIST; do
     # shellcheck disable=SC2086
     $PY -m "$MODULE" --expert "$NAME" --worlds $WORLDS --seeds "$S" "$@" >"$LOG/${NAME}_seed$S.log" 2>&1 &
     PIDS+=($!)
   done
-  for PID in "${PIDS[@]}"; do wait "$PID"; done
+  for PID in "${PIDS[@]}"; do wait "$PID" || FAILED=1; done  # wait for every seed so a failure leaves no orphan
+  [ "$FAILED" = 0 ] || { echo "a seed process of $NAME failed; see $LOG/${NAME}_seed*.log" >&2; exit 1; }
   # shellcheck disable=SC2086
   $PY -m "$MODULE" --expert "$NAME" --worlds $WORLDS --seeds $LIST "$@" | tee "$LOG/${NAME}_receipts.log"
 }

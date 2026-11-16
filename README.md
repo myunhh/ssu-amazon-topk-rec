@@ -22,5 +22,7 @@ scripts/gpu_setup.sh && scripts/gpu_run.sh e1 && scripts/gpu_push_factors.sh gpu
 scripts/mac_fetch_factors.sh gpu_noid_s5 gpu_mi4_s5
 ```
 
-Tests for the GPU ladder: `.venv/bin/python -m pytest tests/test_gpu_*.py -q` (on the Mac prefix
-`DYLD_LIBRARY_PATH=$PWD/.venv/lib/python3.13/site-packages/torch/lib PYTHONPATH=runs/leaderboard_push_20261114/fashion/vendor:$PWD`).
+Tests for the GPU ladder:
+
+- Mac (all): `DYLD_LIBRARY_PATH=$PWD/.venv/lib/python3.13/site-packages/torch/lib PYTHONPATH=runs/leaderboard_push_20261114/fashion/vendor:$PWD .venv/bin/python -m pytest tests/test_gpu_*.py -q`
+- GPU box (portable subset, also run by `scripts/gpu_setup.sh`): `test_gpu_factors.py`, `test_gpu_encode.py`, `test_gpu_inputs.py`, `test_gpu_ft.py`, `test_gpu_worlds.py`. `test_gpu_emit.py` and `test_gpu_gram_swap.py` need the Mac-only reranker stack.
