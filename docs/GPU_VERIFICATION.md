@@ -23,7 +23,11 @@ GPU 장비에는 접근할 수 없었다. 아래는 Mac에서 실제로 실행�
 | 전체 토큰 캐시 | `token_cache --device mps`, 19,547개 | 415초, 5.9GB, 이미지 없는 4개는 0, 재현 cosine ≥ 0.9999998 |
 | 미세조정 흐름 | `train_ft` 30 step, s0, seed 0, MPS, `--tokens-on-cpu --grad-items 64 --batch 64` | 학습 전 정답 3,409 = 시작 모델 3,409 (step-0 게이트 통과), 30 step 후 3,414, factor·영수증 저장 |
 | seed 병렬 학습 | seed 0·1을 별도 프로세스로 세계 7개 1 epoch, 이후 영수증 재생성 | 세계 7개 영수증 생성. 2-seed 앙상블 s0 3,864 (단일 seed 3,409) |
-| 입력 묶음 업로드 | `scripts/mac_pack_inputs.sh core`, `images` | Release `gpu-inputs-v1`에 142MB, 1.33GB 자산 |
+| 입력 묶음 | `scripts/mac_pack_inputs.sh core`, `images` 후 새 clone에서 `scripts/gpu_setup.sh images` | Release `gpu-inputs-v1`에 142MB, 1.29GB 자산. 새 clone에서 다운로드·해제 후 이미지 포함 19,548개 파일 해시 일치. pip으로 설치한 open_clip 4.2.2에서 이미지 타워 분할 테스트 통과 (35개 통과, 7개 건너뜀) |
+| 7개 세계 특징 생성 | `emit`을 2-seed smoke expert의 세계 7개에 실행 | 모든 세계에서 Mac 정답 수 = 학습 쪽 영수증 정답 수 |
+| 결과 전송 왕복 | `gpu_push_factors.sh` → Release → 다른 checkout에서 `mac_fetch_factors.sh` (macOS에서 실행) | factor·영수증·method 파일 sha256 동일, `report`가 읽음 |
+| Mac 스택 검증 경로 | `scripts/mac_stack.sh validate`: NoID 특징을 1 epoch·2-seed smoke expert로 교체 | 끝까지 실행. bag 8,856(대조군 8,931 대비 −75), 혼합 8,884(9,001 대비 −117), `promote: false`. 약한 expert를 넣으면 게이트가 막는다는 것을 확인 |
+| Mac 배포 경로 | `scripts/mac_stack.sh deploy` (같은 smoke 특징) | 끝까지 실행. CSV 2개 생성, 각각 36,043명 × 중복 없는 미관측 상품 20개, 1:1:1 대조 CSV 바이트 일치 검사 통과. 두 CSV와 smoke 모델은 검증 후 삭제했다 |
 
 ## 확인하지 못한 것
 
@@ -34,6 +38,6 @@ GPU 장비에는 접근할 수 없었다. 아래는 Mac에서 실제로 실행�
 - **실제 길이의 학습.** 29 epoch NoID, 8 epoch MI4, cosine+EMA 긴 학습, 여러 epoch 미세조정은 돌리지 않았다. 1 epoch와
   30 step까지만 확인했다. 따라서 runbook의 단독·스택 게이트를 통과할지는 알 수 없다.
 - **큰 인코더.** Qwen3-Embedding-8B와 SigLIP2-so400m은 내려받거나 실행하지 않았다. 같은 코드 경로를 BGE-large와 작은 SigLIP으로만 확인했다.
-- **결과 업로드 스크립트.** `scripts/gpu_push_factors.sh`(GNU tar/find)와 `scripts/mac_fetch_factors.sh`는 실행하지 않았다.
+- **GNU tar/find.** `scripts/gpu_push_factors.sh`는 macOS의 bsdtar로만 실행했다. Linux의 GNU tar에서는 돌려 보지 않았다.
 - **`scripts/gpu_run.sh`.** bash 문법과 seed 실패 처리 로직만 확인했다. 같은 명령을 손으로 실행해 검증했고 스크립트 자체는 돌리지 않았다.
 - **점수.** 이 작업으로 새 제출 파일은 만들지 않았고, Public 점수 변화는 없다.
