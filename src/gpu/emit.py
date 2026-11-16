@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import argparse
-import gc
 import json
 from collections.abc import Iterator
 from pathlib import Path
@@ -23,6 +22,8 @@ from src.gpu.factors import (
     partial,
     scores,
 )
+from src.gpu.train_frozen import release
+from src.train import pick_device
 
 PARTS = ("z", "rank", "logit", "probability")
 
@@ -118,9 +119,7 @@ def emit(expert: str, world: str, seeds: list[int] | None, device: torch.device)
                           "hits_gpu": record["hits_gpu"]}), flush=True)
     print(json.dumps({"gpu_features": world, "expert": expert, "seeds": used, "hits": hits, "hits_gpu": record["hits_gpu"]}),
           flush=True)
-    gc.collect()
-    if device.type == "mps":
-        torch.mps.empty_cache()
+    release(device)
     return target
 
 
@@ -129,7 +128,8 @@ if __name__ == "__main__":
     parser.add_argument("--expert", required=True)
     parser.add_argument("--worlds", nargs="+", required=True, choices=worlds.WORLDS)
     parser.add_argument("--seeds", nargs="+", type=int)
-    parser.add_argument("--device", choices=["mps", "cpu"], default="mps")
+    parser.add_argument("--device", choices=["cuda", "mps", "cpu"])
     args = parser.parse_args()
+    device = torch.device(args.device) if args.device else pick_device()
     for world in args.worlds:
-        emit(args.expert, world, args.seeds, torch.device(args.device))
+        emit(args.expert, world, args.seeds, device)

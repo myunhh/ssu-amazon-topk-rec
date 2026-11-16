@@ -13,8 +13,10 @@
 #      FT_GRAD_ITEMS=384 (a different recipe, so the expert becomes gpu_noid_ft_e<EPOCHS>_g384)
 set -euo pipefail
 cd "$(dirname "$0")/.."
+[ "$(uname -s)" = Linux ] || { echo "Run this training command on the Linux GPU server, not the Mac." >&2; exit 2; }
 RUNG="${1:?usage: gpu_run.sh e1|e1-long|e2-encode|e2|e3-cache|e3 ...}"
 PY=".venv/bin/python -u"
+$PY -c 'import sys, torch; sys.exit(0 if torch.cuda.is_available() else "CUDA is required; CPU/MPS fallback is disabled in the server workflow")'
 LOG=runs/gpu_ladder/logs
 ALL="s0 s1 s2 g1 g2 g3 test"
 GATE="s0 s1"

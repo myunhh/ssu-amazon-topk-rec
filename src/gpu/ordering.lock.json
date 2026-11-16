@@ -1,0 +1,7 @@
+{
+  "file": "train_reviews.jsonl",
+  "sha256": "033c56b09376255539d801f7f9cb6eac59fa1e55d0f64cb4e1477d02caeb1611",
+  "bytes": 195864005,
+  "rows": 615942,
+  "users": 36043
+}
