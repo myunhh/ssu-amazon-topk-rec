@@ -1,0 +1,18 @@
+# GPU box (Linux + CUDA) environment for src/gpu/*. The Mac keeps its existing .venv untouched.
+# Majors match the Mac venv the code was verified on (torch 2.15, numpy 2.5, pandas 3.1, transformers 5.22,
+# sentence-transformers 6.2). Splits must be bit-identical to the Mac; `python -m src.gpu.worlds verify` proves it.
+torch>=2.5
+torchvision
+numpy>=2.0
+pandas>=3.0
+scipy>=1.13
+sentence-transformers>=6.0
+transformers>=5.0
+open_clip_torch>=2.30
+timm>=1.0
+safetensors
+pillow
+requests
+kagglehub>=0.3
+pytest>=8
+ruff>=0.17

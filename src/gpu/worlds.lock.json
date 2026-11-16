@@ -1,0 +1,51 @@
+{
+  "g1": {
+    "train_csv_sha256": "183de854f15b440ebbdf332dfa5c4b9a13812009fc637a043e09dc18f378d800",
+    "observed_rows": 394462,
+    "observed_keys_sha256": "0d9cd6d4ad0cb58d5a1d08a4954be704b7d63f39fe0078063a140a884b15e2e1",
+    "heldout_rows": 97709,
+    "heldout_keys_sha256": "239a6cf6d2d14601faf4c3f9348b177a87ac94c0f4c3a91e437c8da7ad917a46"
+  },
+  "g2": {
+    "train_csv_sha256": "183de854f15b440ebbdf332dfa5c4b9a13812009fc637a043e09dc18f378d800",
+    "observed_rows": 394462,
+    "observed_keys_sha256": "9a04ce7e18a1e83e4655c711ff25c6b4a97ce6d2cb8ccb2dd0aac42ce73c987b",
+    "heldout_rows": 97709,
+    "heldout_keys_sha256": "b6c31c35bdee003447575ab4532abf74ac9eab71dcaef9b9d2da95835e9b7999"
+  },
+  "g3": {
+    "train_csv_sha256": "183de854f15b440ebbdf332dfa5c4b9a13812009fc637a043e09dc18f378d800",
+    "observed_rows": 394462,
+    "observed_keys_sha256": "4273723dbd288bd460f7736712efb8282f0a2fe2710038f18f5d6b54df4cd7b6",
+    "heldout_rows": 97709,
+    "heldout_keys_sha256": "ca595376a9db6a3ef0ae634f440e34c11a54791e1f23cb1725dd1c1753d8e886"
+  },
+  "s0": {
+    "train_csv_sha256": "183de854f15b440ebbdf332dfa5c4b9a13812009fc637a043e09dc18f378d800",
+    "observed_rows": 492171,
+    "observed_keys_sha256": "790d6af85efb702e5642acb4bd14c9afd5cf601c67ea839c21866b96b89a0c99",
+    "heldout_rows": 123771,
+    "heldout_keys_sha256": "0b87c4f24fdc26c0981129f8f492abd3864f1905fcf46839ee1860cd5e521e2d"
+  },
+  "s1": {
+    "train_csv_sha256": "183de854f15b440ebbdf332dfa5c4b9a13812009fc637a043e09dc18f378d800",
+    "observed_rows": 492171,
+    "observed_keys_sha256": "bbbe959730221a3a83a532d8f31d8302465261a57184a69ae06557d6e380f62a",
+    "heldout_rows": 123771,
+    "heldout_keys_sha256": "535bbdd2fd3f75b656a6e2af5af0771ad62c4a9ad8f8c2291d335528950cb21a"
+  },
+  "s2": {
+    "train_csv_sha256": "183de854f15b440ebbdf332dfa5c4b9a13812009fc637a043e09dc18f378d800",
+    "observed_rows": 492171,
+    "observed_keys_sha256": "9d11b6b45652421792ec3d74cbb616e771873e08c9a4b0d4edbff97869babcde",
+    "heldout_rows": 123771,
+    "heldout_keys_sha256": "a6db4e960fc207f512051006ed29ec867a32f1b495b6fb5e49aa73001cbe1924"
+  },
+  "test": {
+    "train_csv_sha256": "183de854f15b440ebbdf332dfa5c4b9a13812009fc637a043e09dc18f378d800",
+    "observed_rows": 615942,
+    "observed_keys_sha256": "4a2cb78890b899913a0899b0fc91e43fc8e18bd77881be39a1162afb27d364e9",
+    "heldout_rows": null,
+    "heldout_keys_sha256": null
+  }
+}
