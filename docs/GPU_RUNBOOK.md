@@ -81,6 +81,10 @@ scripts/gpu_push_factors.sh gpu_noid_s5 gpu_mi4_s5
 예상 시간(추정): `gpu_noid_s5` 약 70분, `gpu_mi4_s5` 약 25분, 긴 학습 전체 약 3시간. 프로세스당 VRAM 2GB 미만.
 학습 루프가 CPU 바운드라 seed 5개를 병렬 프로세스로 돌린다(`THREADS`, `SEEDS` 환경변수로 조절).
 
+긴 학습을 채택하면 이후 전송·특징 생성·스택 명령에서 `gpu_noid_s5` 자리에 `gpu_noid_long_e<N>`을 쓴다
+(`gpu_push_factors.sh`, `emit --expert`, `NOID=runs/gpu_ladder/gpu_noid_long_e<N>/features`). E3는 어느 쪽을 채택하든
+`gpu_noid_s5` 체크포인트에서 시작한다.
+
 ### E2. 더 큰 고정 인코더
 
 ```sh
@@ -110,8 +114,8 @@ scripts/gpu_push_factors.sh gpu_noid_ft_e<epoch>
 
 | 게이트 | 기준 |
 |---|---|
-| step-0 일치(자동) | 학습 전 정답 수가 E1의 같은 seed와 ±10 이내. 벗어나면 즉시 중단 |
-| VRAM(자동) | 20 step 후 최대 21GiB 초과 시 중단. `--tokens-on-cpu`, `--grad-items 384`로 재실행 |
+| step-0 일치(자동) | 학습 전 정답 수(float32로 계산)가 E1의 같은 seed와 ±10 이내. 벗어나면 즉시 중단. 로그의 `step0_hits_train_precision`은 bf16 값으로 참고용 |
+| VRAM(자동) | 20 step 후 최대 21GiB 초과 시 중단. `FT_TOKENS_ON_CPU=1 scripts/gpu_run.sh e3 …`로 재실행하고, 그래도 넘으면 `FT_GRAD_ITEMS=384`를 더한다(레시피가 달라지므로 expert 이름이 `gpu_noid_ft_e<epoch>_g384`가 된다) |
 | 단독 | 같은 3 seed의 E1 대비 s0 ≥ +200, s1 ≥ +150 |
 
 s0만 오르고 s1이 따라오지 않으면 과적합이므로 중단한다. 예상(추정): 4090에서 세계당 약 50분.
@@ -158,12 +162,14 @@ NOID=runs/gpu_ladder/gpu_noid_s5/features MI4=runs/gpu_ladder/gpu_mi4_s5/feature
 `promote: true`일 때만 배포 학습을 한다. 이후 단계는 직전 통과 스택을 대조군으로 삼는다.
 
 ```sh
+export DYLD_LIBRARY_PATH=$PWD/.venv/lib/python3.13/site-packages/torch/lib
 .venv/bin/python -m src.gpu.compare --label e2 --variant e2_50 --control e1 --control-variant e1_50
 ```
 
 배포:
 
 ```sh
+export DYLD_LIBRARY_PATH=$PWD/.venv/lib/python3.13/site-packages/torch/lib
 .venv/bin/python -m src.gpu.emit --expert gpu_noid_s5 --worlds s1 s2 test
 .venv/bin/python -m src.gpu.emit --expert gpu_mi4_s5 --worlds s1 s2 test
 NOID=runs/gpu_ladder/gpu_noid_s5/features MI4=runs/gpu_ladder/gpu_mi4_s5/features scripts/mac_stack.sh deploy e1
@@ -176,7 +182,9 @@ NOID=runs/gpu_ladder/gpu_noid_s5/features MI4=runs/gpu_ladder/gpu_mi4_s5/feature
 
 - `src/gpu/` 밖의 기존 `src/*.py`는 수정하지 않는다. 해시로 잠긴 캐시가 전부 무효가 된다.
 - expert 하나의 세계 7개는 반드시 같은 장비에서 학습한다. MPS와 CUDA 결과를 섞지 않는다.
-- s0에서 가장 좋은 epoch를 고르지 않는다. 모든 세계가 마지막 epoch 가중치를 쓴다.
+- 한 번의 학습 안에서 s0 점수가 가장 좋은 epoch를 고르지 않는다. 모든 세계가 마지막 epoch 가중치를 쓴다. 긴 학습의
+  총 epoch(40/80)와 E3의 epoch 수는 s0·s1로 한 번 정해 고정하는 레시피 선택이다. 이 선택 때문에 s0 스택 점수가
+  낙관적일 수 있으므로 s1/s2 단독 점수와 실제 제출로 확인한다.
 - Amazon Reviews 2023으로 학습된 체크포인트(BLaIR 등)는 쓰지 않는다. 원본 상호작용 데이터 사용 금지 규칙과 충돌한다.
 - 게이트 수치는 GPU 결과를 보기 전에 정했다. 결과를 본 뒤 낮추지 않는다.
 

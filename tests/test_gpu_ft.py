@@ -1,3 +1,5 @@
+from contextlib import nullcontext
+
 import numpy as np
 import pytest
 import torch
@@ -9,6 +11,7 @@ from src.gpu.train_ft import (
     SETTINGS,
     Tokens,
     embed,
+    precision,
     refresh,
     select_rows,
     spliced,
@@ -128,3 +131,14 @@ def test_real_split_reproduces_the_shipped_embeddings():
     assert token_cache.verify_cache(prefix, module, CPU) > token_cache.MIN_COSINE
     with pytest.raises(ValueError):
         token_cache.verify_cache(prefix[::-1].copy(), module, CPU)
+
+
+def test_exact_refresh_matches_the_default_path_on_cpu_and_keeps_missing_rows_zero():
+    head, tokens, present = synthetic()
+    default = refresh(head, tokens, present)
+    exact = refresh(head, tokens, present, exact=True)
+    assert torch.equal(default, exact)
+    assert not default[MISSING].any() and not exact[MISSING].any()
+    rows = torch.from_numpy(np.array([5, 9, 17]))
+    assert not embed(head, tokens.take(rows.numpy()), present[rows], exact=True)[[0, 2]].any()
+    assert isinstance(precision(CPU), nullcontext) and isinstance(precision(torch.device("cuda"), exact=True), nullcontext)

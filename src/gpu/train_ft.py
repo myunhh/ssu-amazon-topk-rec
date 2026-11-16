@@ -83,22 +83,23 @@ def warmup_scale(step: int, warmup: int = SETTINGS["warmup"]) -> float:
     return min(1.0, (step + 1) / warmup)
 
 
-def precision(device: torch.device):
-    return torch.autocast("cuda", dtype=torch.bfloat16) if device.type == "cuda" else nullcontext()
+def precision(device: torch.device, exact: bool = False):
+    """Training precision of the head (bfloat16 autocast on CUDA, float32 elsewhere); exact forces float32 everywhere."""
+    return torch.autocast("cuda", dtype=torch.bfloat16) if device.type == "cuda" and not exact else nullcontext()
 
 
-def embed(module: nn.Module, tokens: torch.Tensor, present: torch.Tensor) -> torch.Tensor:
+def embed(module: nn.Module, tokens: torch.Tensor, present: torch.Tensor, exact: bool = False) -> torch.Tensor:
     """Float32 unit-norm image vectors of cached tokens; exact zeros (and no gradient) where the image is missing."""
-    with precision(tokens.device):
+    with precision(tokens.device, exact):
         encoded = token_cache.head(module, tokens)
     return torch.nn.functional.normalize(encoded.float(), dim=1) * present.unsqueeze(1)
 
 
 @torch.no_grad()
-def refresh(module: nn.Module, tokens: Tokens, present: torch.Tensor) -> torch.Tensor:
+def refresh(module: nn.Module, tokens: Tokens, present: torch.Tensor, exact: bool = False) -> torch.Tensor:
     """Full image table [N_ITEMS, D] under the current head weights, computed in chunks without gradients."""
     chunk = SETTINGS["chunk"]
-    return torch.cat([embed(module, tokens.take(np.arange(start, min(start + chunk, N_ITEMS))), present[start:start + chunk])
+    return torch.cat([embed(module, tokens.take(np.arange(start, min(start + chunk, N_ITEMS))), present[start:start + chunk], exact)
                       for start in range(0, N_ITEMS, chunk)])
 
 
@@ -189,6 +190,14 @@ class Tuner:
         self.steps += 1
         return loss.item()
 
+    def start_hits(self) -> tuple[int, int]:
+        """Heldout hits@20 of the untouched warm start with a float32 image table (the cache/split/warm-start gate) and with the
+        table under the training precision (informational); the two coincide, and are computed once, off CUDA."""
+        self.install(refresh(self.head, self.ctx.tokens, self.ctx.present, exact=True))
+        exact = evaluate(self.model, self.data, self.device)
+        self.install(self.stale)
+        return exact, evaluate(self.model, self.data, self.device) if self.device.type == "cuda" else exact
+
     def hits(self) -> int:
         """Heldout hits@20 under the EMA weights with a full refresh under those weights; live state is untouched."""
         with self.average.applied():
@@ -221,11 +230,12 @@ def train_seed(ctx: Context, data: Data, seed: int, expected: int | None
     rng = np.random.default_rng(seed)
     tuner = Tuner(ctx, data, seed)
     if expected is not None:
-        start_hits = evaluate(tuner.model, data, device)
-        print(json.dumps({"world": data.world, "seed": seed, "step0_hits": start_hits, "init_hits": expected}), flush=True)
+        start_hits, start_hits_train = tuner.start_hits()
+        print(json.dumps({"world": data.world, "seed": seed, "step0_hits": start_hits, "step0_hits_train_precision": start_hits_train,
+                          "init_hits": expected}), flush=True)
         if abs(start_hits - expected) > PARITY_HITS:
-            raise ValueError(f"step-0 hits {start_hits} differ from the {plan.init} expert's {expected} by more than {PARITY_HITS}: "
-                             "wrong token cache, split or warm start")
+            raise ValueError(f"step-0 hits {start_hits} (float32 table) differ from the {plan.init} expert's {expected} by more than "
+                             f"{PARITY_HITS}: wrong token cache, split or warm start")
     started = time.monotonic()
     for epoch in range(1, plan.epochs + 1):
         tuner.model.train()

@@ -9,6 +9,8 @@
 #   scripts/gpu_run.sh e3-cache            # FashionSigLIP token cache (5.9GB)
 #   scripts/gpu_run.sh e3 EPOCHS [all]     # fine-tune arm gpu_noid_ft_e<EPOCHS>, 3 seeds, warm start from gpu_noid_s5
 # Env: SEEDS="0 1 2 3 4"  THREADS=4 (torch threads per process)
+#      e3 only: FT_SEEDS="0 1 2"; if the VRAM guard trips: FT_TOKENS_ON_CPU=1 (same expert name) and/or
+#      FT_GRAD_ITEMS=384 (a different recipe, so the expert becomes gpu_noid_ft_e<EPOCHS>_g384)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 RUNG="${1:?usage: gpu_run.sh e1|e1-long|e2-encode|e2|e3-cache|e3 ...}"
@@ -69,10 +71,15 @@ case "$RUNG" in
   e3)
     EPOCHS="${2:?epochs (<= 8)}"
     [ "${3:-}" = all ] && WORLDS="$ALL" || WORLDS="$GATE"
+    GRAD="${FT_GRAD_ITEMS:-512}"
+    NAME="gpu_noid_ft_e$EPOCHS"
+    [ "$GRAD" = 512 ] || NAME="${NAME}_g$GRAD"
+    CPU_TOKENS=""
+    [ -z "${FT_TOKENS_ON_CPU:-}" ] || CPU_TOKENS=--tokens-on-cpu
     for S in ${FT_SEEDS:-0 1 2}; do  # sequential: one fine-tune process uses most of the 24GB
       # shellcheck disable=SC2086
-      $PY -m src.gpu.train_ft --expert "gpu_noid_ft_e$EPOCHS" --init gpu_noid_s5 --worlds $WORLDS --seeds "$S" \
-        --epochs "$EPOCHS" --eval-every 1 2>&1 | tee "$LOG/gpu_noid_ft_e${EPOCHS}_seed$S.log"
+      $PY -m src.gpu.train_ft --expert "$NAME" --init gpu_noid_s5 --worlds $WORLDS --seeds "$S" --epochs "$EPOCHS" \
+        --grad-items "$GRAD" --eval-every 1 ${CPU_TOKENS:+"$CPU_TOKENS"} 2>&1 | tee "$LOG/${NAME}_seed$S.log"
     done
     ;;
   *) echo "unknown rung: $RUNG" >&2; exit 2 ;;
