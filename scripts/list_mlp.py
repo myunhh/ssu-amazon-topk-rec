@@ -59,7 +59,7 @@ def list_loss(logits, target, weight, mask):
     return (per_user[keep] / count[keep]).mean()
 
 
-def fit_list_mlp(config: dict, frames: list, test) -> tuple[np.ndarray, dict]:
+def fit_list_mlp(config: dict, frames: list, test, *, checkpoint_path: Path | None = None) -> tuple[np.ndarray, dict]:
     """`dse_rerank.fit_mlp` with user batches and BCE + LAMBDA x listwise loss; output stays sigmoid(z)."""
     import torch
     import torch.nn.functional as F
@@ -123,6 +123,10 @@ def fit_list_mlp(config: dict, frames: list, test) -> tuple[np.ndarray, dict]:
         for start in range(0, len(test), 250000):
             rows = slice(start, min(start + 250000, len(test)))
             raw[rows] = torch.sigmoid(body(normal_scores(test.values(rows, None, True))).squeeze(1)).cpu().numpy()
+    if checkpoint_path is not None:
+        from mlp_checkpoint import save_checkpoint
+
+        save_checkpoint(checkpoint_path, body, edges, test.names, params, config, "listwise")
     return raw, {"parameters": params, "lambda": LAMBDA, "batch_users": BATCH_USERS, "loss_history": history,
                  "sampling": sampling}
 

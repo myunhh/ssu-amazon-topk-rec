@@ -1,7 +1,7 @@
 # SSU DataScience — Amazon top-k recommendation
 
 Kaggle `ssu-data-science-amazon-top-k-recommendation` (36,043 users, 19,547 items, micro Recall@20).
-Best user-reported Public score: **0.08958** for [`pc_tgt12_main.csv`](runs/dse_rerank/pc_tgt12_main.csv) ([scores](runs/dse_rerank/public_scores_20261124.json), reported 2026-11-24): T6 XGBoost 20% + CatBoost 20% + ten pointwise MLPs 30% + ten listwise-loss MLPs 30%, item target E^1.2, calibration 0.10, no row normalization. The leaderboard is computed on the full test data.
+Best user-reported Public score: **0.08958** for [`pc_tgt12_main.csv`](https://github.com/myunhh/ssu-amazon-topk-rec/releases/download/submission-models-20261124/pc_tgt12_main.csv): T6 XGBoost 20% + CatBoost 20% + ten pointwise MLPs 30% + ten listwise-loss MLPs 30%, item target E^1.2, calibration 0.10, no row normalization (reported 2026-11-24). The leaderboard is computed on the full test data.
 The previous best, [`lb_g10_mlp60_main.csv`](runs/dse_rerank/lb_g10_mlp60_main.csv), scored 0.08956 with the same blend and calibration but target E ([scores](runs/dse_rerank/public_scores_20261123.json)). The new best gains 0.00002. The dev-best calibration variant `pc_row20` gained 13 dev hits but lost 0.00019 on Public; dev hit gains are not a reliable conversion to Public scores.
 The 25/25/25/25 blend at calibration 0.10, [`lb_cmix_g10_main.csv`](runs/dse_rerank/lb_cmix_g10_main.csv), scored 0.08955 ([scores](runs/dse_rerank/public_scores_20261122.json)).
 The same blend with calibration 0.15, [`near_list_cmix_main.csv`](runs/dse_rerank/near_list_cmix_main.csv), scored 0.08951 ([scores](runs/dse_rerank/public_scores_20261121.json)). Of the 2026-11-22 probes around it, MLP share 0.6 scored 0.08953, calibration 0.20 and MLP share 0.4 scored 0.08949, and 20 + 20 MLP members scored 0.08945.
@@ -16,6 +16,26 @@ The candidate-expansion run selected `order` using fixed validation gates for th
 The earlier `hillclimb_07931` experiment did not pass its gates or produce a submission. See [GPU_VERIFICATION.md](docs/GPU_VERIFICATION.md) for the comparisons and score receipts.
 
 처음 보는 분은 [아마존 추천 과제: 무엇을 받고 어떻게 채점하나?](docs/T3_MAIN_STUDY.html#start)부터 읽는다. [T3 main 지식 그래프](docs/T3_MAIN_STUDY.html#graph)와 [사용자 한 명의 추천 목록 만들기](docs/T3_MAIN_STUDY.html#lab)도 같은 파일에 있다. HTML을 브라우저에서 열면 데이터나 GPU 없이 실습할 수 있다.
+
+## Download the best submission and five unsubmitted candidates
+
+[GitHub Release: submission-models-20261124](https://github.com/myunhh/ssu-amazon-topk-rec/releases/tag/submission-models-20261124) contains the six CSVs, trained weights, feature dependencies, `manifest.json` and `SHA256SUMS`. This repository is private; downloads require access. No Kaggle upload is performed.
+
+The five candidates combine `tgt12` (Public 0.08958) with `row10` (0.08954). Their Public scores are **unmeasured**:
+
+| Candidate CSV | Combination | Local hit change vs tgt12 |
+|---|---|---:|
+| `cb_rank_t65_main.csv` | Top20 ranks, 65% tgt12 | +10 |
+| `cb_rank_t50_main.csv` | Top20 ranks, 50% tgt12 | +9 |
+| `cb_score_t80_main.csv` | User-normalized scores, 80% tgt12 | +4 |
+| `cb_rank_t80_main.csv` | Top20 ranks, 80% tgt12 | +2 |
+| `cb_score_t65_main.csv` | User-normalized scores, 65% tgt12 | +1 |
+
+These counts combine two overlapping local splits used for selection, not independent confirmation or Public predictions. All six recipes share **24 rerankers**: three XGBoost models, one CatBoost model, ten pointwise MLPs and ten listwise MLPs. The MLP checkpoints include fitted quantile boundaries and feature order, not just training configurations.
+
+Use [the saved-model replay instructions](docs/GPU_VERIFICATION.md#saved-model-release-20261124) for this exact ensemble. They require the original Kaggle data and CUDA but do not retrain the MLPs. The general training pipeline below is a separate reconstruction path, not the command for reproducing these six files.
+
+## Train from raw data
 
 Preparation, training and inference run entirely on the Linux CUDA server in the active Conda environment.
 No transferred inputs, private Release bundles, historical checkpoints or historical submission CSVs are required.

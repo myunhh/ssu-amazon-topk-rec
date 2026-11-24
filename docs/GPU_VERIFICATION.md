@@ -338,6 +338,66 @@ RoPE와 위치 없는 모델의 차이는 dev −81건, 확인 +14건으로 두 
 - 두 부모와 점수·순위 방식의 네 끝점 CSV가 원본 SHA256과 일치했다. 두 번째 export는 덮어쓰기를 거부했다. `before.sha256`, `round1_records.sha256`, 기존 및 새 CSV 영수증 25개가 모두 일치했다. 저장한 로컬 Top20 배열 24개를 숨긴 정답과 직접 대조해 적중·집합 해시·선택 순서를 확인했다([검증 로그](../dse_results/calib_blend/logs/cv_verification.log)).
 - runner는 exit 0으로 완료했고 세 case의 이번 scratch는 해제했다. 다른 tmpfs 데이터는 건드리지 않았다. 업로드하지 않았으며 Public 결과를 기다린다.
 
+### Saved-model Release 20261124
+
+[비공개 GitHub Release](https://github.com/myunhh/ssu-amazon-topk-rec/releases/tag/submission-models-20261124)에 최고점 `pc_tgt12_main.csv`와 위의 미제출 후보 다섯 개를 개별 CSV로 제공한다. 최고점의 Public은 0.08958이며 나머지 다섯 개의 Public은 미측정이다. GitHub 게시와 Kaggle 제출은 별개다.
+
+| Asset | 내용 |
+|---|---|
+| `rerankers-provenance.tar.gz` | XGBoost 3개, CatBoost 1개, pointwise MLP 10개, listwise MLP 10개, 분위수 경계·feature 순서·설정, 원본 T6 bag3 검증 CSV, protocol·lock·검증 기록 |
+| `candidate-models.tar.gz` | final case의 전 world 후보 생성 가중치·NoID/MI4 factor·Top100 및 완료 영수증 |
+| `static-features.tar.gz` | protocol에 SHA256으로 고정된 item/review/text/image feature 파일 10개 |
+| `manifest.json`, `SHA256SUMS` | 코드 commit, 환경, 파일별 SHA256, 모델 구성, Public 상태와 로컬 CV 근거 |
+
+가중치 저장·로딩은 `scripts/mlp_checkpoint.py`, 재현·패키징은 `scripts/publish_models.py`다. 원래 MLP 학습은 가중치를 남기지 않았으므로 동일 final 설정으로 20개를 복원하여 저장했다. 실행은 3,527.47초 후 exit 0으로 완료했다. 별도 프로세스로 로드한 20개 모델의 float32 예측이 학습 직후 배열과 원소별로 정확히 같았고, 두 부모 및 제출 CSV 여섯 개의 SHA256이 기존 파일과 일치했다. 여섯 validator가 모두 OK이며 각 파일은 36,043명 × 서로 다른 미관측 상품 20개다. 네 world의 frame 영수증과 frozen source도 변하지 않았다([검증 기록](../dse_results/publication/verification.json)).
+
+`weights_only=True` 로딩, feature 순서 불일치 거부, 기존 체크포인트 덮어쓰기 거부를 사용한다. CPU throwaway 검사는 item embedding 유무, NaN·범위 밖 입력, 정확한 예측 왕복, 오류 입력과 원본 보존을 통과했다. 재현 완료 후 이번 final scratch만 해제했다. 새 clone의 전체 재구성은 별도로 실행하지 않았으며 아래 명령은 같은 frozen 경로와 저장 가중치를 사용한다.
+
+#### 저장 모델에서 여섯 CSV 재현 확인
+
+원본 데이터 네 파일은 배포하지 않는다. manifest의 데이터 SHA256과 같은 `train.csv`, `train_reviews.jsonl`, `test.csv`, `item_meta.jsonl`이 필요하다. 기존 작업 공간의 파일을 덮어쓰지 않도록 **새 clone**에서 실행한다. Release를 읽을 GitHub 권한과 데이터 이용 자격이 필요하다.
+
+1. CUDA 환경을 준비한다. 이번 환경은 Python 3.13.9, PyTorch 2.14.1+cu130, NumPy 2.3.5, pandas 3.1.1, SciPy 1.16.3, XGBoost 3.4.1, CatBoost 1.2.10, NVIDIA GB10이다. 모델 압축 해제 후 tmpfs 여유 40 GiB와 디스크 여유 1 GiB를 실행 전에 검사한다. 다른 장비·버전의 비트 단위 동일성은 보장하지 않으며 해시가 다르면 실패한다.
+
+2. 새 clone에 Release를 내려받고 SHA256을 확인한다.
+
+   ```sh
+   gh repo clone myunhh/ssu-amazon-topk-rec ssu-topk-release
+   cd ssu-topk-release
+   repo=$PWD
+   assets=$(mktemp -d /dev/shm/submission-download.XXXXXX)
+   gh release download submission-models-20261124 \
+     --repo myunhh/ssu-amazon-topk-rec --dir "$assets"
+   (cd "$assets" && sha256sum -c SHA256SUMS)
+   git checkout "$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["code_commit"])' "$assets/manifest.json")"
+   for bundle in candidate-models static-features rerankers-provenance; do
+     tar -xzf "$assets/$bundle.tar.gz" -C "$repo"
+   done
+   mkdir -p "$repo/runs/dse_rerank"
+   cp -n "$assets"/*_main.csv "$repo/runs/dse_rerank/"
+   ```
+
+3. `RAW`를 원본 네 파일이 있는 절대 경로로 설정하고 final case에 연결한다.
+
+   ```sh
+   RAW=/absolute/path/to/kaggle-data
+   export REC_DATA_DIR="$RAW"
+   case_data="$repo/runs/cf_candidate_upgrade/cases/final/data"
+   mkdir -p "$case_data"
+   for name in train.csv train_reviews.jsonl test.csv item_meta.jsonl; do
+     ln -s "$RAW/$name" "$case_data/$name"
+   done
+   ```
+
+4. frozen source로 후보 특징을 재구성하고 저장된 모델에서 추론한다.
+
+   ```sh
+   cd "$repo/runs/cf_candidate_upgrade/execution"
+   PYTHONPATH="$PWD:$repo/scripts" python -u "$repo/scripts/publish_models.py" replay
+   ```
+
+   명령은 저장된 candidate 모델을 재사용하고 MLP 20개를 로드한다. 예측과 CSV 바이트를 다시 계산해 학습 영수증 및 다운로드된 CSV 해시와 비교한다. 원본 CSV는 덮어쓰지 않으며, 여섯 validator가 성공해야 완료한다. 정상 완료 후 이번 case의 큰 scratch만 해제한다. `build`는 가중치가 없는 최초 복원용이므로 Release 재현에는 사용하지 않는다.
+
 ### 최종 산출물 검증
 
 - `python -m src.validate_submission runs/cf_candidate_upgrade/submission.csv`가 `OK`를 반환했다.

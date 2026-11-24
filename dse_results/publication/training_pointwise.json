@@ -1,0 +1,452 @@
+{
+  "mlp_a": {
+    "checkpoint_sha256": "2f9cbc74e99ab70351bd59304f8b0a4e68d9303c07fe7deef44402a1f521b040",
+    "prediction_sha256": "9048adec9ee1a73c3fff2bd1101b4efc187c3ee1d46a7e3d3c15f9e24b0335e5",
+    "training": {
+      "parameters": {
+        "hidden": [
+          512,
+          256,
+          128
+        ],
+        "epochs": 6,
+        "learning_rate": 0.002,
+        "weight_decay": 1e-05,
+        "dropout": 0.1,
+        "batch": 4096,
+        "item_embedding": 0,
+        "item_decay": 0.001
+      },
+      "training_loss": [
+        0.16458291998022262,
+        0.08197719220517573,
+        0.08162905224502721,
+        0.08135212216066733,
+        0.08100702393620404,
+        0.08068517844893071
+      ],
+      "sampling": [
+        {
+          "world": "s0",
+          "rows": 2181325,
+          "positives": 29560
+        },
+        {
+          "world": "s1",
+          "rows": 2182092,
+          "positives": 29401
+        },
+        {
+          "world": "s2",
+          "rows": 2179994,
+          "positives": 29175
+        }
+      ]
+    }
+  },
+  "mlp_s1": {
+    "checkpoint_sha256": "7d84cdb1200b538c180cdd952d4946a7e1b55bfcfba001702d12e92ec2274e26",
+    "prediction_sha256": "f7cb1f9a075ad35075195c3b26bd8e5de95e081e20556e188fbc5e7d9c2e1534",
+    "training": {
+      "parameters": {
+        "hidden": [
+          512,
+          256,
+          128
+        ],
+        "epochs": 6,
+        "learning_rate": 0.002,
+        "weight_decay": 1e-05,
+        "dropout": 0.1,
+        "batch": 4096,
+        "item_embedding": 0,
+        "item_decay": 0.001
+      },
+      "training_loss": [
+        0.15873836254982107,
+        0.08197178608348911,
+        0.08160956427874831,
+        0.08132793567024997,
+        0.08100759257599198,
+        0.08067599075637016
+      ],
+      "sampling": [
+        {
+          "world": "s0",
+          "rows": 2181114,
+          "positives": 29560
+        },
+        {
+          "world": "s1",
+          "rows": 2183495,
+          "positives": 29401
+        },
+        {
+          "world": "s2",
+          "rows": 2178733,
+          "positives": 29175
+        }
+      ]
+    }
+  },
+  "mlp_s2": {
+    "checkpoint_sha256": "781ca6f2693c767addb588a20c4794c52543c6acc87ebeda58e7a71729448117",
+    "prediction_sha256": "0deb5b7963ca5ac94409d2d288848a233ec0c25c632b4a09cef91bd03861676e",
+    "training": {
+      "parameters": {
+        "hidden": [
+          512,
+          256,
+          128
+        ],
+        "epochs": 6,
+        "learning_rate": 0.002,
+        "weight_decay": 1e-05,
+        "dropout": 0.1,
+        "batch": 4096,
+        "item_embedding": 0,
+        "item_decay": 0.001
+      },
+      "training_loss": [
+        0.16381678447472364,
+        0.08194902018225461,
+        0.08161937845439576,
+        0.0813365515848349,
+        0.08102553324058223,
+        0.08065869002014361
+      ],
+      "sampling": [
+        {
+          "world": "s0",
+          "rows": 2183095,
+          "positives": 29560
+        },
+        {
+          "world": "s1",
+          "rows": 2182005,
+          "positives": 29401
+        },
+        {
+          "world": "s2",
+          "rows": 2181548,
+          "positives": 29175
+        }
+      ]
+    }
+  },
+  "mlp_s3": {
+    "checkpoint_sha256": "617a1b8f5ac6a861061020394d49fc0f2784c6d5f2c819db3334cc8555724a24",
+    "prediction_sha256": "d8f8d940be412472488b61bdf4b7eb27239166aa37c1a102ca3c719ee177c362",
+    "training": {
+      "parameters": {
+        "hidden": [
+          512,
+          256,
+          128
+        ],
+        "epochs": 6,
+        "learning_rate": 0.002,
+        "weight_decay": 1e-05,
+        "dropout": 0.1,
+        "batch": 4096,
+        "item_embedding": 0,
+        "item_decay": 0.001
+      },
+      "training_loss": [
+        0.16596129805353482,
+        0.08195132383133145,
+        0.08164771654658864,
+        0.08141103615015093,
+        0.08104136955452547,
+        0.08068831240246277
+      ],
+      "sampling": [
+        {
+          "world": "s0",
+          "rows": 2181853,
+          "positives": 29560
+        },
+        {
+          "world": "s1",
+          "rows": 2182700,
+          "positives": 29401
+        },
+        {
+          "world": "s2",
+          "rows": 2179747,
+          "positives": 29175
+        }
+      ]
+    }
+  },
+  "mlp_s4": {
+    "checkpoint_sha256": "876993e4e564c11bc7ce021cbdd5cdcea99a95a3f75893a5d6c6b30c92a11e71",
+    "prediction_sha256": "50acccc20738ef9153692b81e6e96d708254884b394e9e8bc4da9baa5d4e124d",
+    "training": {
+      "parameters": {
+        "hidden": [
+          512,
+          256,
+          128
+        ],
+        "epochs": 6,
+        "learning_rate": 0.002,
+        "weight_decay": 1e-05,
+        "dropout": 0.1,
+        "batch": 4096,
+        "item_embedding": 0,
+        "item_decay": 0.001
+      },
+      "training_loss": [
+        0.15394444486538023,
+        0.08195664557064408,
+        0.08162937034796235,
+        0.08136520233838052,
+        0.08100581161197305,
+        0.08068047291042287
+      ],
+      "sampling": [
+        {
+          "world": "s0",
+          "rows": 2182451,
+          "positives": 29560
+        },
+        {
+          "world": "s1",
+          "rows": 2182303,
+          "positives": 29401
+        },
+        {
+          "world": "s2",
+          "rows": 2179618,
+          "positives": 29175
+        }
+      ]
+    }
+  },
+  "mlp_w1024_d25": {
+    "checkpoint_sha256": "4165b05ef9be1d3bc1d09249bece5daa9677eca80faa58a79d2f35b378f3554f",
+    "prediction_sha256": "84bd03f13396f93a6e6c6bdfad6e4cda0df3f239136800f04bccda5d21e0dce5",
+    "training": {
+      "parameters": {
+        "hidden": [
+          1024,
+          512,
+          256
+        ],
+        "epochs": 6,
+        "learning_rate": 0.002,
+        "weight_decay": 1e-05,
+        "dropout": 0.25,
+        "batch": 4096,
+        "item_embedding": 0,
+        "item_decay": 0.001
+      },
+      "training_loss": [
+        0.12364050860965185,
+        0.08218848355156448,
+        0.08189020038546811,
+        0.08174047498504819,
+        0.08127487276120342,
+        0.08089411011433408
+      ],
+      "sampling": [
+        {
+          "world": "s0",
+          "rows": 2181325,
+          "positives": 29560
+        },
+        {
+          "world": "s1",
+          "rows": 2182092,
+          "positives": 29401
+        },
+        {
+          "world": "s2",
+          "rows": 2179994,
+          "positives": 29175
+        }
+      ]
+    }
+  },
+  "mlp_wd_s1": {
+    "checkpoint_sha256": "a5b55d0561a4805a7c19fab993e7f77b7d095f489492762986d4eac0b82a7628",
+    "prediction_sha256": "5e6d15ee20349fbc16981b9d095661152fd148501bef51b059ae5e69bfcad446",
+    "training": {
+      "parameters": {
+        "hidden": [
+          1024,
+          512,
+          256
+        ],
+        "epochs": 6,
+        "learning_rate": 0.002,
+        "weight_decay": 1e-05,
+        "dropout": 0.25,
+        "batch": 4096,
+        "item_embedding": 0,
+        "item_decay": 0.001
+      },
+      "training_loss": [
+        0.12357195160009372,
+        0.0821617942982229,
+        0.08188643553991129,
+        0.08156860481455465,
+        0.08127529512094794,
+        0.08085753047651026
+      ],
+      "sampling": [
+        {
+          "world": "s0",
+          "rows": 2181114,
+          "positives": 29560
+        },
+        {
+          "world": "s1",
+          "rows": 2183495,
+          "positives": 29401
+        },
+        {
+          "world": "s2",
+          "rows": 2178733,
+          "positives": 29175
+        }
+      ]
+    }
+  },
+  "mlp_wd_s2": {
+    "checkpoint_sha256": "8e9aa105e5318bacfbc5aed00adc6cf2cdb4de528657e6a4474c0f1614d7153d",
+    "prediction_sha256": "96fa1b8cdc7cc84828c66fa9f5f2d8c2b5a40e544874eb25cf6643ebb4fdff1e",
+    "training": {
+      "parameters": {
+        "hidden": [
+          1024,
+          512,
+          256
+        ],
+        "epochs": 6,
+        "learning_rate": 0.002,
+        "weight_decay": 1e-05,
+        "dropout": 0.25,
+        "batch": 4096,
+        "item_embedding": 0,
+        "item_decay": 0.001
+      },
+      "training_loss": [
+        0.12529256231896346,
+        0.08212934110141143,
+        0.08185647992890455,
+        0.08162199938494959,
+        0.08125421448199263,
+        0.08086940991192199
+      ],
+      "sampling": [
+        {
+          "world": "s0",
+          "rows": 2183095,
+          "positives": 29560
+        },
+        {
+          "world": "s1",
+          "rows": 2182005,
+          "positives": 29401
+        },
+        {
+          "world": "s2",
+          "rows": 2181548,
+          "positives": 29175
+        }
+      ]
+    }
+  },
+  "mlp_wd_s3": {
+    "checkpoint_sha256": "f4341b1b3ade40a9df3d7fc38cd77abe4b6504c961c0af0abb5f8e0d4a145031",
+    "prediction_sha256": "7dea6180de0eea9c072e8aa3c0b2e206b22ba582a6302775b097254d670d27af",
+    "training": {
+      "parameters": {
+        "hidden": [
+          1024,
+          512,
+          256
+        ],
+        "epochs": 6,
+        "learning_rate": 0.002,
+        "weight_decay": 1e-05,
+        "dropout": 0.25,
+        "batch": 4096,
+        "item_embedding": 0,
+        "item_decay": 0.001
+      },
+      "training_loss": [
+        0.12326356630046889,
+        0.08214836163386824,
+        0.08187498472766273,
+        0.08163242514898945,
+        0.08122268824621746,
+        0.08086604916338407
+      ],
+      "sampling": [
+        {
+          "world": "s0",
+          "rows": 2181853,
+          "positives": 29560
+        },
+        {
+          "world": "s1",
+          "rows": 2182700,
+          "positives": 29401
+        },
+        {
+          "world": "s2",
+          "rows": 2179747,
+          "positives": 29175
+        }
+      ]
+    }
+  },
+  "mlp_wd_s4": {
+    "checkpoint_sha256": "46db40e1b6e0519cb50f8852ea7402d899c5da918289a3e912bcc5e876731f61",
+    "prediction_sha256": "fff02cbe36c5063ca092b61ef351d963c7431a40d7fae73bb3b943d8a00a4ef7",
+    "training": {
+      "parameters": {
+        "hidden": [
+          1024,
+          512,
+          256
+        ],
+        "epochs": 6,
+        "learning_rate": 0.002,
+        "weight_decay": 1e-05,
+        "dropout": 0.25,
+        "batch": 4096,
+        "item_embedding": 0,
+        "item_decay": 0.001
+      },
+      "training_loss": [
+        0.12407731196015569,
+        0.08214271380219075,
+        0.08192750574109997,
+        0.08168204346847818,
+        0.08125869055968489,
+        0.08085161458955158
+      ],
+      "sampling": [
+        {
+          "world": "s0",
+          "rows": 2182451,
+          "positives": 29560
+        },
+        {
+          "world": "s1",
+          "rows": 2182303,
+          "positives": 29401
+        },
+        {
+          "world": "s2",
+          "rows": 2179618,
+          "positives": 29175
+        }
+      ]
+    }
+  }
+}

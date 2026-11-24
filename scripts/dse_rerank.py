@@ -233,7 +233,7 @@ def fit_lightgbm(config: dict, frames: list, test) -> tuple[np.ndarray, dict]:
     return raw, {"parameters": params, "rounds": rounds, "sampling": sampling}
 
 
-def fit_mlp(config: dict, frames: list, test) -> tuple[np.ndarray, dict]:
+def fit_mlp(config: dict, frames: list, test, *, checkpoint_path: Path | None = None) -> tuple[np.ndarray, dict]:
     """A feed-forward reranker on per-feature normal scores (255 training quantiles; missing values map to 0).
 
     `item_embedding` > 0 appends a learned vector per item id, decayed by `item_decay`.
@@ -299,6 +299,10 @@ def fit_mlp(config: dict, frames: list, test) -> tuple[np.ndarray, dict]:
         for start in range(0, len(test), 250000):
             rows = slice(start, min(start + 250000, len(test)))
             raw[rows] = torch.sigmoid(network(normal_scores(test.values(rows, None, True)), test_item[rows])).cpu().numpy()
+    if checkpoint_path is not None:
+        from mlp_checkpoint import save_checkpoint
+
+        save_checkpoint(checkpoint_path, body, edges, test.names, params, config, "pointwise", vectors)
     return raw, {"parameters": params, "training_loss": losses, "sampling": sampling}
 
 
