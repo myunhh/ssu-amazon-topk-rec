@@ -6,13 +6,12 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from runs.auto_submit.auto31 import build
 from src.context_cache import OUT, digest
 from src.data import N_ITEMS, load_test_users, load_train
 from src.validate_submission import validate
 
 
-def verify(path: Path, reference: Path) -> dict:
+def verify(path: Path, reference: Path | None = None) -> dict:
     errors = validate(str(path))
     if errors:
         raise ValueError("submission validation failed: " + "; ".join(errors))
@@ -30,16 +29,20 @@ def verify(path: Path, reference: Path) -> dict:
     seen = set(zip(train.user_id, train.item_id))
     if any((user, item) in seen for user, items in zip(expected, lists) for item in items):
         raise ValueError("observed interaction included in submission")
-    previous = pd.read_csv(reference).set_index("user_id").loc[expected, "item_id"]
-    overlaps = [len(set(items) & set(map(int, old.split()))) for items, old in zip(lists, previous)]
-    return {"path": str(path.resolve()), "sha256": digest(path), "rows": len(current),
-            "unique_users": int(current.user_id.nunique()), "items_per_user": 20,
-            "seen_interactions": 0, "reference": str(reference),
-            "users_with_changed_set": sum(value < 20 for value in overlaps),
-            "mean_top20_overlap": float(np.mean(overlaps) / 20)}
+    report = {"path": str(path), "sha256": digest(path), "rows": len(current),
+              "unique_users": int(current.user_id.nunique()), "items_per_user": 20, "seen_interactions": 0}
+    if reference is not None:
+        previous = pd.read_csv(reference).set_index("user_id").loc[expected, "item_id"]
+        overlaps = [len(set(items) & set(map(int, old.split()))) for items, old in zip(lists, previous)]
+        report.update(reference=str(reference),
+                      users_with_changed_set=int(sum(value < 20 for value in overlaps)),
+                      mean_top20_overlap=float(np.mean(overlaps)))
+    return report
 
 
 def export(name: str, component_weight: float = 1.0) -> list[Path]:
+    from runs.auto_submit.auto31 import build
+
     if not 0 < component_weight <= 1:
         raise ValueError("new-model component weight must be in (0, 1]")
     directory = OUT / "models" / name

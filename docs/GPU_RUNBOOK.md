@@ -1,113 +1,149 @@
-# GPU 서버 실행 가이드 (RTX 4090, 24GB)
+# GPU 서버 실행 가이드 (Linux CUDA, Conda)
 
-현재 최고 제출은 41번, Public 0.07821이다. **학습은 전부 서버에서 한다.** Mac은 데이터를 묶어 올리는 일만 하고
-아무것도 학습하지 않는다.
+사용자 보고 최고 Public 점수는 **0.08890**이며, 파일은 `runs/cf_candidate_upgrade/cases/final/results/order_observed/bag3_main.csv`다.
+같은 실행의 `runs/cf_candidate_upgrade/submission.csv`는 `bag3_full.csv`와 동일한 **0.08029** 파일이다.
+현재 경로는 **Linux CUDA 서버 한 대에서 원데이터 준비·학습·검증·추론을 모두 수행**한다.
+Mac 전송, GitHub Release 입력, 과거 체크포인트와 제출 CSV는 필요하지 않다.
 
-## 1. 역할
+서버 런처는 활성 Conda 환경의 `$CONDA_PREFIX/bin/python`을 사용한다. 현재 확인한 장비는 GB10 ARM64이며,
+환경 검증 결과는 `docs/GPU_VERIFICATION.md`에 기록한다. 아래 기존 RTX 4090 시간 추정은 GB10 측정값이 아니다.
 
-| 위치 | 하는 일 |
-|---|---|
-| Mac | 서버에 없는 입력을 GitHub Release로 올린다 (1회). 학습 없음 |
-| 서버 | 인코더 추론, expert 학습(GPU), 후보 특징 생성, 재랭커(XGBoost bag3 + CatBoost) 재학습, 게이트 판정, 제출 CSV 생성 |
+기존 제출본은 루트 `submission.csv`와 `submissions/ordering_rank411.csv`이며 Public 0.07931을 보존한다.
+후보 확장 실험의 사전 승격 기준은 `order` 전체 블렌드에서 통과했다. 최고 점수를 받은 파일은 같은 후보에 주력 모델만 적용한 결과다.
+두 결과 모두 보존했다. 도구로 업로드하거나 루트 제출본을 교체하지 않았다.
 
-```mermaid
-flowchart LR
-  M[Mac: Release 업로드<br/>gpu-inputs-v1, gpu-stack-v1] --> S1[서버: setup + 자체 검사]
-  S1 --> S2[expert 학습<br/>gpu_run.sh]
-  S2 --> S3[재랭커 재학습<br/>gpu_stack.sh validate]
-  S3 -->|promote: true| S4[gpu_stack.sh deploy<br/>제출 CSV]
+## 완료한 후보 확장 실험과 tmux 재개
+
+새 실험은 기존 0.07931 제출본을 보존한다. Qwen이나 새 공개 가중치를 받지 않는다.
+기존 후보와 NoID·MI4 Top50, 관측 리뷰 순서 이웃 Top50의 조합을 재학습해 비교했다.
+최종 선택은 Ordering 이웃 후보만 추가한 `order`다. 아래 명령은 상태 확인·동일 실행 재개용이며 제출을 위해 다시 돌릴 필요는 없다.
+설계와 승격 조건은 `plan/cf-candidate-upgrade.md`, 결과는 `docs/GPU_VERIFICATION.md`에 있다.
+
+```sh
+runs/cf_candidate_upgrade/execution/scripts/cf_candidate_run.sh start
+runs/cf_candidate_upgrade/execution/scripts/cf_candidate_run.sh status
+tmux attach -t cf-candidate-upgrade
 ```
+
+`start`는 detached 세션을 만들며 중복 실행을 거부한다. 터미널 연결 종료는 학습을 중단하지 않는다.
+서버 재부팅은 tmux를 종료한다. 같은 명령으로 다시 시작하면 저장한 epoch checkpoint에서 재개하고,
+사라진 전용 tmpfs 특징은 다시 만든다. 소스·입력이 바뀐 resume은 거부한다.
+현재 실행은 `execution/`의 동결 소스 workspace에서 재개한다. 이후 추가된 `src/new_baselines`와 분리하며,
+기존 protocol의 소스·입력 해시 검사를 그대로 적용한다. 출력은 원래 `runs/cf_candidate_upgrade/`에 남는다.
+
+- 로그와 진행 상태는 `runs/cf_candidate_upgrade/run.log`, `status.json`에 기록한다.
+- dev와 확인용 outer, 최종 학습은 서로 다른 관측 데이터와 모델을 사용한다.
+- `selection.json`은 dev 선택, `comparison.json`은 새 확인 split까지 포함한 판정이다.
+- 새 파일은 `runs/cf_candidate_upgrade/submission.csv`이며 제출 validator가 `OK`를 반환했다.
+- `export.json`은 `promoted`, `uploaded=false`다. 이는 내부 검증 판정이며 Kaggle 점수 개선을 뜻하지 않는다.
+- 모델·CSV·per-user hits·해시는 영구 보존한다. 완료 outer의 재생성 가능한 대형 배열만 정리하고 목록을 남긴다.
+
+학습 중인 source snapshot은 수정하지 않는다. 현재 실행 여부와 완료·실패는 `status.json`으로 구분한다.
+이전 실행의 입력을 재사용할 때 `cases/<name>/data*`와 root의 `evaluation/<name>.csv`는 하나의 분할 묶음이다.
+둘 중 하나만 옮기지 않는다. 정답은 학습 workspace 밖에 유지하고, raw hash·고정 seed로 재구성한 관측/정답의
+전체 CSV hash가 보존본과 일치하는지 학습 전에 확인한다. 이번 누락 복원 증거는 `evaluation_recovery.json`에 있다.
+
+## 1. 실행 경로
+
+`run_pipeline.sh`는 기존 모델 함수를 순서대로 호출한다. 101열 대조군을 만든 뒤 E0·E1을 비교하고,
+고정 게이트를 통과한 구성 중 검증 혼합 적중 수가 가장 높은 모델로 `submission.csv`를 생성한다.
+통과한 개선 모델이 없으면 대조군을 사용한다. Kaggle 제출과 GitHub 업로드는 자동 실행하지 않는다.
 
 **모델을 단순히 키우는 방향은 채택하지 않았다.** 상호작용이 61만 건뿐이라 사용자 Transformer를 넓히거나 깊게 해도
 이득이 없었다(d=256은 seed 평균 후 이득 0, 4층은 재랭커에서 −33). 크기는 사전학습 인코더(8B 텍스트 임베더,
 so400m 이미지)와 이미지 타워 미세조정에 쓴다. 후보 밖 상품 주입, 그래프 모델, LLM 재랭커는 기존 실험 결과가
 반대 방향이라 제외했다. 근거는 `runs/leaderboard_push_20261114/METHOD_REPORT_KO.md`.
 
-Ordering Artifact 사용이 이번 대회에 한해 허용되었다. 먼저 기존 추천기를 그대로 둔 상태에서 순서 특징의 추가 효과를
-분리해 확인한다. 실험 근거와 보고서 항목은 `refine-logs/EXPERIMENT_PLAN.md`, 실행 상태는
-`refine-logs/EXPERIMENT_TRACKER.md`에 기록한다. 추가 점수와 서버 소요 시간은 아직 측정하지 않았다.
+Ordering Artifact 사용이 이번 대회에 한해 허용되었다. 실험 근거와 보고서 항목은
+`refine-logs/EXPERIMENT_PLAN.md`를 참고한다. 실제 비교는 `runs/gpu_ladder/stack/*/validation/compare_*.json`,
+최종 선택은 `runs/gpu_ladder/pipeline/selection.json`에 기록한다.
 
-## 2. 준비
+## 2. 현재 Conda 환경에서 실행
 
-### Mac (1회, 완료 여부는 `docs/GPU_VERIFICATION.md` 참고)
-
-```sh
-scripts/mac_pack_inputs.sh core                       # 임베딩 3개 (142MB)
-scripts/mac_pack_inputs.sh images                     # 상품 이미지 + FashionSigLIP 스냅샷 (1.3GB)
-.venv/bin/python -m src.gpu.bundle pack --group stack # 재랭커 입력: 세계 7개 × 101개 특징 (원본 27GB, 업로드 약 19GB)
-.venv/bin/python -m src.gpu.bundle pack --group gram  # Content-Gram 입력 (E4용, 0.5GB)
-```
-
-`bundle pack`은 중단 후 다시 실행하면 올라간 파일을 건너뛴다. 끝나면 `src/gpu/stack.lock.json`을 커밋한다.
-
-### 서버
-
-필요한 것: `uv`, `gh`(이 저장소 접근 권한으로 로그인), Kaggle 인증(`~/.kaggle/kaggle.json` 또는
-`KAGGLE_USERNAME`/`KAGGLE_KEY`, 대회 규칙 동의), 디스크 약 80GB(재랭커 입력 27GB, Qwen3-8B 16GB, 토큰 캐시 6GB,
-환경과 모델 캐시), RAM 32GB 이상 권장(CatBoost 학습 시 약 10GB).
+현재 서버는 Conda `base`, Python 3.13.9, torch 2.14.1+cu130을 사용한다. 이미 환경 설치와 CUDA 검증을
+끝냈으므로 설치를 반복하지 않는다. 처음 설정하는 서버에서만 `scripts/gpu_setup.sh --env-only`를 실행한다.
+인자 없는 `scripts/gpu_setup.sh`는 환경 설치에 이어 원데이터 다운로드와 인코더 특징 생성까지 수행한다.
+기존 `stack`, `images`, `gram` 입력 그룹 인자는 더 이상 사용하지 않는다.
 
 ```sh
-gh repo clone myunhh/ssu-amazon-topk-rec && cd ssu-amazon-topk-rec
-scripts/gpu_setup.sh stack            # 환경, 대회 데이터, core 입력, 재랭커 입력, 검증
-scripts/gpu_setup.sh images gram      # E2 이미지 arm·E3, E4를 돌릴 때 추가
+cd /home/yhmin/ssu-amazon-topk-rec
+conda activate base
+./run_pipeline.sh
 ```
 
-### 기존 환경에서 E1 시작
+이 명령은 아래 모든 단계를 실행하며 마지막에 제출 형식·cohort·중복·상품 범위·관측 이력을 검증한다.
+단계별 재실행은 해당 이름을 인자로 넘긴다. 앞 단계의 입력이 있어야 한다.
 
-런처는 활성 Conda가 아니라 저장소의 `.venv/bin/python`을 사용한다. 이 환경에
-`requirements-gpu.txt`가 설치되어 있고 core 입력 4개의 해시가 검증되었다면 환경 설치를 반복할 필요 없다.
-E1에는 `images`, `gram`, `stack` 입력이 필요 없다.
+| 순서 | 명령 | 수행 내용 |
+|---|---|---|
+| 1 | `./run_pipeline.sh prepare` | Kaggle 데이터, MiniLM/BGE/CLIP/FashionSigLIP 다운로드·인코딩 |
+| 2 | `./run_pipeline.sh base` | 기본 attention 10-seed 검증·전체 학습, 리뷰 평균 벡터 |
+| 3 | `./run_pipeline.sh frames` | g1~g3, s0~s3, test의 기존 후보·45열 특징 |
+| 4 | `./run_pipeline.sh features` | joint20, Fashion Gram7, cross13, launch8 |
+| 5 | `./run_pipeline.sh experts` | 기존 seed0 NoID·MI4 특징 각4열 |
+| 6 | `./run_pipeline.sh legacy` | review/time attention, legacy XGB bag, count0.8 추론 |
+| 7 | `./run_pipeline.sh control` | 대조군 XGB 3-seed + CatBoost 검증 |
+| 8 | `./run_pipeline.sh improve` | E0 실제/교란 순서, E1 5-seed, 통과 시 결합 비교와 최종 선택 |
+| 9 | `./run_pipeline.sh submit` | 선택 모델 deployment 학습·추론, rank411을 `submission.csv`로 저장·검증 |
 
-대회 데이터가 없다면 먼저 Kaggle 대회 페이지에서 참가·규칙 동의를 완료한다.
-[API 설정](https://www.kaggle.com/settings/api)에서 발급한 토큰은 채팅이나 명령행에 쓰지 말고
-아래 로그인 프롬프트에 입력한다.
+Kaggle 최초 다운로드에는 인증과 대회 규칙 동의가 필요하다. 기존 인증이나 데이터 캐시가 있으면 로그인은
+반복하지 않는다. 인증이 없는 서버에서는 토큰을 채팅·명령행에 노출하지 말고 다음 프롬프트를 사용한다.
 
 ```sh
-.venv/bin/python -c 'import kagglehub; kagglehub.login(); print(kagglehub.competition_download("ssu-data-science-amazon-top-k-recommendation"))'
+python -c 'import kagglehub; kagglehub.login()'
 ```
 
-저장소 루트에서 실행한다. 검증 실패 시 학습을 시작하지 않으며, 성공하면 터미널 연결이 끊겨도 계속 학습한다.
-RTX 4090 한 장·CPU 32스레드에서는 seed 5개, 프로세스당 CPU 4스레드로 시작한다.
+### 복원한 전처리와 대조군
 
-```sh
-mkdir -p runs/gpu_ladder/logs
-if .venv/bin/python -m src.gpu.inputs verify --group core &&
-   .venv/bin/python -m src.gpu.worlds verify; then
-  nohup env CUDA_VISIBLE_DEVICES=0 THREADS=4 SEEDS="0 1 2 3 4" scripts/gpu_run.sh e1 \
-    > runs/gpu_ladder/logs/e1.log 2>&1 < /dev/null &
-  echo "E1 PID: $!"
-fi
-```
+과거 일부 생성 코드·설정이 저장소에 없으므로 과거 점수나 파일 해시의 완전 재현을 주장하지 않는다.
 
-진행 로그: `tail -F runs/gpu_ladder/logs/gpu_noid_s5_seed0.log runs/gpu_ladder/logs/gpu_mi4_s5_seed0.log`.
-MI4 로그는 NoID 학습이 끝난 뒤 생성된다. 전체 실행 오류·최종 보고서는 `runs/gpu_ladder/logs/e1.log`에 남는다.
-이 명령은 expert 학습만 한다. 이후 재랭커 검증·제출 CSV 생성에는 완성된
-`src/gpu/stack.lock.json`과 `stack` Release 입력이 별도로 필요하다.
+- 리뷰: 비어 있지 않은 `title`, `text`를 개행으로 연결한다. MiniLM max length 256, L2 정규화, float16이며
+  `(user,item)`이 train의 615,942개 상호작용과 정확히 일치하는지 확인한다.
+- 기본 이미지: 제공된 MAIN 이미지에 `sentence-transformers/clip-ViT-B-32`의 표준 전처리를 적용한다.
+  성공한 행을 정규화하고 결측 행은 재정규화하지 않은 평균 벡터로 채운다. FashionSigLIP의 결측 행은 기존 방식대로 0이다.
+- 기본 attention: text+category, d128·2층·4head, dropout/mask 0.2, max_len64, batch256, views2,
+  AdamW lr0.001·wd0.01, seed0~9. s0는 random20%·최대60 epoch·patience5이고,
+  다른 검증 세계는 각 seed의 선택 epoch를 재사용한다. 전체 데이터 모델은 기존 기록대로 7 epoch다.
+- seed0 NoID는 s0 최대30/나머지29 epoch, MI4-ID는 s0 최대12/나머지8 epoch인 기존 레시피다.
+- 재랭커는 45+20+36=101열, XGB 1500 rounds·3 seed, CatBoost 1000 iterations, 확률 50:50 혼합이다.
+  최종 추론은 legacy 두 점수와 사용자 내 순위를 4:1:1로 결합하고 기존 count 보정·calibration·edge boost를 적용한다.
 
-`gpu_setup.sh`는 다음을 확인하고 실패하면 멈춘다. 다시 실행하면 끝난 부분은 건너뛴다.
+공개 인코더 revision과 입력·출력 해시는 `*.prepare.json` 및 기존 Fashion manifest에 남는다.
+기존 `worlds.lock.json`, `ordering.lock.json`은 변경하지 않는다. 새로 만든 입력에 과거 `inputs.lock.json`이나
+과거 모델·CSV가 필요한 `stack check`를 적용하지 않는다. 실제 학습의 spec/completion과 제출 validator로 검증한다.
 
-- `src.gpu.worlds verify`: 세계 7개(g1, g2, g3, s0, s1, s2, test)의 분할이 Mac과 비트 단위로 같은지.
-- `src.gpu.inputs verify`, `src.gpu.bundle fetch`: 받은 모든 파일의 sha256.
-- `src.gpu.ordering verify`: `train_reviews.jsonl`의 sha256, 행 수, 사용자·상품 쌍이 고정 입력과 같은지.
-- `src.gpu.stack check` (학습 없음): Mac에서 저장한 XGBoost·CatBoost 모델을 서버가 조립한 s0 특징에 적용해 Mac의
-  예측과 같은지, 정답 수 8,931 / 9,001이 재현되는지, Mac의 주력 점수로 내보낸 CSV가 40·41번 파일과 바이트 단위로
-  같은지. 이 검사를 통과하면 서버의 특징 조립·평가·내보내기 경로가 Mac과 같다는 뜻이다.
+### 저장 공간과 재실행
 
-## 3. 대조군 (서버에서 1회)
+후보 배열·모델·인코더 캐시가 크다. 현재 디스크 여유만으로 중복 중간 파일을 모두 보관할 수 없어
+전용 `/dev/shm/amazon-topk-*`에 내부 검증 세계, 중복 joint 입력, 임시 pickle을 둔다.
+경로는 `runs/gpu_ladder/pipeline/scratch.json`에 기록한다. tmpfs는 RAM을 사용하며 재부팅하면 사라진다.
+최종 test 모델, deployment 예측과 CSV는 디스크에 남긴다. 이 설정에서 중간 단계 재개는 scratch가 남아 있을 때 가능하다.
 
-XGBoost와 CatBoost는 장비가 다르면 결과가 조금 달라진다. 그래서 비교 기준은 Mac의 수치가 아니라 **서버에서 같은
-레시피로 다시 학습한 대조군**이다.
+지속 저장소가 충분하면 첫 실행 때 `./run_pipeline.sh --scratch /large-disk/new-amazon-cache`를 지정한다.
+기존 실행의 scratch를 중간에 다른 경로로 바꾸지 않는다. 작업 전 여유 공간을 확인하며 사용자 파일을 지우지 않는다.
+캐시 해시나 학습 설정이 달라지면 조용히 덮어쓰지 않고 중단한다. 동시에 두 전체 pipeline을 실행하지 않는다.
 
-```sh
-scripts/gpu_stack.sh control          # g1~g3 학습 → s0 예측, CPU 재랭커 학습
-```
+로그는 `runs/gpu_ladder/pipeline/logs/`, E1 seed 로그는 `runs/gpu_ladder/logs/`에 남는다.
+선택 근거는 `selection.json`, 최종 CSV 검증 결과는 `submission.json`이며 둘 다 pipeline 디렉터리에 있다.
+기본 attention은 최대 5개 seed 프로세스를 병렬 실행한다. `--parallel-seeds 1`로 순차 실행할 수 있다.
+이 옵션은 초기 attention/legacy에 적용되며 E1은 기존 5-seed 런처를 사용한다.
 
-기대: bag 약 8,931, 혼합 약 9,001에서 수십 개 이내. 크게 다르면 이후 단계를 멈추고 원인을 찾는다.
+### 처음 환경을 설치하는 경우
+
+공유 base의 Streamlit 1.51.0은 pandas 3.x와 충돌한다. 이 서버는 Streamlit 1.56.0과 Bottleneck 1.6.1로
+호환성을 확인했다. setup은 공식 cu130 인덱스에서 PyTorch를 설치하고 `pip check`와 CUDA 행렬곱·역전파를 검사한다.
+NVIDIA ARM cuSPARSELt wheel의 내부 `sbsa` 태그 오류는 `scripts/gpu_repair_wheel.py`가 표준 wheel 도구로
+`aarch64` 태그와 RECORD를 재생성한다. 버전·runtime payload를 유지하고 native library SHA256 일치를 확인한다.
+
+## 3. 대조군
+
+비교 기준은 과거 수치가 아니라 **같은 서버·같은 복원 입력으로 학습한 대조군**이다.
+`./run_pipeline.sh control`은 g1~g3로 학습하고 s0에서 평가한다. 과거의 bag 8,931·혼합 9,001과 같다고 가정하지 않는다.
 
 ## 4. 사다리
 
-각 단계는 단독 게이트(expert 자체 점수)와 스택 게이트(재랭커에 넣었을 때)를 차례로 통과해야 다음으로 간다.
-단독 점수는 s0 하나만 보지 않는다. s0은 여러 번 선택에 쓰여 약 240개 낙관적이므로 s1/s2를 함께 본다.
+자동 pipeline은 E0와 E1을 비교한다. 단독 expert 점수는 s0/s1/s2에 기록하고, 채택은 아래 고정 스택 게이트로 결정한다.
+s0를 반복 사용한 선택 편향이 있으므로 다른 분할과 Public 성능이 같은 방향이라고 보장하지 않는다.
 
 ### E0. Ordering Artifact 비교
 
@@ -116,19 +152,19 @@ scripts/gpu_stack.sh control          # g1~g3 학습 → s0 예측, CPU 재랭�
 숫자 user ID, 원본 파일의 행 간격, 리뷰 본문은 순서 특징으로 쓰지 않는다.
 
 ```sh
-.venv/bin/python -m src.gpu.ordering probe --mode observed --worlds s0 s1 s2
-.venv/bin/python -m src.gpu.ordering probe --mode shuffled --worlds s0 s1 s2
+python -m src.gpu.ordering probe --mode observed --worlds s0 s1 s2
+python -m src.gpu.ordering probe --mode shuffled --worlds s0 s1 s2
 ORDERING=observed scripts/gpu_stack.sh validate ordering
 ORDERING=shuffled scripts/gpu_stack.sh validate ordering_shuffled
-.venv/bin/python -m src.gpu.stack compare --label ordering --control ordering_shuffled
+python -m src.gpu.stack compare --label ordering --control ordering_shuffled
 ```
 
 순서 교란 seed는 20261116, 이웃 반경은 2/8/32/128명으로 고정한다. 반경별 밀도 보정 지지율 4개와
 가장 가까운 소비자까지의 역거리 1개를 추가한다. 후보 집합과 기존 101개 특징은 그대로 유지한다.
-두 모델은 각각 `control`과 비교한다. 실제 순서 모델은 기존 스택 게이트를 통과하고, 교란 모델보다 bag3·혼합 적중 수가
-모두 높을 때만 채택한다. 마지막 비교 명령의 `promote`는 더 엄격한 기존 스택 임계값도 적용한다.
-`probe`는 학습 없이 거리별 후보 정밀도와 후보 밖 정답 수를 기록한다. 순서 교란 모델은 배포하지 않는다.
-실제 순서와 교란 순서의 비교 조건은 수동 채택 조건이다. 자동 deploy 게이트는 지정한 `CONTROL`과의 비교를 검사한다.
+두 모델은 각각 `control`과 비교한다. 자동 pipeline은 실제 순서 모델이 `control`과 교란 모델 양쪽에 대해
+기존 스택 게이트를 모두 통과해야 채택한다. `probe`는 학습 없이 거리별 후보 정밀도와 후보 밖 정답 수를 기록한다.
+순서 교란 모델은 배포하지 않는다. 직접 `deploy`를 호출하면 지정한 `CONTROL`에 대한 게이트만 검사하므로,
+수동 실행에서도 실제/교란 순서 비교를 생략하지 않는다.
 
 사용자 짝·홀 비교는 독립 분할 검증이 아니다. 같은 s0를 반복 사용한 선택 편향과 이웃 사용자 간 상관을 보고서에 적는다.
 기존 101개 특징의 보정 방식은 이번 변경으로 새로 검증되는 것이 아니다.
@@ -159,13 +195,16 @@ scripts/gpu_run.sh e1                      # gpu_noid_s5 (29 epoch), gpu_mi4_s5 
 NOID=gpu_noid_s5 MI4=gpu_mi4_s5 scripts/gpu_stack.sh validate e1
 ```
 
-| 단독 게이트 | 기준 |
-|---|---|
-| 이식 확인 | `gpu_noid_s5`의 s0 seed별 정답이 약 6,150~6,450 밖이면 이식 오류 |
-| NoID | 앙상블 s0 ≥ 6,600, s1 ≥ 6,300, s2 ≥ 6,330 |
-| MI4 | 앙상블 s0 ≥ 6,346 |
+아래 절대값은 과거 입력에서 정한 참고치이며, 새 전처리의 재현 성공 여부를 판정하는 기준은 아니다.
+자동 pipeline은 실제 s0/s1/s2 결과를 보고하고 동일 입력의 대조군 대비 스택 게이트를 적용한다.
 
-선택: cosine+EMA 긴 학습.
+| 과거 단독 점수 참고 | 기준 |
+|---|---|
+| NoID s0 seed별 | 약 6,150~6,450 |
+| NoID 앙상블 | s0 ≥ 6,600, s1 ≥ 6,300, s2 ≥ 6,330 |
+| MI4 앙상블 | s0 ≥ 6,346 |
+
+아래 긴 학습과 E2~E4는 수동 확장 실험이며 기본 pipeline에는 포함하지 않는다.
 
 ```sh
 scripts/gpu_run.sh e1-long 40              # s0·s1만
@@ -216,13 +255,13 @@ s0만 오르고 s1이 따라오지 않으면 과적합이므로 중단한다. �
 ### E4. 새 이미지 임베딩으로 Content-Gram 재구성
 
 Content-Gram은 지금까지 가장 큰 단일 이득(+114)을 낸 특징군이다. E2 이미지 임베딩이 있을 때만 한다.
-`scripts/gpu_setup.sh gram`이 먼저 필요하다. 닫힌 해라서 GPU는 쓰지 않는다(세계당 약 2분, RAM 약 10GB).
+기본 pipeline의 `frames` 단계까지 생성한 입력을 사용한다. 닫힌 해라서 GPU는 쓰지 않는다. 기존 시간·RAM 추정은 세계당 약 2분·10GB다.
 
 ```sh
-.venv/bin/python -m src.gpu.gram_swap --image artifacts/gpu/item_image_siglip2_so400m.npy --tag so400m --worlds g1 g2 g3 s0
+python -m src.gpu.gram_swap --image artifacts/gpu/item_image_siglip2_so400m.npy --tag so400m --worlds g1 g2 g3 s0
 GRAM=runs/gpu_ladder/gram_so400m scripts/gpu_stack.sh validate gram_so400m
 # 게이트 통과 후 배포 전에 나머지 세계의 특징을 만든다
-.venv/bin/python -m src.gpu.gram_swap --image artifacts/gpu/item_image_siglip2_so400m.npy --tag so400m --worlds s1 s2 test
+python -m src.gpu.gram_swap --image artifacts/gpu/item_image_siglip2_so400m.npy --tag so400m --worlds s1 s2 test
 ```
 
 이미지 가중치는 조정 대상이 아니다. 새 Gram의 평균 질량을 원본과 같게 자동으로 맞춘다.
@@ -245,23 +284,50 @@ GRAM=runs/gpu_ladder/gram_so400m scripts/gpu_stack.sh validate gram_so400m
 
 ```sh
 NOID=gpu_noid_s5 MI4=gpu_mi4_s5 scripts/gpu_stack.sh deploy e1    # s0·s1·s2 학습 → test 예측
-scripts/gpu_push_results.sh e1                                     # 선택: CSV와 보고서를 Release gpu-results로
 ```
 
-`deploy`는 `submissions/e1_rank111.csv`(순위 결합 1:1:1)와 `submissions/e1_rank411.csv`(4:1:1, 41번과 같은 방식)를
-만든다. 제출은 직접 한다. 한 번에 한 가지만 바꿔 제출해야 원인을 알 수 있다.
+`deploy`는 `submissions/e1_rank111.csv`와 `submissions/e1_rank411.csv`를 만든다.
+전체 pipeline은 선택한 모델의 rank411을 루트 `submission.csv`로 옮기고 동일 SHA256과 제출 계약을 확인한다.
+Kaggle 업로드는 별도로 직접 수행한다.
 
 ## 6. 지켜야 할 것
 
-- `src/gpu/` 밖의 기존 `src/*.py`는 수정하지 않는다. `stack check`의 재현 검사가 깨진다.
-- `gpu_setup.sh`, `gpu_run.sh`, `gpu_stack.sh`는 Mac에서 실행하면 학습·설치 전에 종료한다. CUDA가 없으면 expert 학습을 시작하지 않는다.
+- 학습 중에는 manifest에 기록된 소스·입력을 변경하지 않는다. 캐시 검사를 우회하거나 과거 lock을 새 값으로 덮어쓰지 않는다.
+- 서버 런처는 활성 Conda를 요구하고 CUDA가 없으면 학습을 시작하지 않는다.
 - expert 하나의 세계 7개는 반드시 같은 장비에서 학습한다.
-- 한 번의 학습 안에서 s0 점수가 가장 좋은 epoch를 고르지 않는다. 모든 세계가 마지막 epoch 가중치를 쓴다. 긴 학습의
-  총 epoch(40/80)와 E3의 epoch 수는 s0·s1로 한 번 정해 고정하는 레시피 선택이다. 이 선택 때문에 s0 스택 점수가
-  낙관적일 수 있으므로 s1/s2 단독 점수와 실제 제출로 확인한다.
+- E1은 모든 세계에서 고정한 최종 epoch를 사용한다. 대조군의 기존 s0 epoch 선택과 구분한다.
+  긴 학습의 총 epoch나 E3 예산을 고를 때도 s0 선택 편향을 기록하고 s1/s2를 함께 본다.
 - Amazon Reviews 2023으로 학습된 체크포인트(BLaIR 등)는 쓰지 않는다. 원본 상호작용 데이터 사용 금지 규칙과 충돌한다.
 - 게이트 수치는 결과를 보기 전에 정했다. 결과를 본 뒤 낮추지 않는다.
 
 ## 7. 검증 범위
 
-`docs/GPU_VERIFICATION.md`에 Mac에서 실제로 확인한 항목과 확인하지 못한 항목을 적었다.
+`docs/GPU_VERIFICATION.md`에 현재 서버의 실제 관측과 과거 검증 기록을 구분해 적었다.
+
+## 8. 추가 랭킹 실험 재현
+
+`src.gpu.hillclimb`는 기존 106열 특징과 실제 모델 예측을 재사용한다. 기존 `run_pipeline.sh`를 다시 실행하지 않는다.
+현재 Conda 환경의 XGBoost 3.4.1 CPU hist, 16 threads로 실행했다. 환경 설치나 다운로드는 추가하지 않았다.
+
+```sh
+conda activate base
+python -u -B -m src.gpu.hillclimb run
+```
+
+명령 내부 순서는 `preflight`, `search`, `confirm`, `export`다. 완료된 결과는 봉인된 receipt를 검사한 뒤 재사용한다.
+같은 설정을 재실행해도 기존 0.07931 제출본을 덮어쓰지 않는다.
+
+1. 관측 순서의 128명 블록을 고정 seed로 나눠 탐색 사용자 21,632명과 확인 사용자 14,411명을 분리한다.
+2. CatBoost 비중 25%, 50%, 75%를 탐색 사용자에서 비교한다.
+3. 전체 후보 query를 보존한 `rank:pairwise`와 `rank:ndcg`를 각각 1,000 rounds 학습한다.
+4. 사용자 내 순위 결합 비중 10%, 25%, 50%를 비교한다. 선택한 설정만 두 seed를 추가 학습하고 확인 집합을 평가한다.
+5. 전체 적중 +50 이상, 확인 적중 +15 이상, 확인 집단 짝·홀 비감소, 모든 seed -10 이상일 때만 최종 학습과 CSV 생성을 허용한다.
+
+이번 결과는 pairwise 10% 결합, CatBoost 50%다. 전체 적중은 18개 증가했지만 한 seed가 28개 감소해 미채택했다.
+`export`는 `status: not_promoted`, `new_csv: null`로 종료했다. `submission_improved.csv`를 생성하지 않았다.
+기존 승격 기준이나 receipt를 수정해 export를 강제하지 않는다.
+
+기록은 `runs/gpu_ladder/hillclimb_07931/`의 `protocol.json`, `search/results.json`,
+`selection_frozen.json`, `confirmation/comparison.json`, `export.json`, `decision.tsv`에 있다.
+확인 사용자도 과거 s0 실험에는 사용됐으므로 독립된 새 holdout이 아니다. 검증 수치는 주력 구성 요소에 대한 것이며
+최종 4:1:1 블렌드 전체나 Public 점수가 아니다. 모든 학습 결과와 검증 범위는 `GPU_VERIFICATION.md`에 기록했다.

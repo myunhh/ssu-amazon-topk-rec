@@ -1,0 +1,58 @@
+{
+  "case": "final",
+  "kind": "fit",
+  "name": "mlp_wd_s3",
+  "config": {
+    "name": "mlp_wd_s3",
+    "seed": 3,
+    "model": "mlp",
+    "mlp": {
+      "hidden": [
+        1024,
+        512,
+        256
+      ],
+      "dropout": 0.25
+    }
+  },
+  "parameters": {
+    "hidden": [
+      1024,
+      512,
+      256
+    ],
+    "epochs": 6,
+    "learning_rate": 0.002,
+    "weight_decay": 1e-05,
+    "dropout": 0.25,
+    "batch": 4096,
+    "item_embedding": 0,
+    "item_decay": 0.001
+  },
+  "training_loss": [
+    0.12326356630046889,
+    0.08214836163386824,
+    0.08187498472766273,
+    0.08163242514898945,
+    0.08122268824621746,
+    0.08086604916338407
+  ],
+  "sampling": [
+    {
+      "world": "s0",
+      "rows": 2181853,
+      "positives": 29560
+    },
+    {
+      "world": "s1",
+      "rows": 2182700,
+      "positives": 29401
+    },
+    {
+      "world": "s2",
+      "rows": 2179747,
+      "positives": 29175
+    }
+  ],
+  "seconds": 39
+}

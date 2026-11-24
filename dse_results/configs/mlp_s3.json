@@ -1,0 +1,5 @@
+{
+  "name": "mlp_s3",
+  "seed": 3,
+  "model": "mlp"
+}

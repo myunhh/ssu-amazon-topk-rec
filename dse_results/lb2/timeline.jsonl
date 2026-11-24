@@ -1,0 +1,6 @@
+{"state": "running", "case": "final", "stage": "lb_probe.py", "args": ["in-export", "--case", "final", "--round", "2"], "updated": 1795325318.1511426, "pid": 4104685}
+{"state": "done", "command": "export", "case": "final", "updated": 1795325339.8670495, "pid": 4104685}
+{"state": "running", "case": "final", "stage": "lb_probe.py", "args": ["in-export", "--case", "final", "--round", "2"], "updated": 1795325341.0484447, "pid": 4105015}
+{"state": "failed", "command": "export", "error": "CalledProcessError(1, ['/home/yhmin/anaconda3/bin/python', '-u', '/home/yhmin/ssu-amazon-topk-rec/scripts/lb_probe.py', 'in-export', '--case', 'final', '--round', '2'])", "updated": 1795325342.6914167, "pid": 4105015}
+{"state": "running", "case": "dev", "stage": "lb_probe.py", "args": ["in-dev", "--case", "dev", "--round", "2"], "updated": 1795328860.6533635, "pid": 23460}
+{"state": "done", "command": "dev", "case": "dev", "updated": 1795328888.2306037, "pid": 23460}

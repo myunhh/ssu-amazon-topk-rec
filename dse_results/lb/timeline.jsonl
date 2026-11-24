@@ -1,0 +1,10 @@
+{"state": "running", "case": "final", "stage": "lb_probe.py", "args": ["in-scores", "--case", "final"], "updated": 1795229643.9557307, "pid": 1151011}
+{"state": "done", "command": "scores", "case": "final", "updated": 1795230358.818503, "pid": 1151011}
+{"state": "running", "case": "final", "stage": "lb_probe.py", "args": ["in-export", "--case", "final"], "updated": 1795230360.1341307, "pid": 1165286}
+{"state": "done", "command": "export", "case": "final", "updated": 1795230383.9643934, "pid": 1165286}
+{"state": "running", "case": "final", "stage": "lb_probe.py", "args": ["in-export", "--case", "final"], "updated": 1795230385.260528, "pid": 1165638}
+{"state": "failed", "command": "export", "error": "CalledProcessError(1, ['/home/yhmin/anaconda3/bin/python', '-u', '/home/yhmin/ssu-amazon-topk-rec/scripts/lb_probe.py', 'in-export', '--case', 'final'])", "updated": 1795230386.9804654, "pid": 1165638}
+{"state": "running", "case": "dev", "stage": "lb_probe.py", "args": ["in-scores", "--case", "dev"], "updated": 1795233869.394231, "pid": 1275710}
+{"state": "done", "command": "scores", "case": "dev", "updated": 1795234610.2771404, "pid": 1275710}
+{"state": "running", "case": "dev", "stage": "lb_probe.py", "args": ["in-dev", "--case", "dev"], "updated": 1795234611.5152986, "pid": 1336350}
+{"state": "done", "command": "dev", "case": "dev", "updated": 1795234636.5626717, "pid": 1336350}

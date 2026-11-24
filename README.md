@@ -1,42 +1,65 @@
 # SSU DataScience — Amazon top-k recommendation
 
 Kaggle `ssu-data-science-amazon-top-k-recommendation` (36,043 users, 19,547 items, micro Recall@20).
-Best submission so far: #41, Public 0.07821.
+Best user-reported Public score: **0.08958** for [`pc_tgt12_main.csv`](runs/dse_rerank/pc_tgt12_main.csv) ([scores](runs/dse_rerank/public_scores_20261124.json), reported 2026-11-24): T6 XGBoost 20% + CatBoost 20% + ten pointwise MLPs 30% + ten listwise-loss MLPs 30%, item target E^1.2, calibration 0.10, no row normalization. The leaderboard is computed on the full test data.
+The previous best, [`lb_g10_mlp60_main.csv`](runs/dse_rerank/lb_g10_mlp60_main.csv), scored 0.08956 with the same blend and calibration but target E ([scores](runs/dse_rerank/public_scores_20261123.json)). The new best gains 0.00002. The dev-best calibration variant `pc_row20` gained 13 dev hits but lost 0.00019 on Public; dev hit gains are not a reliable conversion to Public scores.
+The 25/25/25/25 blend at calibration 0.10, [`lb_cmix_g10_main.csv`](runs/dse_rerank/lb_cmix_g10_main.csv), scored 0.08955 ([scores](runs/dse_rerank/public_scores_20261122.json)).
+The same blend with calibration 0.15, [`near_list_cmix_main.csv`](runs/dse_rerank/near_list_cmix_main.csv), scored 0.08951 ([scores](runs/dse_rerank/public_scores_20261121.json)). Of the 2026-11-22 probes around it, MLP share 0.6 scored 0.08953, calibration 0.20 and MLP share 0.4 scored 0.08949, and 20 + 20 MLP members scored 0.08945.
+The previous best was [`t6_near6_mlp10_main.csv`](runs/dse_rerank/t6_near6_mlp10_main.csv) at 0.089441 ([record](runs/dse_rerank/public_score.json)), then T6 [`t6_near6_bag3_main.csv`](runs/t6_features/t6_near6_bag3_main.csv) at 0.08891 and T3 [`bag3_main.csv`](runs/cf_candidate_upgrade/cases/final/results/order_observed/bag3_main.csv) at 0.08890; T3's [`submission.csv`](runs/cf_candidate_upgrade/submission.csv) is `bag3_full.csv` at 0.08029.
+Root [`submission.csv`](submission.csv) remains `submissions/ordering_rank411.csv` (0.07931). None of these files requires retraining.
+A context-aware reweighting of the same scores (`scripts/stack_blend.py`, 2026-11-20) lost to the fixed blend on dev (−38 hits, [`dse_results/stack/dev.json`](dse_results/stack/dev.json)) and produced no submission file.
+Listwise-loss MLP members (`scripts/list_mlp.py`, 2026-11-20) beat the pointwise MLPs alone by 80 dev hits but added only +13 to the blend ([`dse_results/list/dev.json`](dse_results/list/dev.json)), below the +62 gate, so no submission file was produced.
+Measuring why: the listwise MLPs mostly find the same true items XGBoost and CatBoost already find (cause `overlap`); the best re-weighting reached +31 hits, also below the gate ([`dse_results/list_weights/dev.json`](dse_results/list_weights/dev.json)).
+Five near-miss files were then exported anyway (2026-11-21). On Public, the two blends without a weight search scored best (cmix 0.08951, cnew 0.08949) and the dev-best grid weights scored worst (0.08935).
 
-All model fitting belongs on the Linux RTX 4090 server. The Mac prepares inputs and runs training-free checks.
+The candidate-expansion run selected `order` using fixed validation gates for the full blend; `bag3_main.csv` omits the two legacy models.
+The earlier `hillclimb_07931` experiment did not pass its gates or produce a submission. See [GPU_VERIFICATION.md](docs/GPU_VERIFICATION.md) for the comparisons and score receipts.
 
-| Where | What |
+처음 보는 분은 [아마존 추천 과제: 무엇을 받고 어떻게 채점하나?](docs/T3_MAIN_STUDY.html#start)부터 읽는다. [T3 main 지식 그래프](docs/T3_MAIN_STUDY.html#graph)와 [사용자 한 명의 추천 목록 만들기](docs/T3_MAIN_STUDY.html#lab)도 같은 파일에 있다. HTML을 브라우저에서 열면 데이터나 GPU 없이 실습할 수 있다.
+
+Preparation, training and inference run entirely on the Linux CUDA server in the active Conda environment.
+No transferred inputs, private Release bundles, historical checkpoints or historical submission CSVs are required.
+
+| Path | Purpose |
 |---|---|
-| `src/` | Candidate generation, feature builders and the GBDT reranker behind submissions 01–41 (produced on the Mac). Do not edit: the server self-check reproduces its results. |
-| `src/gpu/` | Server pipeline: neural experts (`train_frozen`, `train_ft`, `encode_*`), feature emission (`emit`, `gram_swap`, `ordering`), reranker fitting, gates and export (`stack`), transport (`bundle`, `inputs`). |
-| `scripts/` | `gpu_*.sh` run on the server, `mac_pack_inputs.sh` on the Mac. |
-| `docs/GPU_RUNBOOK.md` | Step-by-step guide (Korean). |
-| `docs/GPU_VERIFICATION.md` | What was verified without the server and what was not. |
-| `refine-logs/EXPERIMENT_PLAN.md` | Ordering Artifact ablations, leakage boundaries and final-report requirements. |
-| `DESIGN.md`, `runs/leaderboard_push_20261114/*.md` | Design and experiment history. |
-
-Not in git: competition data (`kagglehub`), `runs/` caches, `artifacts/*.npy`, `submissions/`. The server gets what it
-needs from release assets of this repository: `gpu-inputs-v1` (embeddings, images, model snapshot) and `gpu-stack-v1`
-(reranker inputs, 7 worlds × 101 features).
+| `run_pipeline.sh` | Raw competition data → features → training → validation trials → selected-model inference → `submission.csv` |
+| `src/gpu/prepare.py` | Download competition data and pinned public encoders; create text, review and image features |
+| `src/gpu/pipeline.py` | Invoke existing candidate generators, expert trainers, legacy models and reranker in dependency order |
+| `src/gpu/stack.py` | XGBoost/CatBoost fitting, fixed promotion gates and submission export |
+| `src/gpu/hillclimb.py` | Bounded pairwise/NDCG ranking trials, held-apart user confirmation, guarded export without overwriting the original |
+| `docs/GPU_RUNBOOK.md` | Commands, reconstruction choices, storage requirements and experiment rules |
+| `docs/GPU_VERIFICATION.md` | Observed verification results, separated from historical records |
+| `DESIGN.md`, `runs/leaderboard_push_20261114/*.md` | Model design and experiment history |
 
 ```sh
-# server
-scripts/gpu_setup.sh stack                    # env, data, inputs, training-free self-check against the Mac results
-scripts/gpu_stack.sh control                  # reference re-fit of the unchanged recipe
-ORDERING=observed scripts/gpu_stack.sh validate ordering
-ORDERING=shuffled scripts/gpu_stack.sh validate ordering_shuffled
-scripts/gpu_run.sh e1                         # 5-seed expert ensembles
-NOID=gpu_noid_s5 MI4=gpu_mi4_s5 scripts/gpu_stack.sh validate e1    # gates; deploy only on "promote": true
+conda activate base
+
+# Only on an unconfigured environment:
+# scripts/gpu_setup.sh --env-only
+
+./run_pipeline.sh
 ```
 
-Training-free preparation checks on the Mac:
+The launcher uses `$CONDA_PREFIX/bin/python`, not `.venv` or `uv`. Kaggle credentials and accepted competition rules
+are needed for the first data download. The current GB10 Conda environment is already configured; do not reinstall it
+before every run.
 
-```sh
-DYLD_LIBRARY_PATH=$PWD/.venv/lib/python3.13/site-packages/torch/lib \
-PYTHONPATH=runs/leaderboard_push_20261114/catboost/vendor:$PWD \
-.venv/bin/python -m pytest tests/test_gpu_bundle.py tests/test_gpu_stack.py tests/test_gpu_ordering.py tests/test_gpu_emit.py -q
-```
+The default run reconstructs the 101-feature control, evaluates observed/shuffled file-order features and five-seed
+NoID/MI4 ensembles, then deploys the best candidate passing the fixed validation gates. If no candidate passes,
+it deploys the control. It does not upload to Kaggle or GitHub.
 
-`gpu_setup.sh` runs the complete GPU test set on the server, including opt-in fitting tests with `RUN_TRAINING_TESTS=1`.
-Ordering is permitted only for this competition. Compare it with both an artifact-free control and shuffled user order.
-The report must separate its effect from the conventional recommender improvements and disclose its generalization limits.
+Outputs:
+
+- `submission.csv`: validated `user_id,item_id`, all 36,043 test users, 20 distinct unseen items each.
+- `runs/gpu_ladder/pipeline/selection.json`: validation counts, eligibility and selected recipe.
+- `runs/gpu_ladder/pipeline/submission.json`: CSV hash and validation receipt.
+- `runs/gpu_ladder/pipeline/logs/`: per-stage logs; expert seed logs also live under `runs/gpu_ladder/logs/`.
+
+Large intermediate caches use a dedicated `/dev/shm/amazon-topk-*` directory by default. It consumes RAM and is lost
+on reboot. Final test models, inference arrays and the submission remain on disk. Use `--scratch /path/to/new-directory`
+on a sufficiently large persistent filesystem to keep intermediates across reboots. Existing user files are not deleted;
+only generated scratch pickles are removed after conversion to candidate arrays.
+
+Some historical preprocessing files were never committed. Review text formatting, legacy CLIP preparation and base
+attention settings are explicitly reconstructed, so this is not a byte-for-byte reproduction of historical #41.
+Ordering is competition-specific; its effect is tested against both the ordinary control and shuffled ordering.

@@ -1,0 +1,27 @@
+{
+  "case": "dev",
+  "kind": "blend",
+  "name": "b_m5_w40",
+  "hits": 10316,
+  "reference_hits": 10275,
+  "delta_hits": 41,
+  "ci_low": -8.939395602695925e-05,
+  "ci_high": 0.000777085410153847,
+  "seconds": 3,
+  "config": {
+    "name": "b_m5_w40",
+    "terms": {
+      "t6_seed0": 0.09999999999999999,
+      "t6_seed1": 0.09999999999999999,
+      "t6_seed2": 0.09999999999999999,
+      "t6_cat": 0.3,
+      "mlp_a": 0.08,
+      "mlp_s1": 0.08,
+      "mlp_s2": 0.08,
+      "mlp_s3": 0.08,
+      "mlp_s4": 0.08
+    }
+  },
+  "reference": "t6 bag3 main",
+  "gate_margin_hits": 62
+}

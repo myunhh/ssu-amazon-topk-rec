@@ -1,0 +1,27 @@
+{
+  "case": "dev",
+  "kind": "blend",
+  "name": "b_wd5_w50",
+  "hits": 10317,
+  "reference_hits": 10275,
+  "delta_hits": 42,
+  "ci_low": -0.00014385180440954867,
+  "ci_high": 0.0008321855126542101,
+  "seconds": 3,
+  "config": {
+    "name": "b_wd5_w50",
+    "terms": {
+      "t6_seed0": 0.08333333333333333,
+      "t6_seed1": 0.08333333333333333,
+      "t6_seed2": 0.08333333333333333,
+      "t6_cat": 0.25,
+      "mlp_w1024_d25": 0.1,
+      "mlp_wd_s1": 0.1,
+      "mlp_wd_s2": 0.1,
+      "mlp_wd_s3": 0.1,
+      "mlp_wd_s4": 0.1
+    }
+  },
+  "reference": "t6 bag3 main",
+  "gate_margin_hits": 62
+}

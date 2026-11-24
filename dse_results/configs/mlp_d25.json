@@ -1,0 +1,8 @@
+{
+  "name": "mlp_d25",
+  "seed": 0,
+  "model": "mlp",
+  "mlp": {
+    "dropout": 0.25
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "case": "dev",
+  "kind": "fit",
+  "name": "g_mcw1",
+  "hits": 10262,
+  "reference_hits": 10288,
+  "delta_hits": -26,
+  "ci_low": -0.0005286740638402743,
+  "ci_high": 0.00012113217738676941,
+  "alone_hits": 10221,
+  "alone_reference_hits": 10224,
+  "seconds": 152,
+  "config": {
+    "name": "g_mcw1",
+    "seed": 0,
+    "xgb": {
+      "device": "cuda",
+      "min_child_weight": 1.0
+    }
+  },
+  "parameters": {
+    "objective": "binary:logistic",
+    "tree_method": "hist",
+    "max_depth": 5,
+    "eta": 0.02,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "min_child_weight": 1.0,
+    "lambda": 10.0,
+    "max_bin": 255,
+    "device": "cuda",
+    "seed": 0,
+    "nthread": 8
+  },
+  "rounds": 1500,
+  "sampling": [
+    {
+      "world": "s0",
+      "rows": 2172762,
+      "positives": 21474
+    },
+    {
+      "world": "s1",
+      "rows": 2174559,
+      "positives": 21412
+    },
+    {
+      "world": "s2",
+      "rows": 2173110,
+      "positives": 21455
+    }
+  ],
+  "reference": "t6_seed0 + t6_cat"
+}

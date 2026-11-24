@@ -1,0 +1,6 @@
+{
+  "name": "mlp_neg100",
+  "seed": 0,
+  "model": "mlp",
+  "negative_rate": 1.0
+}

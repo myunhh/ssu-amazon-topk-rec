@@ -1,0 +1,8 @@
+{
+  "name": "mlp_b16k",
+  "seed": 0,
+  "model": "mlp",
+  "mlp": {
+    "batch": 16384
+  }
+}

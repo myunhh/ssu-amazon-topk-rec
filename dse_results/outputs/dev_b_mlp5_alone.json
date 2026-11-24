@@ -1,0 +1,23 @@
+{
+  "case": "dev",
+  "kind": "blend",
+  "name": "b_mlp5_alone",
+  "hits": 10227,
+  "reference_hits": 10275,
+  "delta_hits": -48,
+  "ci_low": -0.0010010860123756322,
+  "ci_high": 0.00024030359299787203,
+  "seconds": 3,
+  "config": {
+    "name": "b_mlp5_alone",
+    "terms": {
+      "mlp_a": 0.2,
+      "mlp_s1": 0.2,
+      "mlp_s2": 0.2,
+      "mlp_s3": 0.2,
+      "mlp_s4": 0.2
+    }
+  },
+  "reference": "t6 bag3 main",
+  "gate_margin_hits": 62
+}

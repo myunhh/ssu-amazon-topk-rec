@@ -1,0 +1,8 @@
+{
+  "name": "g_d7",
+  "seed": 0,
+  "xgb": {
+    "device": "cuda",
+    "max_depth": 7
+  }
+}

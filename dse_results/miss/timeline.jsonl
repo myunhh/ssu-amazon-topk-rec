@@ -1,0 +1,6 @@
+{"state": "running", "case": "final", "stage": "near_export.py", "args": ["in-export", "--case", "final"], "updated": 1795194269.1251888, "pid": 48472}
+{"state": "done", "command": "export", "case": "final", "updated": 1795194290.2260592, "pid": 48472}
+{"state": "running", "case": "final", "stage": "near_export.py", "args": ["in-export", "--case", "final"], "updated": 1795194291.4906313, "pid": 49213}
+{"state": "failed", "command": "export", "error": "CalledProcessError(1, ['/home/yhmin/anaconda3/bin/python', '-u', '/home/yhmin/ssu-amazon-topk-rec/scripts/near_export.py', 'in-export', '--case', 'final'])", "updated": 1795194293.0414214, "pid": 49213}
+{"state": "running", "case": "dev", "stage": "near_export.py", "args": ["in-miss", "--case", "dev"], "updated": 1795197390.9870567, "pid": 153017}
+{"state": "done", "command": "miss", "case": "dev", "updated": 1795197400.1255133, "pid": 153017}

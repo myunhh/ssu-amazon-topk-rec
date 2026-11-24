@@ -1,0 +1,25 @@
+{
+  "case": "dev",
+  "kind": "blend",
+  "name": "b_xvar6_cat60",
+  "hits": 10294,
+  "reference_hits": 10275,
+  "delta_hits": 19,
+  "ci_low": -0.00012208941382603288,
+  "ci_high": 0.00044509640576235955,
+  "seconds": 3,
+  "config": {
+    "name": "b_xvar6_cat60",
+    "terms": {
+      "t6_seed0": 0.06666666666666667,
+      "t6_seed1": 0.06666666666666667,
+      "t6_seed2": 0.06666666666666667,
+      "g_col05": 0.06666666666666667,
+      "g_neg100": 0.06666666666666667,
+      "g_r3000": 0.06666666666666667,
+      "t6_cat": 0.6
+    }
+  },
+  "reference": "t6 bag3 main",
+  "gate_margin_hits": 62
+}

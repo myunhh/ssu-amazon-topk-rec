@@ -1,0 +1,23 @@
+{
+  "case": "dev",
+  "kind": "blend",
+  "name": "b_wd5_alone",
+  "hits": 10266,
+  "reference_hits": 10275,
+  "delta_hits": -9,
+  "ci_low": -0.0007014041867637421,
+  "ci_high": 0.0005836023625194613,
+  "seconds": 3,
+  "config": {
+    "name": "b_wd5_alone",
+    "terms": {
+      "mlp_w1024_d25": 0.2,
+      "mlp_wd_s1": 0.2,
+      "mlp_wd_s2": 0.2,
+      "mlp_wd_s3": 0.2,
+      "mlp_wd_s4": 0.2
+    }
+  },
+  "reference": "t6 bag3 main",
+  "gate_margin_hits": 62
+}

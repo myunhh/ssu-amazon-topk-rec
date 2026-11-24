@@ -1,0 +1,29 @@
+{"state": "running", "case": "final", "stage": "calib_blend.py", "args": ["in-export", "--case", "final"], "updated": 1795506089.0954642, "pid": 1191298}
+Traceback (most recent call last):
+  File "/home/yhmin/ssu-amazon-topk-rec/scripts/calib_blend.py", line 268, in <module>
+    main()
+    ~~~~^^
+  File "/home/yhmin/ssu-amazon-topk-rec/scripts/calib_blend.py", line 262, in main
+    export()
+    ~~~~~~^^
+  File "/home/yhmin/ssu-amazon-topk-rec/scripts/calib_blend.py", line 166, in export
+    raise ValueError(f"refusing to replace {[str(p) for p in existing]}")
+ValueError: refusing to replace ['/home/yhmin/ssu-amazon-topk-rec/runs/dse_rerank/cb_rank_t50_main.csv', '/home/yhmin/ssu-amazon-topk-rec/runs/dse_rerank/cb_rank_t65_main.csv', '/home/yhmin/ssu-amazon-topk-rec/runs/dse_rerank/cb_rank_t80_main.csv', '/home/yhmin/ssu-amazon-topk-rec/runs/dse_rerank/cb_score_t65_main.csv', '/home/yhmin/ssu-amazon-topk-rec/runs/dse_rerank/cb_score_t80_main.csv', '/home/yhmin/ssu-amazon-topk-rec/runs/dse_rerank/cb_rank_t50_export.json', '/home/yhmin/ssu-amazon-topk-rec/runs/dse_rerank/cb_rank_t65_export.json', '/home/yhmin/ssu-amazon-topk-rec/runs/dse_rerank/cb_rank_t80_export.json', '/home/yhmin/ssu-amazon-topk-rec/runs/dse_rerank/cb_score_t65_export.json', '/home/yhmin/ssu-amazon-topk-rec/runs/dse_rerank/cb_score_t80_export.json']
+{"state": "failed", "command": "export", "case": "final", "error": "CalledProcessError(1, ['/home/yhmin/anaconda3/bin/python', '-u', '/home/yhmin/ssu-amazon-topk-rec/scripts/calib_blend.py', 'in-export', '--case', 'final'])", "updated": 1795506090.414469, "pid": 1191298}
+Traceback (most recent call last):
+  File "/home/yhmin/ssu-amazon-topk-rec/scripts/calib_blend.py", line 268, in <module>
+    main()
+    ~~~~^^
+  File "/home/yhmin/ssu-amazon-topk-rec/scripts/calib_blend.py", line 264, in main
+    drive(args.command, "final" if args.command == "export" else args.case)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yhmin/ssu-amazon-topk-rec/scripts/calib_blend.py", line 245, in drive
+    C.in_case(journal, C.ROOT / "cases" / case, Path(__file__).resolve(), f"in-{command}", "--case", case)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yhmin/ssu-amazon-topk-rec/scripts/cf_cases.py", line 75, in in_case
+    subprocess.run([PYTHON, "-u", str(script), *args], cwd=case, env=case_env(case), check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yhmin/anaconda3/lib/python3.13/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/home/yhmin/anaconda3/bin/python', '-u', '/home/yhmin/ssu-amazon-topk-rec/scripts/calib_blend.py', 'in-export', '--case', 'final']' returned non-zero exit status 1.

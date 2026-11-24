@@ -1,0 +1,6 @@
+{"state": "running", "case": "dev", "stage": "post_calib.py", "args": ["in-dev"], "updated": 1795395939.2247994, "pid": 2048216}
+{"state": "done", "command": "dev", "case": "dev", "updated": 1795395974.5428848, "pid": 2048216}
+{"state": "running", "case": "final", "stage": "post_calib.py", "args": ["in-export"], "updated": 1795399370.236734, "pid": 2157799}
+{"state": "done", "command": "export", "case": "final", "updated": 1795399392.2600443, "pid": 2157799}
+{"state": "running", "case": "final", "stage": "post_calib.py", "args": ["in-export"], "updated": 1795399393.5822055, "pid": 2158120}
+{"state": "failed", "command": "export", "error": "CalledProcessError(1, ['/home/yhmin/anaconda3/bin/python', '-u', '/home/yhmin/ssu-amazon-topk-rec/scripts/post_calib.py', 'in-export'])", "updated": 1795399395.2927184, "pid": 2158120}

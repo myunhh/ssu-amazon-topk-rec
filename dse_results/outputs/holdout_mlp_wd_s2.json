@@ -1,0 +1,66 @@
+{
+  "case": "holdout",
+  "kind": "fit",
+  "name": "mlp_wd_s2",
+  "hits": 10273,
+  "reference_hits": 10212,
+  "delta_hits": 61,
+  "ci_low": 0.00012037340147161234,
+  "ci_high": 0.0008647839598597302,
+  "alone_hits": 10159,
+  "alone_reference_hits": 10194,
+  "seconds": 50,
+  "config": {
+    "name": "mlp_wd_s2",
+    "seed": 2,
+    "model": "mlp",
+    "mlp": {
+      "hidden": [
+        1024,
+        512,
+        256
+      ],
+      "dropout": 0.25
+    }
+  },
+  "parameters": {
+    "hidden": [
+      1024,
+      512,
+      256
+    ],
+    "epochs": 6,
+    "learning_rate": 0.002,
+    "weight_decay": 1e-05,
+    "dropout": 0.25,
+    "batch": 4096,
+    "item_embedding": 0,
+    "item_decay": 0.001
+  },
+  "training_loss": [
+    0.10624860915502313,
+    0.0632422794075712,
+    0.06305200579189266,
+    0.06283199120287172,
+    0.06254635095867925,
+    0.06223228720609757
+  ],
+  "sampling": [
+    {
+      "world": "s0",
+      "rows": 2173614,
+      "positives": 21271
+    },
+    {
+      "world": "s1",
+      "rows": 2172906,
+      "positives": 21443
+    },
+    {
+      "world": "s2",
+      "rows": 2173418,
+      "positives": 21342
+    }
+  ],
+  "reference": "t6 XGBoost bag3 + t6_cat"
+}

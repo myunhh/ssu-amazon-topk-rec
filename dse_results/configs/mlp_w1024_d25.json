@@ -1,0 +1,13 @@
+{
+  "name": "mlp_w1024_d25",
+  "seed": 0,
+  "model": "mlp",
+  "mlp": {
+    "hidden": [
+      1024,
+      512,
+      256
+    ],
+    "dropout": 0.25
+  }
+}

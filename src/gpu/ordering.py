@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -13,7 +14,7 @@ from src.data import N_ITEMS, N_USERS, data_dir
 from src.gpu import worlds
 from src.gpu.bundle import FRAMES, partial
 
-LOCK = Path("src/gpu/ordering.lock.json")
+LOCK = Path(os.environ.get("REC_ORDERING_LOCK", "src/gpu/ordering.lock.json"))
 ROOT = Path("runs/gpu_ladder")
 RADII = (2, 8, 32, 128)
 NAMES = [*(f"order_support_r{radius}" for radius in RADII), "order_nearest"]

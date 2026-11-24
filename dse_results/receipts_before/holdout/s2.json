@@ -1,0 +1,22 @@
+{
+  "world_identity": {
+    "train_csv_sha256": "9c38b25bf7a71d19b1fc9e7b5f005ed4cf74c8f2994f613e35a1179cfc17599c",
+    "observed_rows": 394462,
+    "observed_keys_sha256": "ed9e004b293afd6533a59f17de8d526b7459555440596ca448423a6f24b17d94",
+    "heldout_rows": 97709,
+    "heldout_keys_sha256": "48d71af509b1544a3ce258f1911936011b6ca7dd7ccdd2c929e1312cb1060543"
+  },
+  "shuffled": false,
+  "files": {
+    "X.npy": "472aa32959ea1cf88caa56016e4e3b4f0f990b80de2290886af151d6bcc991fb",
+    "user.npy": "dd85fc2ff97d253eb317e67409c5ece03e956cac2040bbd80ec9b76cdc61f0c3",
+    "item.npy": "98fdc901030dab85667eba9eb76f76eed16e28c2c76fa27b8828bfb7131fdf60",
+    "flags.npy": "787a10b35d64c2d404c38bff2e8c933ecc830a7e4671717760ad3ad4de7d9d68",
+    "metadata.npy": "b32a2f9b4044eeb57f9e9a46e66889137c63e49cc2d289c30e30e1abb2552488",
+    "ordering_observed.npy": "03dbef2c6197a7bb38e558b7f67ccb307c168123caad45ad70bd8d171e2d9b94",
+    "label.npy": "17d0c846afd83c547158d63fe07bed08ecc5bd6ed7a9305c4b06f2cb2e537856",
+    "extra.npy": "50bd9359b94496180fc984718cfb9e24a0aa89cc975cb93e52054160597004c5",
+    "names.json": "583b162ccb1b548a0269680d8af87e1074dab1003c6ee4f16460d6674bca6d37",
+    "rt.npy": "dc5df3883397018a5404fdd950ba08e95824c677c145fd2b15c6299f3a6ed0ef"
+  }
+}

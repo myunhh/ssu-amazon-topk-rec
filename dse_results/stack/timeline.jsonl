@@ -1,0 +1,44 @@
+{"state": "running", "case": "dev", "stage": "stack_blend.py", "args": ["in-scores", "--case", "dev"], "updated": 1795149731.415636, "pid": 2887427}
+{"state": "done", "command": "scores", "case": "dev", "updated": 1795150081.7889392, "pid": 2887427}
+{"state": "running", "case": "dev", "stage": "stack_blend.py", "args": ["in-dev", "--case", "dev"], "updated": 1795150083.0377114, "pid": 2893413}
+{"state": "done", "command": "dev", "case": "dev", "updated": 1795150334.6657176, "pid": 2893413}
+{"state": "running", "case": "holdout", "stage": "stack_blend.py", "args": ["in-apply", "--case", "holdout"], "updated": 1795150339.6420925, "pid": 2898309}
+{"state": "done", "command": "apply", "case": "holdout", "updated": 1795150340.8704255, "pid": 2898309}
+{"state": "running", "case": "dev", "stage": "stack_blend.py", "args": ["in-scores", "--case", "dev"], "updated": 1795170750.5555172, "pid": 3540672}
+{"state": "done", "command": "scores", "case": "dev", "updated": 1795171101.6317832, "pid": 3540672}
+{"state": "running", "case": "dev", "stage": "stack_blend.py", "args": ["in-scores", "--case", "dev"], "updated": 1795171119.816754, "pid": 3547403}
+{"state": "done", "command": "scores", "case": "dev", "updated": 1795171121.3727448, "pid": 3547403}
+{"state": "running", "case": "dev", "stage": "stack_blend.py", "args": ["in-scores", "--case", "dev"], "updated": 1795184354.7764678, "pid": 3969454}
+{"state": "done", "command": "scores", "case": "dev", "updated": 1795184685.389945, "pid": 3969454}
+{"state": "running", "case": "dev", "stage": "stack_blend.py", "args": ["in-scores", "--case", "dev"], "updated": 1795185087.8723462, "pid": 3982084}
+{"state": "done", "command": "scores", "case": "dev", "updated": 1795185089.5045884, "pid": 3982084}
+{"state": "running", "case": "final", "stage": "stack_blend.py", "args": ["in-scores", "--case", "final"], "updated": 1795193517.3600256, "pid": 35072}
+{"state": "done", "command": "scores", "case": "final", "updated": 1795193848.3728764, "pid": 35072}
+{"state": "running", "case": "final", "stage": "stack_blend.py", "args": ["in-scores", "--case", "final"], "updated": 1795194263.4818282, "pid": 48320}
+{"state": "done", "command": "scores", "case": "final", "updated": 1795194265.110631, "pid": 48320}
+{"state": "running", "case": "dev", "stage": "stack_blend.py", "args": ["in-scores", "--case", "dev"], "updated": 1795197051.0392418, "pid": 147063}
+{"state": "done", "command": "scores", "case": "dev", "updated": 1795197389.69888, "pid": 147063}
+{"state": "running", "case": "final", "stage": "stack_blend.py", "args": ["in-scores", "--case", "final"], "updated": 1795228884.6685517, "pid": 1137793}
+{"state": "done", "command": "scores", "case": "final", "updated": 1795229228.3249803, "pid": 1137793}
+{"state": "running", "case": "final", "stage": "stack_blend.py", "args": ["in-scores", "--case", "final"], "updated": 1795229638.4618707, "pid": 1150854}
+{"state": "done", "command": "scores", "case": "final", "updated": 1795229640.011787, "pid": 1150854}
+{"state": "running", "case": "dev", "stage": "stack_blend.py", "args": ["in-scores", "--case", "dev"], "updated": 1795233158.3510108, "pid": 1263003}
+{"state": "done", "command": "scores", "case": "dev", "updated": 1795233486.536376, "pid": 1263003}
+{"state": "running", "case": "final", "stage": "stack_blend.py", "args": ["in-scores", "--case", "final"], "updated": 1795324555.6427915, "pid": 4090256}
+{"state": "done", "command": "scores", "case": "final", "updated": 1795324898.1942716, "pid": 4090256}
+{"state": "running", "case": "final", "stage": "stack_blend.py", "args": ["in-scores", "--case", "final"], "updated": 1795325312.5944934, "pid": 4104522}
+{"state": "done", "command": "scores", "case": "final", "updated": 1795325314.0532699, "pid": 4104522}
+{"state": "running", "case": "dev", "stage": "stack_blend.py", "args": ["in-scores", "--case", "dev"], "updated": 1795328133.1861906, "pid": 10377}
+{"state": "done", "command": "scores", "case": "dev", "updated": 1795328458.8303428, "pid": 10377}
+{"state": "running", "case": "dev", "stage": "stack_blend.py", "args": ["in-scores", "--case", "dev"], "updated": 1795395185.0166442, "pid": 2035232}
+{"state": "done", "command": "scores", "case": "dev", "updated": 1795395529.5881157, "pid": 2035232}
+{"state": "running", "case": "dev", "stage": "stack_blend.py", "args": ["in-scores", "--case", "dev"], "updated": 1795395933.4212525, "pid": 2048049}
+{"state": "done", "command": "scores", "case": "dev", "updated": 1795395934.9595819, "pid": 2048049}
+{"state": "running", "case": "final", "stage": "stack_blend.py", "args": ["in-scores", "--case", "final"], "updated": 1795398640.8961973, "pid": 2145117}
+{"state": "done", "command": "scores", "case": "final", "updated": 1795398983.8940241, "pid": 2145117}
+{"state": "running", "case": "dev", "stage": "stack_blend.py", "args": ["in-scores", "--case", "dev"], "updated": 1795498523.49689, "pid": 963959}
+{"state": "done", "command": "scores", "case": "dev", "updated": 1795498863.2408328, "pid": 963959}
+{"state": "running", "case": "holdout", "stage": "stack_blend.py", "args": ["in-scores", "--case", "holdout"], "updated": 1795501867.6213422, "pid": 1070172}
+{"state": "done", "command": "scores", "case": "holdout", "updated": 1795502195.1711237, "pid": 1070172}
+{"state": "running", "case": "final", "stage": "stack_blend.py", "args": ["in-scores", "--case", "final"], "updated": 1795505306.2998645, "pid": 1178037}
+{"state": "done", "command": "scores", "case": "final", "updated": 1795505671.0242553, "pid": 1178037}

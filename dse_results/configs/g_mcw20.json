@@ -1,0 +1,8 @@
+{
+  "name": "g_mcw20",
+  "seed": 0,
+  "xgb": {
+    "device": "cuda",
+    "min_child_weight": 20.0
+  }
+}

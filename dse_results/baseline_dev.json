@@ -1,0 +1,36 @@
+{
+  "case": "dev",
+  "rows": 10801397,
+  "stored": {
+    "t6": {
+      "bag3_csv_identical": true,
+      "bag3_hits": 10275,
+      "seed_hits": {
+        "0": 10288,
+        "1": 10253,
+        "2": 10254
+      },
+      "xgboost_alone_hits": {
+        "0": 10224,
+        "1": 10172,
+        "2": 10232
+      },
+      "catboost_alone_hits": 10152
+    },
+    "t3": {
+      "bag3_csv_identical": true,
+      "bag3_hits": 10203,
+      "seed_hits": {
+        "0": 10206,
+        "1": 10172,
+        "2": 10180
+      },
+      "xgboost_alone_hits": {
+        "0": 10232,
+        "1": 10162,
+        "2": 10197
+      },
+      "catboost_alone_hits": 10112
+    }
+  }
+}

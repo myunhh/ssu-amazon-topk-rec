@@ -4,6 +4,7 @@ import argparse
 import functools
 import hashlib
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -12,7 +13,7 @@ import pandas as pd
 from src.data import N_ITEMS, data_dir, load_train, split
 
 WORLDS = ("g1", "g2", "g3", "s0", "s1", "s2", "test")
-LOCK = Path("src/gpu/worlds.lock.json")
+LOCK = Path(os.environ.get("REC_WORLD_LOCK", "src/gpu/worlds.lock.json"))
 
 
 def digest(path: Path) -> str:
@@ -46,7 +47,7 @@ def _split(world: str) -> tuple[pd.DataFrame, pd.DataFrame]:
 
 
 def data_world(world: str) -> tuple[pd.DataFrame, pd.DataFrame | None]:
-    if world not in WORLDS:
+    if world not in WORLDS and not (world == "s3" and "REC_WORLD_LOCK" in os.environ):
         raise ValueError(f"unknown world: {world}")
     return (_train(), None) if world == "test" else _split(world)
 

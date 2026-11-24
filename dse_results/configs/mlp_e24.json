@@ -1,0 +1,8 @@
+{
+  "name": "mlp_e24",
+  "seed": 0,
+  "model": "mlp",
+  "mlp": {
+    "epochs": 24
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "case": "final",
+  "kind": "fit",
+  "name": "mlp_wd_s2",
+  "config": {
+    "name": "mlp_wd_s2",
+    "seed": 2,
+    "model": "mlp",
+    "mlp": {
+      "hidden": [
+        1024,
+        512,
+        256
+      ],
+      "dropout": 0.25
+    }
+  },
+  "parameters": {
+    "hidden": [
+      1024,
+      512,
+      256
+    ],
+    "epochs": 6,
+    "learning_rate": 0.002,
+    "weight_decay": 1e-05,
+    "dropout": 0.25,
+    "batch": 4096,
+    "item_embedding": 0,
+    "item_decay": 0.001
+  },
+  "training_loss": [
+    0.12529256231896346,
+    0.08212934110141143,
+    0.08185647992890455,
+    0.08162199938494959,
+    0.08125421448199263,
+    0.08086940991192199
+  ],
+  "sampling": [
+    {
+      "world": "s0",
+      "rows": 2183095,
+      "positives": 29560
+    },
+    {
+      "world": "s1",
+      "rows": 2182005,
+      "positives": 29401
+    },
+    {
+      "world": "s2",
+      "rows": 2181548,
+      "positives": 29175
+    }
+  ],
+  "seconds": 38
+}

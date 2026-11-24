@@ -1,0 +1,66 @@
+{"state": "running", "case": "dev", "stage": "dse_rerank.py", "args": ["in-fit", "--case", "dev", "mlp_a", "g_d4", "g_col03", "g_mcw20", "lgb_a"], "updated": 1795056758.2933884, "pid": 5159}
+{"mlp_epoch": 1, "training_loss": 0.1458993646463158}
+{"mlp_epoch": 2, "training_loss": 0.06339024386171423}
+{"mlp_epoch": 3, "training_loss": 0.06310171175497571}
+{"mlp_epoch": 4, "training_loss": 0.06291659780919065}
+{"mlp_epoch": 5, "training_loss": 0.06262532005111127}
+{"mlp_epoch": 6, "training_loss": 0.06234180713031443}
+{"case": "dev", "kind": "fit", "name": "mlp_a", "hits": 10324, "reference_hits": 10288, "delta_hits": 36, "ci_low": -0.00011426090339419987, "ci_high": 0.0007161767203144795, "alone_hits": 10247, "alone_reference_hits": 10224, "seconds": 40, "config": "{\"name\": \"mlp_a\", \"seed\": 0, \"model\": \"mlp\"}"}
+{"xgboost_seed": 0, "round": 100, "seconds": 6}
+{"xgboost_seed": 0, "round": 200, "seconds": 12}
+{"xgboost_seed": 0, "round": 300, "seconds": 18}
+{"xgboost_seed": 0, "round": 400, "seconds": 23}
+{"xgboost_seed": 0, "round": 500, "seconds": 28}
+{"xgboost_seed": 0, "round": 600, "seconds": 34}
+{"xgboost_seed": 0, "round": 700, "seconds": 39}
+{"xgboost_seed": 0, "round": 800, "seconds": 44}
+{"xgboost_seed": 0, "round": 900, "seconds": 49}
+{"xgboost_seed": 0, "round": 1000, "seconds": 54}
+{"xgboost_seed": 0, "round": 1100, "seconds": 59}
+{"xgboost_seed": 0, "round": 1200, "seconds": 64}
+{"xgboost_seed": 0, "round": 1300, "seconds": 69}
+{"xgboost_seed": 0, "round": 1400, "seconds": 75}
+{"xgboost_seed": 0, "round": 1500, "seconds": 80}
+/home/yhmin/anaconda3/lib/python3.13/site-packages/xgboost/core.py:569: UserWarning: [11:55:06] WARNING: /__w/xgboost/xgboost/src/common/error_msg.cc:62: Falling back to prediction using DMatrix due to mismatched devices. This might lead to higher memory usage and slower performance. XGBoost is running on: cuda:0, while the input data is on: cpu.
+Potential solutions:
+- Use a data structure that matches the device ordinal in the booster.
+- Set the device for booster before call to inplace_predict.
+
+This warning will only be shown once.
+
+  return func(**kwargs)
+{"case": "dev", "kind": "fit", "name": "g_d4", "hits": 10236, "reference_hits": 10288, "delta_hits": -52, "ci_low": -0.0007870017910020158, "ci_high": -5.7280248616057355e-05, "alone_hits": 10212, "alone_reference_hits": 10224, "seconds": 139, "config": "{\"name\": \"g_d4\", \"seed\": 0, \"xgb\": {\"device\": \"cuda\", \"max_depth\": 4}}"}
+{"xgboost_seed": 0, "round": 100, "seconds": 7}
+{"xgboost_seed": 0, "round": 200, "seconds": 14}
+{"xgboost_seed": 0, "round": 300, "seconds": 21}
+{"xgboost_seed": 0, "round": 400, "seconds": 27}
+{"xgboost_seed": 0, "round": 500, "seconds": 33}
+{"xgboost_seed": 0, "round": 600, "seconds": 39}
+{"xgboost_seed": 0, "round": 700, "seconds": 45}
+{"xgboost_seed": 0, "round": 800, "seconds": 51}
+{"xgboost_seed": 0, "round": 900, "seconds": 56}
+{"xgboost_seed": 0, "round": 1000, "seconds": 62}
+{"xgboost_seed": 0, "round": 1100, "seconds": 68}
+{"xgboost_seed": 0, "round": 1200, "seconds": 74}
+{"xgboost_seed": 0, "round": 1300, "seconds": 80}
+{"xgboost_seed": 0, "round": 1400, "seconds": 85}
+{"xgboost_seed": 0, "round": 1500, "seconds": 91}
+{"case": "dev", "kind": "fit", "name": "g_col03", "hits": 10262, "reference_hits": 10288, "delta_hits": -26, "ci_low": -0.0005863808295580163, "ci_high": 0.00016891825759474788, "alone_hits": 10225, "alone_reference_hits": 10224, "seconds": 154, "config": "{\"name\": \"g_col03\", \"seed\": 0, \"xgb\": {\"device\": \"cuda\", \"colsample_bytree\": 0.3}}"}
+{"xgboost_seed": 0, "round": 100, "seconds": 7}
+{"xgboost_seed": 0, "round": 200, "seconds": 14}
+{"xgboost_seed": 0, "round": 300, "seconds": 21}
+{"xgboost_seed": 0, "round": 400, "seconds": 27}
+{"xgboost_seed": 0, "round": 500, "seconds": 33}
+{"xgboost_seed": 0, "round": 600, "seconds": 39}
+{"xgboost_seed": 0, "round": 700, "seconds": 44}
+{"xgboost_seed": 0, "round": 800, "seconds": 50}
+{"xgboost_seed": 0, "round": 900, "seconds": 56}
+{"xgboost_seed": 0, "round": 1000, "seconds": 61}
+{"xgboost_seed": 0, "round": 1100, "seconds": 67}
+{"xgboost_seed": 0, "round": 1200, "seconds": 73}
+{"xgboost_seed": 0, "round": 1300, "seconds": 78}
+{"xgboost_seed": 0, "round": 1400, "seconds": 84}
+{"xgboost_seed": 0, "round": 1500, "seconds": 90}
+{"case": "dev", "kind": "fit", "name": "g_mcw20", "hits": 10269, "reference_hits": 10288, "delta_hits": -19, "ci_low": -0.0005179551796566637, "ci_high": 0.0002173426269855681, "alone_hits": 10207, "alone_reference_hits": 10224, "seconds": 152, "config": "{\"name\": \"g_mcw20\", \"seed\": 0, \"xgb\": {\"device\": \"cuda\", \"min_child_weight\": 20.0}}"}
+{"case": "dev", "kind": "fit", "name": "lgb_a", "hits": 10276, "reference_hits": 10288, "delta_hits": -12, "ci_low": -0.0004759303184094091, "ci_high": 0.0002843577255317664, "alone_hits": 10209, "alone_reference_hits": 10224, "seconds": 311, "config": "{\"name\": \"lgb_a\", \"seed\": 0, \"model\": \"lgb\"}"}
+{"state": "done", "command": "fit", "case": "dev", "updated": 1795057558.7241137, "pid": 5159}

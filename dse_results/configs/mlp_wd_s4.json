@@ -1,0 +1,13 @@
+{
+  "name": "mlp_wd_s4",
+  "seed": 4,
+  "model": "mlp",
+  "mlp": {
+    "hidden": [
+      1024,
+      512,
+      256
+    ],
+    "dropout": 0.25
+  }
+}

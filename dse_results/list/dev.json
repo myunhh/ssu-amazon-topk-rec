@@ -1,0 +1,46 @@
+{
+  "case": "dev",
+  "fixed_hits": 10342,
+  "c_new_hits": 10355,
+  "c_mix_hits": 10338,
+  "chosen": "c_new",
+  "delta_hits": 13,
+  "interval": [
+    -0.0002514808989275036,
+    0.00046054691138123675
+  ],
+  "denominator": 123263,
+  "gate1": false,
+  "margin_hits": 62,
+  "stored_dse_dev_hits": 10342,
+  "candidates": {
+    "c_new": [
+      0.25,
+      0.25,
+      0.0,
+      0.5
+    ],
+    "c_mix": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ]
+  },
+  "lambda": 1.0,
+  "batch_users": 128,
+  "scale": {
+    "mlp_old": {
+      "mean": 0.002466182449490358,
+      "within_user_std": 0.004161118561491424
+    },
+    "mlp_list": {
+      "mean": 0.003315732807628098,
+      "within_user_std": 0.006806402909714506
+    }
+  },
+  "alone_hits": {
+    "mlp_old": 10251,
+    "mlp_list": 10331
+  }
+}

@@ -623,8 +623,41 @@ def test_export_writes_both_csvs_for_a_finished_run(synthetic, monkeypatch):
     monkeypatch.setattr(stack, "verify", lambda path, reference: {"path": str(path), "reference": str(reference)})
     reports = stack.export("t")
     assert [Path(report["path"]).name for report in reports] == ["t_rank111.csv", "t_rank411.csv"]
-    assert all(report["reference"] == str(stack.SUBMISSIONS[4]) for report in reports)
     assert Path("submissions/t_rank111.csv").read_bytes() == stack.csv_bytes(tables[1])
+
+
+def test_export_validates_without_historical_reference(tmp_path, monkeypatch):
+    from src import context_export
+    from src import validate_submission as validator
+
+    users = np.array([2, 0, 1])
+    train = pd.DataFrame({"user_id": [0, 1, 2], "item_id": [0, 1, 2], "rating": [5, 4, 3], "timestamp": [1, 2, 3]})
+    for module in (context_export, validator):
+        monkeypatch.setattr(module, "load_test_users", lambda: users)
+        monkeypatch.setattr(module, "load_train", lambda: train)
+    table = pd.DataFrame({"user_id": [0, 1, 2], "item_id": [" ".join(map(str, range(3, 23)))] * 3})
+    path = tmp_path / "submission.csv"
+    table.to_csv(path, index=False)
+    report = context_export.verify(path)
+    assert report["rows"] == 3
+    assert report["seen_interactions"] == 0
+    assert "mean_top20_overlap" not in report
+
+    table.loc[0, "item_id"] = " ".join(map(str, range(20)))
+    table.to_csv(path, index=False)
+    with pytest.raises(ValueError):
+        context_export.verify(path)
+
+    table.loc[0, "item_id"] = " ".join(map(str, range(3, 22)))
+    table.to_csv(path, index=False)
+    with pytest.raises(ValueError):
+        context_export.verify(path)
+
+    table.loc[0, "item_id"] = table.loc[1, "item_id"]
+    table.loc[2, "user_id"] = 3
+    table.to_csv(path, index=False)
+    with pytest.raises(ValueError):
+        context_export.verify(path)
 
 
 def test_write_csv_refuses_to_overwrite_different_bytes(tmp_path):

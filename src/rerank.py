@@ -124,7 +124,13 @@ def ranks_of(score: np.ndarray) -> np.ndarray:
 
 
 def candidate_frame(comp: Components, stats: dict, users: np.ndarray, n_cand: int, extra_k: int = 0,
-                    batch: int = 512, cg_k: int = 0) -> pd.DataFrame:
+                    batch: int = 512, cg_k: int = 0,
+                    proposals: dict[str, np.ndarray] | None = None) -> pd.DataFrame:
+    for name, values in (proposals or {}).items():
+        if (not name.isidentifier() or values.ndim != 2 or values.shape[0] != comp.X.shape[0]
+                or not np.issubdtype(values.dtype, np.integer)
+                or np.any((values < -1) | (values >= comp.X.shape[1]))):
+            raise ValueError(f"invalid per-user proposals: {name}")
     parts = []
     for s in range(0, len(users), batch):
         ub = users[s : s + batch]
@@ -144,8 +150,23 @@ def candidate_frame(comp: Components, stats: dict, users: np.ndarray, n_cand: in
             m[srows, scols] = -np.inf
             rk["cg"] = ranks_of(m)
             pick |= rk["cg"] < cg_k
+        base_pick = pick.copy() if proposals else None
+        sources = {}
+        for name, values in (proposals or {}).items():
+            selected = values[ub]
+            source = np.zeros_like(pick)
+            pr, pc = np.nonzero(selected >= 0)
+            source[pr, selected[pr, pc]] = True
+            source[srows, scols] = False
+            pick |= source
+            sources[name] = source
+        pick[srows, scols] = False
         r, c = np.nonzero(pick)
         f = {"user": ub[r], "item": c, "blend_rank": rk["blend"][r, c]}
+        if proposals:
+            f["candidate_new"] = (~base_pick[r, c]).astype(np.float32)
+            for name, source in sources.items():
+                f[f"candidate_from_{name}"] = source[r, c].astype(np.float32)
         if cg_k:
             f["z_cg"], f["rank_cg"] = z["cg"][r, c], rk["cg"][r, c]
         for k in ("ease", "attn", "bge", "review", "minilm", "blend", "episode", *comp.extra):

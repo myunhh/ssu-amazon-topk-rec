@@ -1,0 +1,50 @@
+{
+  "case": "final",
+  "kind": "fit",
+  "name": "mlp_s1",
+  "config": {
+    "name": "mlp_s1",
+    "seed": 1,
+    "model": "mlp"
+  },
+  "parameters": {
+    "hidden": [
+      512,
+      256,
+      128
+    ],
+    "epochs": 6,
+    "learning_rate": 0.002,
+    "weight_decay": 1e-05,
+    "dropout": 0.1,
+    "batch": 4096,
+    "item_embedding": 0,
+    "item_decay": 0.001
+  },
+  "training_loss": [
+    0.15873836254982107,
+    0.08197178608348911,
+    0.08160956427874831,
+    0.08132793567024997,
+    0.08100759257599198,
+    0.08067599075637016
+  ],
+  "sampling": [
+    {
+      "world": "s0",
+      "rows": 2181114,
+      "positives": 29560
+    },
+    {
+      "world": "s1",
+      "rows": 2183495,
+      "positives": 29401
+    },
+    {
+      "world": "s2",
+      "rows": 2178733,
+      "positives": 29175
+    }
+  ],
+  "seconds": 27
+}

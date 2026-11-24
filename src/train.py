@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import time
 from pathlib import Path
@@ -185,6 +186,13 @@ def build_model(cfg: dict) -> HistoryAttentionRec:
 def load_checkpoint(path: Path, device) -> tuple[HistoryAttentionRec, dict]:
     ck = torch.load(path, map_location="cpu", weights_only=False)
     model = build_model(ck["cfg"])
+    for name, checksum in ck.get("external_buffers", {}).items():
+        if name not in ("item_feat", "item_tokens") or name in ck["state"]:
+            raise ValueError("invalid external checkpoint buffer")
+        value = model.get_buffer(name)
+        if hashlib.sha256(value.cpu().numpy().tobytes()).hexdigest() != checksum:
+            raise ValueError(f"checkpoint buffer changed: {name}")
+        ck["state"][name] = value
     model.load_state_dict(ck["state"])
     return model.to(device).eval(), ck["cfg"]
 

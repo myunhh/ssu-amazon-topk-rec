@@ -1,0 +1,58 @@
+{
+  "case": "final",
+  "kind": "fit",
+  "name": "mlp_w1024_d25",
+  "config": {
+    "name": "mlp_w1024_d25",
+    "seed": 0,
+    "model": "mlp",
+    "mlp": {
+      "hidden": [
+        1024,
+        512,
+        256
+      ],
+      "dropout": 0.25
+    }
+  },
+  "parameters": {
+    "hidden": [
+      1024,
+      512,
+      256
+    ],
+    "epochs": 6,
+    "learning_rate": 0.002,
+    "weight_decay": 1e-05,
+    "dropout": 0.25,
+    "batch": 4096,
+    "item_embedding": 0,
+    "item_decay": 0.001
+  },
+  "training_loss": [
+    0.12364050860965185,
+    0.08218848355156448,
+    0.08189020038546811,
+    0.08174047498504819,
+    0.08127487276120342,
+    0.08089411011433408
+  ],
+  "sampling": [
+    {
+      "world": "s0",
+      "rows": 2181325,
+      "positives": 29560
+    },
+    {
+      "world": "s1",
+      "rows": 2182092,
+      "positives": 29401
+    },
+    {
+      "world": "s2",
+      "rows": 2179994,
+      "positives": 29175
+    }
+  ],
+  "seconds": 39
+}

@@ -1,0 +1,11 @@
+dev denominator 123263 parents {'tgt12': 10340, 'row10': 10345}
+dev PASS: all 12 saved Top20 arrays match held-out labels, hit arrays and set hashes
+holdout denominator 123263 parents {'tgt12': 10298, 'row10': 10280}
+holdout PASS: all 12 saved Top20 arrays match held-out labels, hit arrays and set hashes
+rank_t65 dev 10348 holdout 10300 total 20648 SHA256 17586463661de329c2488c05120b37909b496149118a0d641efd654ff184ffba parent overlap {'tgt12': {'mean_overlap': 19.90156202313903, 'changed_users': 3545}, 'row10': {'mean_overlap': 19.654801209666232, 'changed_users': 12289}}
+rank_t50 dev 10339 holdout 10308 total 20647 SHA256 14f2a0dfa918513c4a6823d851bfd719f8ac92bbefef7accb7a8839023346b42 parent overlap {'tgt12': {'mean_overlap': 19.773215326138224, 'changed_users': 8125}, 'row10': {'mean_overlap': 19.776045279249786, 'changed_users': 8010}}
+score_t80 dev 10341 holdout 10301 total 20642 SHA256 0f9f2c4f23595465f30130fd987362fcd6219641cd4db412bb296f109b630312 parent overlap {'tgt12': {'mean_overlap': 19.904031295952056, 'changed_users': 3450}, 'row10': {'mean_overlap': 19.648336708930998, 'changed_users': 12103}}
+rank_t80 dev 10339 holdout 10301 total 20640 SHA256 f4e10c2eae80a936acaa49c73c3b564217bb4cba382825b036f3ef40238f30d4 parent overlap {'tgt12': {'mean_overlap': 19.9959492828011, 'changed_users': 146}, 'row10': {'mean_overlap': 19.569902616319396, 'changed_users': 14520}}
+score_t65 dev 10343 holdout 10296 total 20639 SHA256 995800290c52a0378f1903193b85e78a574a586e1ece31fc2046f27d36de54c2 parent overlap {'tgt12': {'mean_overlap': 19.83711122825514, 'changed_users': 5823}, 'row10': {'mean_overlap': 19.70887550980773, 'changed_users': 10160}}
+CV recall 0.083715308 -> 0.083755872; relative improvement 0.0485%
+PASS: CV aggregation/ranking, all candidate sets distinct on the two local splits, five final sets distinct, receipts match selection

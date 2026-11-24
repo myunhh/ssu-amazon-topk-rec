@@ -1,0 +1,23 @@
+{
+  "case": "dev",
+  "kind": "blend",
+  "name": "b_t6_gamma05",
+  "hits": 10255,
+  "reference_hits": 10275,
+  "delta_hits": -20,
+  "ci_low": -0.0005702970568483113,
+  "ci_high": 0.0002429011684110771,
+  "seconds": 3,
+  "config": {
+    "name": "b_t6_gamma05",
+    "terms": {
+      "t6_seed0": 0.16666666666666666,
+      "t6_seed1": 0.16666666666666666,
+      "t6_seed2": 0.16666666666666666,
+      "t6_cat": 0.5
+    },
+    "gamma": 0.05
+  },
+  "reference": "t6 bag3 main",
+  "gate_margin_hits": 62
+}

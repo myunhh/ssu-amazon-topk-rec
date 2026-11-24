@@ -1,0 +1,8 @@
+{
+  "name": "mlp_lr5",
+  "seed": 0,
+  "model": "mlp",
+  "mlp": {
+    "learning_rate": 0.005
+  }
+}

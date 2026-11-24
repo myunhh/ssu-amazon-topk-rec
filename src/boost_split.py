@@ -67,13 +67,16 @@ def review_agg(k: int, tr: pd.DataFrame) -> Path:
     path = split_dir(k) / "item_review.npy"
     if path.exists():
         return path
+    path.parent.mkdir(parents=True, exist_ok=True)
     z = np.load(R.ARTIFACTS / "review_minilm.npz")
     keep = pd.MultiIndex.from_arrays([z["user"], z["item"]]).isin(pd.MultiIndex.from_arrays([tr.user_id, tr.item_id]))
     assert keep.sum() == len(tr)
     it = z["item"][keep]
     S = np.zeros((N_ITEMS, z["emb"].shape[1]))
     np.add.at(S, it, z["emb"][keep].astype(np.float64))
-    np.save(path, S / np.maximum(np.bincount(it, minlength=N_ITEMS), 1)[:, None])
+    temporary = path.with_suffix(".partial.npy")
+    np.save(temporary, S / np.maximum(np.bincount(it, minlength=N_ITEMS), 1)[:, None])
+    temporary.replace(path)
     return path
 
 

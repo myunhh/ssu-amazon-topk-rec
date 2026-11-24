@@ -1,0 +1,27 @@
+{
+  "case": "dev",
+  "kind": "blend",
+  "name": "b_m5_xgb_only",
+  "hits": 10300,
+  "reference_hits": 10275,
+  "delta_hits": 25,
+  "ci_low": -0.0003154157810794738,
+  "ci_high": 0.0007171873910336787,
+  "seconds": 3,
+  "config": {
+    "name": "b_m5_xgb_only",
+    "terms": {
+      "t6_seed0": 0.16666666666666666,
+      "t6_seed1": 0.16666666666666666,
+      "t6_seed2": 0.16666666666666666,
+      "t6_cat": 0,
+      "mlp_a": 0.1,
+      "mlp_s1": 0.1,
+      "mlp_s2": 0.1,
+      "mlp_s3": 0.1,
+      "mlp_s4": 0.1
+    }
+  },
+  "reference": "t6 bag3 main",
+  "gate_margin_hits": 62
+}

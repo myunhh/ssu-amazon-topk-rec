@@ -1,0 +1,8 @@
+{
+  "name": "mlp_b1024",
+  "seed": 0,
+  "model": "mlp",
+  "mlp": {
+    "batch": 1024
+  }
+}

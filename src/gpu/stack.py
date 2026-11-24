@@ -676,7 +676,7 @@ def export(label: str) -> list[dict]:
     for unit, table in tables.items():
         path = Path("submissions") / f"{label}_rank{unit}11.csv"
         write_csv(table, path)
-        reports.append(verify(path, SUBMISSIONS[4]))
+        reports.append(verify(path, None))
         print(json.dumps(reports[-1]), flush=True)
     return reports
 

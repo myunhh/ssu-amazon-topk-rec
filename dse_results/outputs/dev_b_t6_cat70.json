@@ -1,0 +1,22 @@
+{
+  "case": "dev",
+  "kind": "blend",
+  "name": "b_t6_cat70",
+  "hits": 10263,
+  "reference_hits": 10275,
+  "delta_hits": -12,
+  "ci_low": -0.0004045601217515174,
+  "ci_high": 0.0002274115397456617,
+  "seconds": 3,
+  "config": {
+    "name": "b_t6_cat70",
+    "terms": {
+      "t6_seed0": 0.10000000000000002,
+      "t6_seed1": 0.10000000000000002,
+      "t6_seed2": 0.10000000000000002,
+      "t6_cat": 0.7
+    }
+  },
+  "reference": "t6 bag3 main",
+  "gate_margin_hits": 62
+}

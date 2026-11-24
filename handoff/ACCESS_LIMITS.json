@@ -1,0 +1,307 @@
+{
+  "updated_at_utc": "2026-11-17T05:01:22.343613+00:00",
+  "scope": "Read-only local evidence inspection and handoff refresh. No training, installation, upload, Kaggle submission, or final-selection change.",
+  "current_server": {
+    "repository": "/home/yhmin/ssu-amazon-topk-rec",
+    "direct_local_access": true,
+    "submission_identity": "ordering_rank411; Public 0.07931 is user-reported",
+    "latest_completed_trial": "hillclimb_07931, not_promoted",
+    "active_training_processes_observed": 0,
+    "process_observation_method": "ps -eo pid,lstart,args filtered for project Python and launchers"
+  },
+  "scratch": {
+    "path": "/dev/shm/amazon-topk-azlcujj9",
+    "exists": false,
+    "dangling_symlinks": 66,
+    "links": [
+      {
+        "path": "runs/boost_v1/split2",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/boost_v1/split2"
+      },
+      {
+        "path": "runs/boost_v1/split3",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/boost_v1/split3"
+      },
+      {
+        "path": "runs/boost_v1/split1",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/boost_v1/split1"
+      },
+      {
+        "path": "runs/boost_v1/test_frame.pkl",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/boost_v1/test_frame.pkl"
+      },
+      {
+        "path": "runs/temporal_support_v1/features",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/temporal_support_v1/features"
+      },
+      {
+        "path": "runs/rich_text_v1/features",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/rich_text_v1/features"
+      },
+      {
+        "path": "runs/leaderboard_push_20261114/fashion/attention_mi4_id/features_seed0/g2",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/leaderboard_push_20261114/fashion/attention_mi4_id/features_seed0/g2"
+      },
+      {
+        "path": "runs/leaderboard_push_20261114/fashion/attention_mi4_id/features_seed0/g1",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/leaderboard_push_20261114/fashion/attention_mi4_id/features_seed0/g1"
+      },
+      {
+        "path": "runs/leaderboard_push_20261114/fashion/attention_mi4_id/features_seed0/g3",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/leaderboard_push_20261114/fashion/attention_mi4_id/features_seed0/g3"
+      },
+      {
+        "path": "runs/leaderboard_push_20261114/fashion/attention_mi4_id/seed0/s2",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/leaderboard_push_20261114/fashion/attention_mi4_id/seed0/s2"
+      },
+      {
+        "path": "runs/leaderboard_push_20261114/fashion/attention_mi4_id/seed0/s1",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/leaderboard_push_20261114/fashion/attention_mi4_id/seed0/s1"
+      },
+      {
+        "path": "runs/leaderboard_push_20261114/fashion/attention_mi4_id/seed0/g2",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/leaderboard_push_20261114/fashion/attention_mi4_id/seed0/g2"
+      },
+      {
+        "path": "runs/leaderboard_push_20261114/fashion/attention_mi4_id/seed0/s0",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/leaderboard_push_20261114/fashion/attention_mi4_id/seed0/s0"
+      },
+      {
+        "path": "runs/leaderboard_push_20261114/fashion/attention_mi4_id/seed0/g1",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/leaderboard_push_20261114/fashion/attention_mi4_id/seed0/g1"
+      },
+      {
+        "path": "runs/leaderboard_push_20261114/fashion/attention_mi4_id/seed0/g3",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/leaderboard_push_20261114/fashion/attention_mi4_id/seed0/g3"
+      },
+      {
+        "path": "runs/leaderboard_push_20261114/fashion/attention_noid/features_seed0/g2",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/leaderboard_push_20261114/fashion/attention_noid/features_seed0/g2"
+      },
+      {
+        "path": "runs/leaderboard_push_20261114/fashion/attention_noid/features_seed0/g1",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/leaderboard_push_20261114/fashion/attention_noid/features_seed0/g1"
+      },
+      {
+        "path": "runs/leaderboard_push_20261114/fashion/attention_noid/features_seed0/g3",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/leaderboard_push_20261114/fashion/attention_noid/features_seed0/g3"
+      },
+      {
+        "path": "runs/leaderboard_push_20261114/fashion/attention_noid/seed0/s2",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/leaderboard_push_20261114/fashion/attention_noid/seed0/s2"
+      },
+      {
+        "path": "runs/leaderboard_push_20261114/fashion/attention_noid/seed0/s1",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/leaderboard_push_20261114/fashion/attention_noid/seed0/s1"
+      },
+      {
+        "path": "runs/leaderboard_push_20261114/fashion/attention_noid/seed0/g2",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/leaderboard_push_20261114/fashion/attention_noid/seed0/g2"
+      },
+      {
+        "path": "runs/leaderboard_push_20261114/fashion/attention_noid/seed0/s0",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/leaderboard_push_20261114/fashion/attention_noid/seed0/s0"
+      },
+      {
+        "path": "runs/leaderboard_push_20261114/fashion/attention_noid/seed0/g1",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/leaderboard_push_20261114/fashion/attention_noid/seed0/g1"
+      },
+      {
+        "path": "runs/leaderboard_push_20261114/fashion/attention_noid/seed0/g3",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/leaderboard_push_20261114/fashion/attention_noid/seed0/g3"
+      },
+      {
+        "path": "runs/leaderboard_push_20261114/fashion/cross_features/g2",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/leaderboard_push_20261114/fashion/cross_features/g2"
+      },
+      {
+        "path": "runs/leaderboard_push_20261114/fashion/cross_features/g1",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/leaderboard_push_20261114/fashion/cross_features/g1"
+      },
+      {
+        "path": "runs/leaderboard_push_20261114/fashion/cross_features/g3",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/leaderboard_push_20261114/fashion/cross_features/g3"
+      },
+      {
+        "path": "runs/leaderboard_push_20261114/fashion/gram_features/g2",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/leaderboard_push_20261114/fashion/gram_features/g2"
+      },
+      {
+        "path": "runs/leaderboard_push_20261114/fashion/gram_features/g1",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/leaderboard_push_20261114/fashion/gram_features/g1"
+      },
+      {
+        "path": "runs/leaderboard_push_20261114/fashion/gram_features/g3",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/leaderboard_push_20261114/fashion/gram_features/g3"
+      },
+      {
+        "path": "runs/leaderboard_push_20261114/launch/features/g2",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/leaderboard_push_20261114/launch/features/g2"
+      },
+      {
+        "path": "runs/leaderboard_push_20261114/launch/features/g1",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/leaderboard_push_20261114/launch/features/g1"
+      },
+      {
+        "path": "runs/leaderboard_push_20261114/launch/features/g3",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/leaderboard_push_20261114/launch/features/g3"
+      },
+      {
+        "path": "runs/leaderboard_push_20261114/joint_features/rich_temporal_preference/g2",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/leaderboard_push_20261114/joint_features/rich_temporal_preference/g2"
+      },
+      {
+        "path": "runs/leaderboard_push_20261114/joint_features/rich_temporal_preference/g1",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/leaderboard_push_20261114/joint_features/rich_temporal_preference/g1"
+      },
+      {
+        "path": "runs/leaderboard_push_20261114/joint_features/rich_temporal_preference/g3",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/leaderboard_push_20261114/joint_features/rich_temporal_preference/g3"
+      },
+      {
+        "path": "runs/context_v1/features",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/context_v1/features"
+      },
+      {
+        "path": "runs/attn2_v1/frames/s3",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/attn2_v1/frames/s3"
+      },
+      {
+        "path": "runs/latent_cross_v1/features.pkl",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/latent_cross_v1/features.pkl"
+      },
+      {
+        "path": "runs/sim_v1/inner1",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/sim_v1/inner1"
+      },
+      {
+        "path": "runs/sim_v1/inner2",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/sim_v1/inner2"
+      },
+      {
+        "path": "runs/sim_v1/inner3",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/sim_v1/inner3"
+      },
+      {
+        "path": "runs/gpu_ladder/gpu_mi4_s5/s2",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/gpu_ladder/gpu_mi4_s5/s2"
+      },
+      {
+        "path": "runs/gpu_ladder/gpu_mi4_s5/s1",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/gpu_ladder/gpu_mi4_s5/s1"
+      },
+      {
+        "path": "runs/gpu_ladder/gpu_mi4_s5/g2",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/gpu_ladder/gpu_mi4_s5/g2"
+      },
+      {
+        "path": "runs/gpu_ladder/gpu_mi4_s5/s0",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/gpu_ladder/gpu_mi4_s5/s0"
+      },
+      {
+        "path": "runs/gpu_ladder/gpu_mi4_s5/g1",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/gpu_ladder/gpu_mi4_s5/g1"
+      },
+      {
+        "path": "runs/gpu_ladder/gpu_mi4_s5/g3",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/gpu_ladder/gpu_mi4_s5/g3"
+      },
+      {
+        "path": "runs/gpu_ladder/gpu_mi4_s5/features/g2",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/gpu_ladder/gpu_mi4_s5/features/g2"
+      },
+      {
+        "path": "runs/gpu_ladder/gpu_mi4_s5/features/g1",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/gpu_ladder/gpu_mi4_s5/features/g1"
+      },
+      {
+        "path": "runs/gpu_ladder/gpu_mi4_s5/features/g3",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/gpu_ladder/gpu_mi4_s5/features/g3"
+      },
+      {
+        "path": "runs/gpu_ladder/ordering_observed/g2",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/gpu_ladder/ordering_observed/g2"
+      },
+      {
+        "path": "runs/gpu_ladder/ordering_observed/g1",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/gpu_ladder/ordering_observed/g1"
+      },
+      {
+        "path": "runs/gpu_ladder/ordering_observed/g3",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/gpu_ladder/ordering_observed/g3"
+      },
+      {
+        "path": "runs/gpu_ladder/ordering_shuffled/g2",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/gpu_ladder/ordering_shuffled/g2"
+      },
+      {
+        "path": "runs/gpu_ladder/ordering_shuffled/g1",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/gpu_ladder/ordering_shuffled/g1"
+      },
+      {
+        "path": "runs/gpu_ladder/ordering_shuffled/g3",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/gpu_ladder/ordering_shuffled/g3"
+      },
+      {
+        "path": "runs/gpu_ladder/gpu_noid_s5/s2",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/gpu_ladder/gpu_noid_s5/s2"
+      },
+      {
+        "path": "runs/gpu_ladder/gpu_noid_s5/s1",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/gpu_ladder/gpu_noid_s5/s1"
+      },
+      {
+        "path": "runs/gpu_ladder/gpu_noid_s5/g2",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/gpu_ladder/gpu_noid_s5/g2"
+      },
+      {
+        "path": "runs/gpu_ladder/gpu_noid_s5/s0",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/gpu_ladder/gpu_noid_s5/s0"
+      },
+      {
+        "path": "runs/gpu_ladder/gpu_noid_s5/g1",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/gpu_ladder/gpu_noid_s5/g1"
+      },
+      {
+        "path": "runs/gpu_ladder/gpu_noid_s5/g3",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/gpu_ladder/gpu_noid_s5/g3"
+      },
+      {
+        "path": "runs/gpu_ladder/gpu_noid_s5/features/g2",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/gpu_ladder/gpu_noid_s5/features/g2"
+      },
+      {
+        "path": "runs/gpu_ladder/gpu_noid_s5/features/g1",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/gpu_ladder/gpu_noid_s5/features/g1"
+      },
+      {
+        "path": "runs/gpu_ladder/gpu_noid_s5/features/g3",
+        "target": "/dev/shm/amazon-topk-azlcujj9/runs/gpu_ladder/gpu_noid_s5/features/g3"
+      }
+    ],
+    "effect": "Intermediate validation caches and non-test expert checkpoints are unavailable. Durable CSVs, models, result JSON and logs remain. Do not treat old stage receipts as proof inputs still exist. pipeline.scratch_layout rejects this missing directory; recovery was not attempted."
+  },
+  "external_facts": {
+    "kaggle_submission_history": "NOT_QUERIED_THIS_REFRESH",
+    "current_leaderboard_rank": "NOT_RECHECKED; old observation remains timestamped in LIVE_STATUS.json",
+    "final_submission_selection": "UNKNOWN",
+    "release_payloads": "NOT_RECHECKED; historical incomplete Release transport is not required by the current raw-data pipeline"
+  },
+  "historical_mac_access_limits": {
+    "date": "2026-11-17",
+    "kaggle_submission_history": {
+      "command": ".venv/bin/kaggle competitions submissions -c ssu-data-science-amazon-top-k-recommendation --csv",
+      "exit_code": 1,
+      "message": "Authentication required to call the Kaggle API.",
+      "effect": "The public leaderboard score 0.07931 is visible, but its submission file, recipe and experiment records cannot be connected to the local snapshot."
+    },
+    "ssh_hosts": {
+      "configured": [
+        "github.com"
+      ],
+      "training_server_available": false,
+      "effect": "Remote-only experiments and checkpoints were not inspected."
+    },
+    "scope": "Read-only investigation. No login credentials, data upload, training, deployment or submission were performed. These access gaps limit completeness of remote history, not the validity of the recorded local results."
+  }
+}

@@ -5,7 +5,7 @@ import numpy as np
 from sentence_transformers import SentenceTransformer
 
 from src.data import load_item_meta
-from src.train import ARTIFACTS
+from src.train import ARTIFACTS, pick_device
 
 KEYS = ("Department", "Material", "Fabric Type", "Style", "Color", "Pattern", "Closure Type", "Sole Material", "Shaft Height",
         "Age Range (Description)", "Special Feature", "Shape", "Item model number")
@@ -24,7 +24,7 @@ def rich_text(r):
 if __name__ == "__main__":
     model, name = sys.argv[1], sys.argv[2]
     meta = load_item_meta()
-    enc = SentenceTransformer(model, device="mps")
+    enc = SentenceTransformer(model, device=pick_device().type)
     enc.max_seq_length = 512
     texts = [rich_text(r) for r in meta]
     order = np.argsort([len(t) for t in texts])  # length-sorted batches are much faster

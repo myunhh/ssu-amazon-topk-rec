@@ -1,0 +1,8 @@
+{
+  "name": "mlp_i16",
+  "seed": 0,
+  "model": "mlp",
+  "mlp": {
+    "item_embedding": 16
+  }
+}

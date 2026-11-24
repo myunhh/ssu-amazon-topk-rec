@@ -1,0 +1,87 @@
+{
+  "case": "dev",
+  "weights": [
+    0.2,
+    0.2,
+    0.3,
+    0.3
+  ],
+  "base_gamma": 0.1,
+  "base_hits": 10339,
+  "column_step_check": 10339,
+  "round2_reference_dev_hits": 10339,
+  "variants": {
+    "tgt12": {
+      "form": "base",
+      "gamma": 0.1,
+      "target_power": 1.2,
+      "hits": 10340,
+      "minus_base": 1
+    },
+    "tgt15": {
+      "form": "base",
+      "gamma": 0.1,
+      "target_power": 1.5,
+      "hits": 10326,
+      "minus_base": -13
+    },
+    "tgt20": {
+      "form": "base",
+      "gamma": 0.1,
+      "target_power": 2.0,
+      "hits": 10271,
+      "minus_base": -68
+    },
+    "row10": {
+      "form": "row",
+      "gamma": 0.1,
+      "target_power": 1.0,
+      "hits": 10345,
+      "minus_base": 6
+    },
+    "row20": {
+      "form": "row",
+      "gamma": 0.2,
+      "target_power": 1.0,
+      "hits": 10352,
+      "minus_base": 13
+    },
+    "row30": {
+      "form": "row",
+      "gamma": 0.3,
+      "target_power": 1.0,
+      "hits": 10240,
+      "minus_base": -99
+    },
+    "ipf10": {
+      "form": "ipf",
+      "gamma": 0.1,
+      "target_power": 1.0,
+      "hits": 9994,
+      "minus_base": -345
+    },
+    "ipf30": {
+      "form": "ipf",
+      "gamma": 0.3,
+      "target_power": 1.0,
+      "hits": 8085,
+      "minus_base": -2254
+    },
+    "tgt30": {
+      "form": "base",
+      "gamma": 0.1,
+      "target_power": 3.0,
+      "hits": 10132,
+      "minus_base": -207
+    }
+  },
+  "chosen": [
+    "row20",
+    "row10",
+    "tgt12",
+    "tgt15",
+    "tgt20"
+  ],
+  "ipf_rounds": 5,
+  "denominator": 123263
+}

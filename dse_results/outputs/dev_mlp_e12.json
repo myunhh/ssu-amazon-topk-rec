@@ -1,0 +1,65 @@
+{
+  "case": "dev",
+  "kind": "fit",
+  "name": "mlp_e12",
+  "hits": 10315,
+  "reference_hits": 10275,
+  "delta_hits": 40,
+  "ci_low": -0.00021012227826769107,
+  "ci_high": 0.0008500599437198582,
+  "alone_hits": 10043,
+  "alone_reference_hits": 10225,
+  "seconds": 57,
+  "config": {
+    "name": "mlp_e12",
+    "seed": 0,
+    "model": "mlp",
+    "mlp": {
+      "epochs": 12
+    }
+  },
+  "parameters": {
+    "hidden": [
+      512,
+      256,
+      128
+    ],
+    "epochs": 12,
+    "learning_rate": 0.002,
+    "weight_decay": 1e-05,
+    "dropout": 0.1,
+    "batch": 4096
+  },
+  "training_loss": [
+    0.14692388740698922,
+    0.06367396796034389,
+    0.06321354659706223,
+    0.06312623408597869,
+    0.06301590340419208,
+    0.0629597841232247,
+    0.0627484008070435,
+    0.0626107960972188,
+    0.062412310698398026,
+    0.06212049948389915,
+    0.06187409766856639,
+    0.06173440326054391
+  ],
+  "sampling": [
+    {
+      "world": "s0",
+      "rows": 2172762,
+      "positives": 21474
+    },
+    {
+      "world": "s1",
+      "rows": 2174559,
+      "positives": 21412
+    },
+    {
+      "world": "s2",
+      "rows": 2173110,
+      "positives": 21455
+    }
+  ],
+  "reference": "t6 XGBoost bag3 + t6_cat"
+}

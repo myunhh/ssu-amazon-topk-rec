@@ -1,0 +1,384 @@
+{
+  "cv_chosen": [
+    "rank_t65",
+    "rank_t50",
+    "score_t80",
+    "rank_t80",
+    "score_t65"
+  ],
+  "chosen": [
+    "rank_t65",
+    "rank_t50",
+    "score_t80",
+    "rank_t80",
+    "score_t65"
+  ],
+  "skipped_final_duplicates": {},
+  "parents": {
+    "tgt12": "d76ada7a8a5fae246f86916eb6084e59abede92ef9b9af981713d04cee199423",
+    "row10": "19b4e719865875cb0a6c38cfe129350f9897b70a892d8b55be00890542f994d9"
+  },
+  "exports": [
+    {
+      "case": "final",
+      "file": "runs/dse_rerank/cb_rank_t65_main.csv",
+      "csv_sha256": "17586463661de329c2488c05120b37909b496149118a0d641efd654ff184ffba",
+      "recommendation_set_sha256": "5c5f5790613929b93025ccaa650dab339a8740a8e5751e799c8c923217b3632b",
+      "users": 36043,
+      "items_per_user": 20,
+      "method": "rank",
+      "tgt12_percent": 65,
+      "row10_percent": 35,
+      "parents": {
+        "tgt12": {
+          "file": "runs/dse_rerank/pc_tgt12_main.csv",
+          "sha256": "d76ada7a8a5fae246f86916eb6084e59abede92ef9b9af981713d04cee199423"
+        },
+        "row10": {
+          "file": "runs/dse_rerank/pc_row10_main.csv",
+          "sha256": "19b4e719865875cb0a6c38cfe129350f9897b70a892d8b55be00890542f994d9"
+        }
+      },
+      "cv": {
+        "splits": {
+          "dev": {
+            "method": "rank",
+            "tgt12_percent": 65,
+            "hits": 10348,
+            "recall": 0.0839505772210639,
+            "minus_tgt12": 8,
+            "minus_row10": 3,
+            "recommendation_set_sha256": "083cdc999cbff27e721c0d38ec536c313c8a6a74ac2ef830274916fdb5d3954a",
+            "below_base_on_dev": false
+          },
+          "holdout": {
+            "method": "rank",
+            "tgt12_percent": 65,
+            "hits": 10300,
+            "recall": 0.08356116596221089,
+            "minus_tgt12": 2,
+            "minus_row10": 20,
+            "recommendation_set_sha256": "c98b8edd972ce25a661ae5b71735a8a05e55ab8d6d39aecfb7649571227c9afb",
+            "below_base_on_dev": false
+          }
+        },
+        "hits": 20648,
+        "recall": 0.08375587159163739,
+        "minus_tgt12": 10,
+        "minus_row10": 23,
+        "worst_split_delta": 2
+      },
+      "cv_denominator": 246526,
+      "cv_parent_hits": {
+        "tgt12": 20638,
+        "row10": 20625
+      },
+      "below_base_on_dev": false,
+      "below_base_on_cv": false,
+      "overlap_with_parents": {
+        "tgt12": {
+          "mean_overlap": 19.90156202313903,
+          "changed_users": 3545
+        },
+        "row10": {
+          "mean_overlap": 19.654801209666232,
+          "changed_users": 12289
+        }
+      },
+      "gate": "none (local-CV selection; near-miss rule)",
+      "validator_stdout": "OK",
+      "validator_errors": [],
+      "uploaded": false,
+      "public_score": null
+    },
+    {
+      "case": "final",
+      "file": "runs/dse_rerank/cb_rank_t50_main.csv",
+      "csv_sha256": "14f2a0dfa918513c4a6823d851bfd719f8ac92bbefef7accb7a8839023346b42",
+      "recommendation_set_sha256": "a2a5a775b69059dcf8d799424898ddf51b73301583aa996a416714ff035b146a",
+      "users": 36043,
+      "items_per_user": 20,
+      "method": "rank",
+      "tgt12_percent": 50,
+      "row10_percent": 50,
+      "parents": {
+        "tgt12": {
+          "file": "runs/dse_rerank/pc_tgt12_main.csv",
+          "sha256": "d76ada7a8a5fae246f86916eb6084e59abede92ef9b9af981713d04cee199423"
+        },
+        "row10": {
+          "file": "runs/dse_rerank/pc_row10_main.csv",
+          "sha256": "19b4e719865875cb0a6c38cfe129350f9897b70a892d8b55be00890542f994d9"
+        }
+      },
+      "cv": {
+        "splits": {
+          "dev": {
+            "method": "rank",
+            "tgt12_percent": 50,
+            "hits": 10339,
+            "recall": 0.08387756261002896,
+            "minus_tgt12": -1,
+            "minus_row10": -6,
+            "recommendation_set_sha256": "8088dbf9a6347dc2d1e7c07d9665ac2eb8c1984f724d5803354a0df7d41490d9",
+            "below_base_on_dev": true
+          },
+          "holdout": {
+            "method": "rank",
+            "tgt12_percent": 50,
+            "hits": 10308,
+            "recall": 0.08362606783868638,
+            "minus_tgt12": 10,
+            "minus_row10": 28,
+            "recommendation_set_sha256": "0b4fe8517e33ce8a46fb5baa71e58debf2de54e25e787b3c7de59fb21996b0dd",
+            "below_base_on_dev": false
+          }
+        },
+        "hits": 20647,
+        "recall": 0.08375181522435768,
+        "minus_tgt12": 9,
+        "minus_row10": 22,
+        "worst_split_delta": -1
+      },
+      "cv_denominator": 246526,
+      "cv_parent_hits": {
+        "tgt12": 20638,
+        "row10": 20625
+      },
+      "below_base_on_dev": true,
+      "below_base_on_cv": false,
+      "overlap_with_parents": {
+        "tgt12": {
+          "mean_overlap": 19.773215326138224,
+          "changed_users": 8125
+        },
+        "row10": {
+          "mean_overlap": 19.776045279249786,
+          "changed_users": 8010
+        }
+      },
+      "gate": "none (local-CV selection; near-miss rule)",
+      "validator_stdout": "OK",
+      "validator_errors": [],
+      "uploaded": false,
+      "public_score": null
+    },
+    {
+      "case": "final",
+      "file": "runs/dse_rerank/cb_score_t80_main.csv",
+      "csv_sha256": "0f9f2c4f23595465f30130fd987362fcd6219641cd4db412bb296f109b630312",
+      "recommendation_set_sha256": "4057452856af6808cb7d6743cf20d93e4f096331310c5742a62f6e033a02857e",
+      "users": 36043,
+      "items_per_user": 20,
+      "method": "score",
+      "tgt12_percent": 80,
+      "row10_percent": 20,
+      "parents": {
+        "tgt12": {
+          "file": "runs/dse_rerank/pc_tgt12_main.csv",
+          "sha256": "d76ada7a8a5fae246f86916eb6084e59abede92ef9b9af981713d04cee199423"
+        },
+        "row10": {
+          "file": "runs/dse_rerank/pc_row10_main.csv",
+          "sha256": "19b4e719865875cb0a6c38cfe129350f9897b70a892d8b55be00890542f994d9"
+        }
+      },
+      "cv": {
+        "splits": {
+          "dev": {
+            "method": "score",
+            "tgt12_percent": 80,
+            "hits": 10341,
+            "recall": 0.08389378807914784,
+            "minus_tgt12": 1,
+            "minus_row10": -4,
+            "recommendation_set_sha256": "0f681a36556e42200903ef2fcbff93ed42aa1d723281829a46cc3b2b8934f0bd",
+            "below_base_on_dev": false
+          },
+          "holdout": {
+            "method": "score",
+            "tgt12_percent": 80,
+            "hits": 10301,
+            "recall": 0.08356927869677032,
+            "minus_tgt12": 3,
+            "minus_row10": 21,
+            "recommendation_set_sha256": "282e94933dc49c6f5d0b4da06f153153c44bb69149d7c3f14027de5ecbb7b999",
+            "below_base_on_dev": false
+          }
+        },
+        "hits": 20642,
+        "recall": 0.08373153338795908,
+        "minus_tgt12": 4,
+        "minus_row10": 17,
+        "worst_split_delta": 1
+      },
+      "cv_denominator": 246526,
+      "cv_parent_hits": {
+        "tgt12": 20638,
+        "row10": 20625
+      },
+      "below_base_on_dev": false,
+      "below_base_on_cv": false,
+      "overlap_with_parents": {
+        "tgt12": {
+          "mean_overlap": 19.904031295952056,
+          "changed_users": 3450
+        },
+        "row10": {
+          "mean_overlap": 19.648336708930998,
+          "changed_users": 12103
+        }
+      },
+      "gate": "none (local-CV selection; near-miss rule)",
+      "validator_stdout": "OK",
+      "validator_errors": [],
+      "uploaded": false,
+      "public_score": null
+    },
+    {
+      "case": "final",
+      "file": "runs/dse_rerank/cb_rank_t80_main.csv",
+      "csv_sha256": "f4e10c2eae80a936acaa49c73c3b564217bb4cba382825b036f3ef40238f30d4",
+      "recommendation_set_sha256": "c5c67c22d6f1cf9943f824b66b9f63c88e77648cc5830a87d86a55c1664d715d",
+      "users": 36043,
+      "items_per_user": 20,
+      "method": "rank",
+      "tgt12_percent": 80,
+      "row10_percent": 20,
+      "parents": {
+        "tgt12": {
+          "file": "runs/dse_rerank/pc_tgt12_main.csv",
+          "sha256": "d76ada7a8a5fae246f86916eb6084e59abede92ef9b9af981713d04cee199423"
+        },
+        "row10": {
+          "file": "runs/dse_rerank/pc_row10_main.csv",
+          "sha256": "19b4e719865875cb0a6c38cfe129350f9897b70a892d8b55be00890542f994d9"
+        }
+      },
+      "cv": {
+        "splits": {
+          "dev": {
+            "method": "rank",
+            "tgt12_percent": 80,
+            "hits": 10339,
+            "recall": 0.08387756261002896,
+            "minus_tgt12": -1,
+            "minus_row10": -6,
+            "recommendation_set_sha256": "a51fab388ade08411343f569e18f2f2a0e1a746346fba892c974e434efe8c83d",
+            "below_base_on_dev": true
+          },
+          "holdout": {
+            "method": "rank",
+            "tgt12_percent": 80,
+            "hits": 10301,
+            "recall": 0.08356927869677032,
+            "minus_tgt12": 3,
+            "minus_row10": 21,
+            "recommendation_set_sha256": "a86ca5d3a86234e7a2786a76a68aef18cbb38ab2bb224d84badd6ea013dd112f",
+            "below_base_on_dev": false
+          }
+        },
+        "hits": 20640,
+        "recall": 0.08372342065339965,
+        "minus_tgt12": 2,
+        "minus_row10": 15,
+        "worst_split_delta": -1
+      },
+      "cv_denominator": 246526,
+      "cv_parent_hits": {
+        "tgt12": 20638,
+        "row10": 20625
+      },
+      "below_base_on_dev": true,
+      "below_base_on_cv": false,
+      "overlap_with_parents": {
+        "tgt12": {
+          "mean_overlap": 19.9959492828011,
+          "changed_users": 146
+        },
+        "row10": {
+          "mean_overlap": 19.569902616319396,
+          "changed_users": 14520
+        }
+      },
+      "gate": "none (local-CV selection; near-miss rule)",
+      "validator_stdout": "OK",
+      "validator_errors": [],
+      "uploaded": false,
+      "public_score": null
+    },
+    {
+      "case": "final",
+      "file": "runs/dse_rerank/cb_score_t65_main.csv",
+      "csv_sha256": "995800290c52a0378f1903193b85e78a574a586e1ece31fc2046f27d36de54c2",
+      "recommendation_set_sha256": "1fd5daaa7b38383949cafbb9edfa6edd2427488cc60ff0d6445ec93e96dfd78c",
+      "users": 36043,
+      "items_per_user": 20,
+      "method": "score",
+      "tgt12_percent": 65,
+      "row10_percent": 35,
+      "parents": {
+        "tgt12": {
+          "file": "runs/dse_rerank/pc_tgt12_main.csv",
+          "sha256": "d76ada7a8a5fae246f86916eb6084e59abede92ef9b9af981713d04cee199423"
+        },
+        "row10": {
+          "file": "runs/dse_rerank/pc_row10_main.csv",
+          "sha256": "19b4e719865875cb0a6c38cfe129350f9897b70a892d8b55be00890542f994d9"
+        }
+      },
+      "cv": {
+        "splits": {
+          "dev": {
+            "method": "score",
+            "tgt12_percent": 65,
+            "hits": 10343,
+            "recall": 0.08391001354826672,
+            "minus_tgt12": 3,
+            "minus_row10": -2,
+            "recommendation_set_sha256": "6b334a80ebb80fabe1a3100f6a2398774e951bd1653446bd72af2af0dd59ffe4",
+            "below_base_on_dev": false
+          },
+          "holdout": {
+            "method": "score",
+            "tgt12_percent": 65,
+            "hits": 10296,
+            "recall": 0.08352871502397313,
+            "minus_tgt12": -2,
+            "minus_row10": 16,
+            "recommendation_set_sha256": "9c387ef6f1650d3567bc457da73039e95df336146d0ff69054fee7d34b1cbc4e",
+            "below_base_on_dev": true
+          }
+        },
+        "hits": 20639,
+        "recall": 0.08371936428611992,
+        "minus_tgt12": 1,
+        "minus_row10": 14,
+        "worst_split_delta": -2
+      },
+      "cv_denominator": 246526,
+      "cv_parent_hits": {
+        "tgt12": 20638,
+        "row10": 20625
+      },
+      "below_base_on_dev": false,
+      "below_base_on_cv": false,
+      "overlap_with_parents": {
+        "tgt12": {
+          "mean_overlap": 19.83711122825514,
+          "changed_users": 5823
+        },
+        "row10": {
+          "mean_overlap": 19.70887550980773,
+          "changed_users": 10160
+        }
+      },
+      "gate": "none (local-CV selection; near-miss rule)",
+      "validator_stdout": "OK",
+      "validator_errors": [],
+      "uploaded": false,
+      "public_score": null
+    }
+  ],
+  "uploaded": false
+}

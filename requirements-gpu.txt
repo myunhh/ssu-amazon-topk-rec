@@ -22,3 +22,4 @@ requests
 kagglehub>=0.3
 pytest>=8
 ruff>=0.17
+wheel>=0.45

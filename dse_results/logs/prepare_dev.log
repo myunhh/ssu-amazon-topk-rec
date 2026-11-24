@@ -1,0 +1,25 @@
+{"state": "running", "case": "dev", "stage": "worker-init", "args": [], "updated": 1795073964.4256651, "pid": 544119}
+{"state": "running", "case": "dev", "stage": "worker-frame", "args": ["--world", "s0", "--shuffled"], "updated": 1795073966.9849007, "pid": 544119}
+{"features_complete": "s0", "rows": 13387580}
+{"features_complete": "s0", "seconds": 31}
+{"world": "s0", "users": 0, "sec": 0}
+{"world": "s0", "users": 4000, "sec": 2}
+{"world": "s0", "users": 8000, "sec": 5}
+{"world": "s0", "users": 12000, "sec": 7}
+{"world": "s0", "users": 16000, "sec": 10}
+{"world": "s0", "users": 20000, "sec": 12}
+{"world": "s0", "users": 24000, "sec": 14}
+{"world": "s0", "users": 28000, "sec": 17}
+{"world": "s0", "users": 32000, "sec": 19}
+{"world": "s0", "users": 36000, "sec": 21}
+{"built": "runs/context_v1/features/s0.npy", "rows": 13387580}
+{"fashiongram_fit": "s0", "seconds": 13}
+{"fashiongram_complete": "s0", "seconds": 50}
+{"cross_features": "s0", "users": 0}
+{"cross_features": "s0", "users": 10000}
+{"cross_features": "s0", "users": 20000}
+{"cross_features": "s0", "users": 30000}
+{"cross_features_complete": "s0"}
+{"listing_features": "s0", "known_dates": 19091}
+{"frame_complete": "s0", "rows": 13387580}
+{"state": "running", "case": "dev", "stage": "worker-frame", "args": ["--world", "s1", "--shuffled"], "updated": 1795074577.5773938, "pid": 544119}

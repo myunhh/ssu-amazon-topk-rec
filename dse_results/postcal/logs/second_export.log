@@ -1,0 +1,32 @@
+{"state": "running", "case": "final", "stage": "post_calib.py", "args": ["in-export"], "updated": 1795399393.5822055, "pid": 2158120}
+Traceback (most recent call last):
+  File "/home/yhmin/ssu-amazon-topk-rec/scripts/post_calib.py", line 155, in <module>
+    main()
+    ~~~~^^
+  File "/home/yhmin/ssu-amazon-topk-rec/scripts/post_calib.py", line 151, in main
+    {"in-dev": dev, "in-export": export}.get(args.command, lambda: drive(args.command))()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/yhmin/ssu-amazon-topk-rec/scripts/post_calib.py", line 103, in export
+    raise ValueError(f"refusing to replace {existing}")
+ValueError: refusing to replace ['/home/yhmin/ssu-amazon-topk-rec/runs/dse_rerank/pc_row20_main.csv', '/home/yhmin/ssu-amazon-topk-rec/runs/dse_rerank/pc_row10_main.csv', '/home/yhmin/ssu-amazon-topk-rec/runs/dse_rerank/pc_tgt12_main.csv', '/home/yhmin/ssu-amazon-topk-rec/runs/dse_rerank/pc_tgt15_main.csv', '/home/yhmin/ssu-amazon-topk-rec/runs/dse_rerank/pc_tgt20_main.csv']
+{"state": "failed", "command": "export", "error": "CalledProcessError(1, ['/home/yhmin/anaconda3/bin/python', '-u', '/home/yhmin/ssu-amazon-topk-rec/scripts/post_calib.py', 'in-export'])", "updated": 1795399395.2927184, "pid": 2158120}
+Traceback (most recent call last):
+  File "/home/yhmin/ssu-amazon-topk-rec/scripts/post_calib.py", line 155, in <module>
+    main()
+    ~~~~^^
+  File "/home/yhmin/ssu-amazon-topk-rec/scripts/post_calib.py", line 151, in main
+    {"in-dev": dev, "in-export": export}.get(args.command, lambda: drive(args.command))()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/yhmin/ssu-amazon-topk-rec/scripts/post_calib.py", line 151, in <lambda>
+    {"in-dev": dev, "in-export": export}.get(args.command, lambda: drive(args.command))()
+                                                                   ~~~~~^^^^^^^^^^^^^^
+  File "/home/yhmin/ssu-amazon-topk-rec/scripts/post_calib.py", line 140, in drive
+    C.in_case(journal, case, Path(__file__).resolve(), f"in-{command}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yhmin/ssu-amazon-topk-rec/scripts/cf_cases.py", line 75, in in_case
+    subprocess.run([PYTHON, "-u", str(script), *args], cwd=case, env=case_env(case), check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yhmin/anaconda3/lib/python3.13/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/home/yhmin/anaconda3/bin/python', '-u', '/home/yhmin/ssu-amazon-topk-rec/scripts/post_calib.py', 'in-export']' returned non-zero exit status 1.

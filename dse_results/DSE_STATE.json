@@ -1,0 +1,56 @@
+{
+  "objective": "maximize dev main Top20 hits vs T6 near6",
+  "reference": {
+    "t6_bag3_dev_hits": 10275,
+    "t6_seed0_dev_hits": 10288
+  },
+  "gate": {
+    "dev_delta_hits_min": 62,
+    "holdout": "new split, 95% block-bootstrap lower bound of delta recall > 0"
+  },
+  "budget": {
+    "gpu_hours_max": 6,
+    "fits_max": 60,
+    "patience_fits_without_new_best": 15
+  },
+  "started": "2026-11-19",
+  "iteration": 43,
+  "best": {
+    "name": "b_a5wd5_w50",
+    "dev_hits": 10342,
+    "dev_delta_hits": 67,
+    "dev_ci95_delta_recall": [
+      8.9e-05,
+      0.001021
+    ]
+  },
+  "status": "candidate_exported_not_uploaded",
+  "candidate": {
+    "file": "dse_results/configs/candidate.json",
+    "definition": "T6 XGBoost bag3 25% + T6 CatBoost 25% + 10 MLPs 50% (5 seeds [512,256,128] dropout 0.1; 5 seeds [1024,512,256] dropout 0.25), item calibration 0.15",
+    "fixed_at": "2026-11-19T12:36:43",
+    "selection_note": "best of 17 MLP blends on dev (range +24..+67, typical +50); selection bias expected"
+  },
+  "holdout": {
+    "case": "holdout",
+    "outer_seed": 2026111901,
+    "gate": "block128 bootstrap 95% lower bound of delta recall vs T6 near6 bag3 > 0, used once",
+    "t6_bag3_hits": 10212,
+    "candidate_hits": 10291,
+    "delta_hits": 79,
+    "ci95_delta_recall": [
+      0.0001544628231427075,
+      0.0011183539016091446
+    ],
+    "pass": true,
+    "scored_at": "2026-11-19T15:29:01"
+  },
+  "export": {
+    "file": "runs/dse_rerank/t6_near6_mlp10_main.csv",
+    "csv_sha256": "ad0ce75933660d67b7be22b1aff4b0882bdbcc25acb260c74fd8ec15ef9a71dc",
+    "validator_errors": [],
+    "mean_overlap_with_t6_near6_top20": 18.344671642205142,
+    "uploaded": false,
+    "public_score": null
+  }
+}

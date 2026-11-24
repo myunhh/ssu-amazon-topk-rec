@@ -1,0 +1,39 @@
+{
+  "case": "dev",
+  "fixed_hits": 10342,
+  "stored_dse_dev_hits": 10342,
+  "cmix_hits": 10338,
+  "probes": {
+    "cmix20x2": {
+      "setting": "member count: 20 pointwise + 20 listwise MLPs",
+      "hits": 10336,
+      "minus_cmix": -2,
+      "minus_fixed": -6
+    },
+    "cmix_mlp60": {
+      "setting": "MLP share up to 0.6",
+      "hits": 10346,
+      "minus_cmix": 8,
+      "minus_fixed": 4
+    },
+    "cmix_mlp40": {
+      "setting": "MLP share down to 0.4",
+      "hits": 10338,
+      "minus_cmix": 0,
+      "minus_fixed": -4
+    },
+    "cmix_g20": {
+      "setting": "calibration up to 0.20",
+      "hits": 10329,
+      "minus_cmix": -9,
+      "minus_fixed": -13
+    },
+    "cmix_g10": {
+      "setting": "calibration down to 0.10",
+      "hits": 10349,
+      "minus_cmix": 11,
+      "minus_fixed": 7
+    }
+  },
+  "denominator": 123263
+}

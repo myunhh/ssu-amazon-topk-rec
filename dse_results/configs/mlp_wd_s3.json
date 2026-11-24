@@ -1,0 +1,13 @@
+{
+  "name": "mlp_wd_s3",
+  "seed": 3,
+  "model": "mlp",
+  "mlp": {
+    "hidden": [
+      1024,
+      512,
+      256
+    ],
+    "dropout": 0.25
+  }
+}

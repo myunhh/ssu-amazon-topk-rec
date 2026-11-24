@@ -1,0 +1,10 @@
+{
+  "name": "g_w1",
+  "seed": 0,
+  "xgb": {
+    "device": "cuda"
+  },
+  "worlds": [
+    "s0"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "case": "dev",
+  "fixed_hits": 10342,
+  "v1_hits": 10304,
+  "v2_hits": 10013,
+  "chosen": "v1",
+  "delta_hits": -38,
+  "interval": [
+    -0.0006835146712679021,
+    6.502386663947175e-05
+  ],
+  "denominator": 123263,
+  "gate1": false,
+  "margin_hits": 62,
+  "stored_dse_dev_hits": 10342,
+  "v1_weights_all_dev": [
+    [
+      0.5,
+      0.0,
+      0.5
+    ],
+    [
+      0.0,
+      0.3,
+      0.7
+    ],
+    [
+      0.1,
+      0.3,
+      0.6
+    ],
+    [
+      0.1,
+      0.4,
+      0.5
+    ]
+  ],
+  "bucket_edges": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "v2_params": {
+    "objective": "lambdarank",
+    "metric": "ndcg",
+    "eval_at": [
+      20
+    ],
+    "num_leaves": 15,
+    "learning_rate": 0.05,
+    "min_data_in_leaf": 200,
+    "num_threads": 16,
+    "seed": 0,
+    "deterministic": true,
+    "force_row_wise": true,
+    "verbose": -1
+  },
+  "v2_rounds": 300,
+  "seconds": 250
+}
