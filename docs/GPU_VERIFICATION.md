@@ -342,6 +342,8 @@ RoPE와 위치 없는 모델의 차이는 dev −81건, 확인 +14건으로 두 
 
 [비공개 GitHub Release](https://github.com/myunhh/ssu-amazon-topk-rec/releases/tag/submission-models-20261124)에 최고점 `pc_tgt12_main.csv`와 위의 미제출 후보 다섯 개를 개별 CSV로 제공한다. 최고점의 Public은 0.08958이며 나머지 다섯 개의 Public은 미측정이다. GitHub 게시와 Kaggle 제출은 별개다.
 
+현재 main에는 위 여섯 CSV와 공통 재랭커 가중치 24개가 원래 경로로 직접 포함돼 있다. [README의 파일·모델 링크](../README.md)에서 접근한다. 대용량 candidate 가중치와 특징 파일은 Release에 유지한다. 기존 실패 실행 백업과 실험 기록은 사용자 선택에 따라 삭제하지 않았다.
+
 | Asset | 내용 |
 |---|---|
 | `rerankers-provenance.tar.gz` | XGBoost 3개, CatBoost 1개, pointwise MLP 10개, listwise MLP 10개, 분위수 경계·feature 순서·설정, 원본 T6 bag3 검증 CSV, protocol·lock·검증 기록 |

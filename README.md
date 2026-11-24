@@ -1,85 +1,65 @@
 # SSU DataScience — Amazon top-k recommendation
 
-Kaggle `ssu-data-science-amazon-top-k-recommendation` (36,043 users, 19,547 items, micro Recall@20).
-Best user-reported Public score: **0.08958** for [`pc_tgt12_main.csv`](https://github.com/myunhh/ssu-amazon-topk-rec/releases/download/submission-models-20261124/pc_tgt12_main.csv): T6 XGBoost 20% + CatBoost 20% + ten pointwise MLPs 30% + ten listwise-loss MLPs 30%, item target E^1.2, calibration 0.10, no row normalization (reported 2026-11-24). The leaderboard is computed on the full test data.
-The previous best, [`lb_g10_mlp60_main.csv`](runs/dse_rerank/lb_g10_mlp60_main.csv), scored 0.08956 with the same blend and calibration but target E ([scores](runs/dse_rerank/public_scores_20261123.json)). The new best gains 0.00002. The dev-best calibration variant `pc_row20` gained 13 dev hits but lost 0.00019 on Public; dev hit gains are not a reliable conversion to Public scores.
-The 25/25/25/25 blend at calibration 0.10, [`lb_cmix_g10_main.csv`](runs/dse_rerank/lb_cmix_g10_main.csv), scored 0.08955 ([scores](runs/dse_rerank/public_scores_20261122.json)).
-The same blend with calibration 0.15, [`near_list_cmix_main.csv`](runs/dse_rerank/near_list_cmix_main.csv), scored 0.08951 ([scores](runs/dse_rerank/public_scores_20261121.json)). Of the 2026-11-22 probes around it, MLP share 0.6 scored 0.08953, calibration 0.20 and MLP share 0.4 scored 0.08949, and 20 + 20 MLP members scored 0.08945.
-The previous best was [`t6_near6_mlp10_main.csv`](runs/dse_rerank/t6_near6_mlp10_main.csv) at 0.089441 ([record](runs/dse_rerank/public_score.json)), then T6 [`t6_near6_bag3_main.csv`](runs/t6_features/t6_near6_bag3_main.csv) at 0.08891 and T3 [`bag3_main.csv`](runs/cf_candidate_upgrade/cases/final/results/order_observed/bag3_main.csv) at 0.08890; T3's [`submission.csv`](runs/cf_candidate_upgrade/submission.csv) is `bag3_full.csv` at 0.08029.
-Root [`submission.csv`](submission.csv) remains `submissions/ordering_rank411.csv` (0.07931). None of these files requires retraining.
-A context-aware reweighting of the same scores (`scripts/stack_blend.py`, 2026-11-20) lost to the fixed blend on dev (−38 hits, [`dse_results/stack/dev.json`](dse_results/stack/dev.json)) and produced no submission file.
-Listwise-loss MLP members (`scripts/list_mlp.py`, 2026-11-20) beat the pointwise MLPs alone by 80 dev hits but added only +13 to the blend ([`dse_results/list/dev.json`](dse_results/list/dev.json)), below the +62 gate, so no submission file was produced.
-Measuring why: the listwise MLPs mostly find the same true items XGBoost and CatBoost already find (cause `overlap`); the best re-weighting reached +31 hits, also below the gate ([`dse_results/list_weights/dev.json`](dse_results/list_weights/dev.json)).
-Five near-miss files were then exported anyway (2026-11-21). On Public, the two blends without a weight search scored best (cmix 0.08951, cnew 0.08949) and the dev-best grid weights scored worst (0.08935).
+Kaggle `ssu-data-science-amazon-top-k-recommendation`. 사용자 36,043명, 상품 19,547개, 평가 지표는 micro Recall@20이다. Leaderboard는 전체 test 데이터로 계산한다.
 
-The candidate-expansion run selected `order` using fixed validation gates for the full blend; `bag3_main.csv` omits the two legacy models.
-The earlier `hillclimb_07931` experiment did not pass its gates or produce a submission. See [GPU_VERIFICATION.md](docs/GPU_VERIFICATION.md) for the comparisons and score receipts.
+## 제출 파일
 
-처음 보는 분은 [아마존 추천 과제: 무엇을 받고 어떻게 채점하나?](docs/T3_MAIN_STUDY.html#start)부터 읽는다. [T3 main 지식 그래프](docs/T3_MAIN_STUDY.html#graph)와 [사용자 한 명의 추천 목록 만들기](docs/T3_MAIN_STUDY.html#lab)도 같은 파일에 있다. HTML을 브라우저에서 열면 데이터나 GPU 없이 실습할 수 있다.
+**최고점: [pc_tgt12_main.csv](runs/dse_rerank/pc_tgt12_main.csv), Public 0.08958.** 2026-11-24 사용자 보고 점수다.
 
-## Download the best submission and five unsubmitted candidates
+아래 다섯 후보도 **main에 CSV 파일로 저장돼 있다.** `tgt12`와 `row10`(Public 0.08954)을 결합한 후보이며, 아직 Kaggle에 제출하지 않아 **Public은 미측정**이다.
 
-[GitHub Release: submission-models-20261124](https://github.com/myunhh/ssu-amazon-topk-rec/releases/tag/submission-models-20261124) contains the six CSVs, trained weights, feature dependencies, `manifest.json` and `SHA256SUMS`. This repository is private; downloads require access. No Kaggle upload is performed.
-
-The five candidates combine `tgt12` (Public 0.08958) with `row10` (0.08954). Their Public scores are **unmeasured**:
-
-| Candidate CSV | Combination | Local hit change vs tgt12 |
+| 제출 파일 | 결합 방식 · tgt12 비중 | 로컬 합산 적중 차이 |
 |---|---|---:|
-| `cb_rank_t65_main.csv` | Top20 ranks, 65% tgt12 | +10 |
-| `cb_rank_t50_main.csv` | Top20 ranks, 50% tgt12 | +9 |
-| `cb_score_t80_main.csv` | User-normalized scores, 80% tgt12 | +4 |
-| `cb_rank_t80_main.csv` | Top20 ranks, 80% tgt12 | +2 |
-| `cb_score_t65_main.csv` | User-normalized scores, 65% tgt12 | +1 |
+| [cb_rank_t65_main.csv](runs/dse_rerank/cb_rank_t65_main.csv) | Top20 순위 · 65% | +10 |
+| [cb_rank_t50_main.csv](runs/dse_rerank/cb_rank_t50_main.csv) | Top20 순위 · 50% | +9 |
+| [cb_score_t80_main.csv](runs/dse_rerank/cb_score_t80_main.csv) | 사용자별 정규화 점수 · 80% | +4 |
+| [cb_rank_t80_main.csv](runs/dse_rerank/cb_rank_t80_main.csv) | Top20 순위 · 80% | +2 |
+| [cb_score_t65_main.csv](runs/dse_rerank/cb_score_t65_main.csv) | 사용자별 정규화 점수 · 65% | +1 |
 
-These counts combine two overlapping local splits used for selection, not independent confirmation or Public predictions. All six recipes share **24 rerankers**: three XGBoost models, one CatBoost model, ten pointwise MLPs and ten listwise MLPs. The MLP checkpoints include fitted quantile boundaries and feature order, not just training configurations.
+적중 차이의 기준은 `tgt12`다. 두 로컬 분할은 겹치는 재분할이고 둘 모두 후보 선택에 사용했다. 위 차이는 독립 검증이나 Public 예상치가 아니다. [전체 로컬 CV 결과](dse_results/calib_blend/cv.json).
 
-Use [the saved-model replay instructions](docs/GPU_VERIFICATION.md#saved-model-release-20261124) for this exact ensemble. They require the original Kaggle data and CUDA but do not retrain the MLPs. The general training pipeline below is a separate reconstruction path, not the command for reproducing these six files.
+여섯 CSV 모두 사용자 36,043명에게 서로 다른 미관측 상품 20개를 제공한다. 저장 모델에서 다시 계산한 CSV의 SHA256이 원본과 같고 validator가 모두 OK다. [파일별 SHA256·모델 명세](dse_results/publication/manifest.json), [재현 검증 기록](dse_results/publication/verification.json).
 
-## Train from raw data
+## 실제 학습 모델과 코드
 
-Preparation, training and inference run entirely on the Linux CUDA server in the active Conda environment.
-No transferred inputs, private Release bundles, historical checkpoints or historical submission CSVs are required.
+여섯 제출은 **공통 재랭커 24개**를 사용한다. 아래 가중치 파일도 Release 링크가 아니라 **main에 직접 포함**돼 있다.
 
-| Path | Purpose |
-|---|---|
-| `run_pipeline.sh` | Raw competition data → features → training → validation trials → selected-model inference → `submission.csv` |
-| `src/gpu/prepare.py` | Download competition data and pinned public encoders; create text, review and image features |
-| `src/gpu/pipeline.py` | Invoke existing candidate generators, expert trainers, legacy models and reranker in dependency order |
-| `src/gpu/stack.py` | XGBoost/CatBoost fitting, fixed promotion gates and submission export |
-| `src/gpu/hillclimb.py` | Bounded pairwise/NDCG ranking trials, held-apart user confirmation, guarded export without overwriting the original |
-| `docs/GPU_RUNBOOK.md` | Commands, reconstruction choices, storage requirements and experiment rules |
-| `docs/GPU_VERIFICATION.md` | Observed verification results, separated from historical records |
-| `DESIGN.md`, `runs/leaderboard_push_20261114/*.md` | Model design and experiment history |
+| 모델 | main의 가중치 | 최종 점수 비중 | 재현 코드 |
+|---|---|---:|---|
+| XGBoost 3개 평균 | [seed0](runs/cf_candidate_upgrade/cases/final/results/t6_near6/seed0.ubj), [seed1](runs/cf_candidate_upgrade/cases/final/results/t6_near6/seed1.ubj), [seed2](runs/cf_candidate_upgrade/cases/final/results/t6_near6/seed2.ubj) | 20% | [dse_rerank.py](scripts/dse_rerank.py) |
+| CatBoost 1개 | [model.cbm](runs/cf_candidate_upgrade/cases/final/results/t6_near6/cat/model.cbm) | 20% | [dse_rerank.py](scripts/dse_rerank.py) |
+| Pointwise MLP 10개 평균 | [mlp_*.pt](runs/dse_rerank/checkpoints_20261124/) | 30% | [dse_rerank.py](scripts/dse_rerank.py) |
+| Listwise MLP 10개 평균 | [list_mlp_*.pt](runs/dse_rerank/checkpoints_20261124/) | 30% | [list_mlp.py](scripts/list_mlp.py) |
+
+MLP 체크포인트는 실제 `state_dict`, 학습한 분위수 변환 경계, feature 순서와 설정을 포함한다. [저장·로딩 코드](scripts/mlp_checkpoint.py), [학습 설정](dse_results/configs/).
+
+최고점 `tgt12`는 공통 점수에 상품 기대 빈도 목표 `E^1.2`, 보정 0.10을 적용하며 row 정규화는 하지 않는다. 후보의 `row10`은 사용자별 row 보정 후 상품 보정 0.10을 적용한다. [보정 코드](scripts/post_calib.py), [점수·순위 결합 코드](scripts/calib_blend.py).
+
+## 전체 재현에 필요한 파일
+
+[submission-models-20261124 Release](https://github.com/myunhh/ssu-amazon-topk-rec/releases/tag/submission-models-20261124)에는 후보 생성 가중치 72개, 필수 item/review/text/image 특징 10개와 provenance도 있다. 이 대용량 의존성은 main에 넣지 않고 Release로 제공한다. 저장소가 비공개이므로 다운로드 권한이 필요하다.
+
+1. [저장 모델 재현 안내](docs/GPU_VERIFICATION.md#saved-model-release-20261124)에 따라 Release와 SHA256을 확인한다.
+2. 원본 Kaggle 데이터와 같은 CUDA 환경을 준비한다. 데이터 원본과 인증정보는 배포하지 않는다.
+3. [publish_models.py](scripts/publish_models.py)의 `replay`로 저장 모델의 예측과 여섯 CSV 해시를 확인한다. MLP 재학습은 하지 않는다.
+
+이번 가중치는 NVIDIA GB10, Python 3.13.9, PyTorch 2.14.1+cu130에서 검증했다. 다른 환경의 비트 단위 동일성은 보장하지 않는다.
+
+## 별도의 기본 학습 파이프라인
 
 ```sh
 conda activate base
-
-# Only on an unconfigured environment:
-# scripts/gpu_setup.sh --env-only
-
 ./run_pipeline.sh
 ```
 
-The launcher uses `$CONDA_PREFIX/bin/python`, not `.venv` or `uv`. Kaggle credentials and accepted competition rules
-are needed for the first data download. The current GB10 Conda environment is already configured; do not reinstall it
-before every run.
+원본 데이터부터 기본 모델을 학습하는 경로다. 위 여섯 제출을 그대로 재현하는 명령은 아니다. 최초 다운로드에는 Kaggle 인증과 대회 규칙 동의가 필요하다. 이미 구성된 Conda 환경을 매번 재설치하지 않는다.
 
-The default run reconstructs the 101-feature control, evaluates observed/shuffled file-order features and five-seed
-NoID/MI4 ensembles, then deploys the best candidate passing the fixed validation gates. If no candidate passes,
-it deploys the control. It does not upload to Kaggle or GitHub.
+[GPU 실행 안내](docs/GPU_RUNBOOK.md), [파이프라인 코드](src/gpu/pipeline.py). 자동 Kaggle/GitHub 업로드는 하지 않는다.
 
-Outputs:
+## 실험 기록
 
-- `submission.csv`: validated `user_id,item_id`, all 36,043 test users, 20 distinct unseen items each.
-- `runs/gpu_ladder/pipeline/selection.json`: validation counts, eligibility and selected recipe.
-- `runs/gpu_ladder/pipeline/submission.json`: CSV hash and validation receipt.
-- `runs/gpu_ladder/pipeline/logs/`: per-stage logs; expert seed logs also live under `runs/gpu_ladder/logs/`.
+이전 최고점은 `lb_g10_mlp60_main.csv`의 0.08956이었다. 점수·실험 근거는 [GPU 검증 기록](docs/GPU_VERIFICATION.md), [T6 실험 추적](refine-logs/EXPERIMENT_TRACKER_T6.md), [초기 인수인계](handoff/README.md)에 보존한다.
 
-Large intermediate caches use a dedicated `/dev/shm/amazon-topk-*` directory by default. It consumes RAM and is lost
-on reboot. Final test models, inference arrays and the submission remain on disk. Use `--scratch /path/to/new-directory`
-on a sufficiently large persistent filesystem to keep intermediates across reboots. Existing user files are not deleted;
-only generated scratch pickles are removed after conversion to candidate arrays.
+**루트의 [submission.csv](submission.csv)는 과거 기준선 0.07931이다. 최신 제출 파일은 맨 위의 여섯 CSV를 사용한다.** 기존 백업과 실험 파일은 삭제하지 않았다.
 
-Some historical preprocessing files were never committed. Review text formatting, legacy CLIP preparation and base
-attention settings are explicitly reconstructed, so this is not a byte-for-byte reproduction of historical #41.
-Ordering is competition-specific; its effect is tested against both the ordinary control and shuffled ordering.
+과제 설명과 대화형 실습은 [T3 main 지식 그래프](docs/T3_MAIN_STUDY.html#start)에서 볼 수 있다.

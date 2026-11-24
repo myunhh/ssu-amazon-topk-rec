@@ -28,6 +28,17 @@ runs/**/__pycache__/
 runs/**/vendor/
 runs/gpu_ladder/
 
+# Fixed, verified submissions and their shared rerankers
+!runs/dse_rerank/pc_tgt12_main.csv
+!runs/dse_rerank/cb_rank_t65_main.csv
+!runs/dse_rerank/cb_rank_t50_main.csv
+!runs/dse_rerank/cb_score_t80_main.csv
+!runs/dse_rerank/cb_rank_t80_main.csv
+!runs/dse_rerank/cb_score_t65_main.csv
+!runs/dse_rerank/checkpoints_20261124/*.pt
+!runs/cf_candidate_upgrade/cases/final/results/t6_near6/seed[0-2].ubj
+!runs/cf_candidate_upgrade/cases/final/results/t6_near6/cat/model.cbm
+
 # local agent tooling
 .agents/
 .claude/
