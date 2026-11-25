@@ -29,13 +29,13 @@
     {
       "file": "runs/dse_rerank/pc_tgt12_main.csv",
       "csv_sha256": "d76ada7a8a5fae246f86916eb6084e59abede92ef9b9af981713d04cee199423",
+      "recipe": "tgt12",
       "kaggle_public_score": 0.08958,
-      "recipe": "tgt12"
+      "is_best_public": false
     },
     {
       "file": "runs/dse_rerank/cb_rank_t65_main.csv",
       "csv_sha256": "17586463661de329c2488c05120b37909b496149118a0d641efd654ff184ffba",
-      "kaggle_public_score": null,
       "recipe": "rank_t65",
       "cv": {
         "splits": {
@@ -65,12 +65,13 @@
         "minus_tgt12": 10,
         "minus_row10": 23,
         "worst_split_delta": 2
-      }
+      },
+      "kaggle_public_score": 0.08957,
+      "is_best_public": false
     },
     {
       "file": "runs/dse_rerank/cb_rank_t50_main.csv",
       "csv_sha256": "14f2a0dfa918513c4a6823d851bfd719f8ac92bbefef7accb7a8839023346b42",
-      "kaggle_public_score": null,
       "recipe": "rank_t50",
       "cv": {
         "splits": {
@@ -100,12 +101,13 @@
         "minus_tgt12": 9,
         "minus_row10": 22,
         "worst_split_delta": -1
-      }
+      },
+      "kaggle_public_score": 0.0896,
+      "is_best_public": true
     },
     {
       "file": "runs/dse_rerank/cb_score_t80_main.csv",
       "csv_sha256": "0f9f2c4f23595465f30130fd987362fcd6219641cd4db412bb296f109b630312",
-      "kaggle_public_score": null,
       "recipe": "score_t80",
       "cv": {
         "splits": {
@@ -135,12 +137,13 @@
         "minus_tgt12": 4,
         "minus_row10": 17,
         "worst_split_delta": 1
-      }
+      },
+      "kaggle_public_score": 0.0896,
+      "is_best_public": true
     },
     {
       "file": "runs/dse_rerank/cb_rank_t80_main.csv",
       "csv_sha256": "f4e10c2eae80a936acaa49c73c3b564217bb4cba382825b036f3ef40238f30d4",
-      "kaggle_public_score": null,
       "recipe": "rank_t80",
       "cv": {
         "splits": {
@@ -170,12 +173,13 @@
         "minus_tgt12": 2,
         "minus_row10": 15,
         "worst_split_delta": -1
-      }
+      },
+      "kaggle_public_score": 0.08956,
+      "is_best_public": false
     },
     {
       "file": "runs/dse_rerank/cb_score_t65_main.csv",
       "csv_sha256": "995800290c52a0378f1903193b85e78a574a586e1ece31fc2046f27d36de54c2",
-      "kaggle_public_score": null,
       "recipe": "score_t65",
       "cv": {
         "splits": {
@@ -205,7 +209,9 @@
         "minus_tgt12": 1,
         "minus_row10": 14,
         "worst_split_delta": -2
-      }
+      },
+      "kaggle_public_score": 0.08954,
+      "is_best_public": false
     }
   ],
   "assets": [
@@ -1313,5 +1319,6 @@
     "mlp_predictions_equal": 20,
     "csv_hashes_equal": 6,
     "validators_ok": 6
-  }
+  },
+  "public_results_record": "runs/dse_rerank/public_scores_20261125.json"
 }

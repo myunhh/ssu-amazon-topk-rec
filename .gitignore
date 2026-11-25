@@ -29,6 +29,7 @@ runs/**/vendor/
 runs/gpu_ladder/
 
 # Fixed, verified submissions and their shared rerankers
+!runs/dse_rerank/public_scores_20261125.json
 !runs/dse_rerank/pc_tgt12_main.csv
 !runs/dse_rerank/cb_rank_t65_main.csv
 !runs/dse_rerank/cb_rank_t50_main.csv

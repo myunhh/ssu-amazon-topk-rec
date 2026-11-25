@@ -304,14 +304,14 @@ RoPE와 위치 없는 모델의 차이는 dev −81건, 확인 +14건으로 두 
 
 - 다섯 파일 validator OK. 두 번째 export는 거부됐고, `before.sha256`, 1차 기록 스냅샷, `near_*`·`lb_*`·`pc_*` 영수증 20개가 모두 일치했다.
 - Public은 2026-11-24 사용자 제공 Kaggle 제출 화면에서 기록했다([점수 원본](../runs/dse_rerank/public_scores_20261124.json)). 도구로 업로드하거나 Kaggle을 조회하지 않았다. `pc_tgt12`가 새 최고이며, 상대 개선은 이전 최고 대비 약 0.0223%다.
-- dev 최고인 `row20`의 Public 하락으로 이전의 약 0.0897 예상은 틀렸다. dev 적중 수를 Public에 선형 환산하지 않는다. 실험 당시의 "+54 dev면 0.09" 추정도 예측 기준으로 쓰지 않는다. 현재 0.09까지 실제 Public 격차는 0.00042다.
+- dev 최고인 `row20`의 Public 하락으로 이전의 약 0.0897 예상은 틀렸다. dev 적중 수를 Public에 선형 환산하지 않는다. 실험 당시의 "+54 dev면 0.09" 추정도 예측 기준으로 쓰지 않는다. 11월 24일 당시 0.09까지 실제 Public 격차는 0.00042였다.
 
 ### tgt12와 row10의 점수·순위 결합 및 로컬 CV (2026-11-24)
 
 - 사용자 요청으로 원점수 결합과 CSV 순위 결합을 각각 5개 비중으로 비교했다. 계획은 [`plan/calibration-blend.md`](../plan/calibration-blend.md), 실행기는 `scripts/calib_blend.py`와 `dse_results/run_calib_blend.sh`다.
 - 점수 결합은 각 사용자의 전체 후보 점수 합을 1로 맞춘 뒤 가중 평균한다. 순위 결합은 부모 Top20의 합집합에서 가중 평균 순위를 쓰고, 한쪽에 없는 상품은 21위로 처리한다. `t65`는 tgt12 65% + row10 35%다.
 - 로컬 분할은 기존 dev와 holdout이며 같은 데이터의 겹치는 재분할이다. 두 분할 모두 선택에 사용했으므로 독립 확인이나 서로 배타적인 2-fold CV가 아니다. 각 분모는 123,263, 합산 분모는 246,526이다. tgt12는 dev 10,340·holdout 10,298, row10은 10,345·10,280이다.
-- 후보는 합산 적중, 두 분할 중 작은 적중 차이, 사전 고정 순서로 정렬했다. 최고 rank_t65는 기준 tgt12의 합산 20,638건에서 20,648건으로 증가했다. 합산 Recall은 0.083715308에서 0.083755872, 상대 개선은 0.0485%다. Public은 미측정이며 이 차이를 Public 예상치로 환산하지 않는다([`cv.json`](../dse_results/calib_blend/cv.json)).
+- 후보는 합산 적중, 두 분할 중 작은 적중 차이, 사전 고정 순서로 정렬했다. 로컬 최고 rank_t65는 기준 tgt12의 합산 20,638건에서 20,648건으로 증가했다. 합산 Recall은 0.083715308에서 0.083755872, 상대 개선은 0.0485%다. 이 차이를 Public 예상치로 환산하지 않는다([`cv.json`](../dse_results/calib_blend/cv.json)). Public은 11월 25일 사용자 제출 결과로 아래에 갱신했다.
 
 | 후보 | dev 적중 차이 | holdout 적중 차이 | 합산 차이 | 내보냄 |
 |---|---:|---:|---:|---|
@@ -336,11 +336,27 @@ RoPE와 위치 없는 모델의 차이는 dev −81건, 확인 +14건으로 두 
 
 - 다섯 파일은 각각 test 사용자 36,043명 × 서로 다른 미관측 상품 20개이며 validator CLI가 모두 OK를 반환했다. 부모와 선택 파일 사이에 동일한 전체 추천 집합은 없다. rank_t65는 tgt12와 비교해 3,545명의 추천이 다르고, rank_t80은 146명만 다르다([`export.json`](../dse_results/calib_blend/export.json)).
 - 두 부모와 점수·순위 방식의 네 끝점 CSV가 원본 SHA256과 일치했다. 두 번째 export는 덮어쓰기를 거부했다. `before.sha256`, `round1_records.sha256`, 기존 및 새 CSV 영수증 25개가 모두 일치했다. 저장한 로컬 Top20 배열 24개를 숨긴 정답과 직접 대조해 적중·집합 해시·선택 순서를 확인했다([검증 로그](../dse_results/calib_blend/logs/cv_verification.log)).
-- runner는 exit 0으로 완료했고 세 case의 이번 scratch는 해제했다. 다른 tmpfs 데이터는 건드리지 않았다. 업로드하지 않았으며 Public 결과를 기다린다.
+- runner는 exit 0으로 완료했고 세 case의 이번 scratch는 해제했다. 다른 tmpfs 데이터는 건드리지 않았다. 당시 runner는 업로드하지 않았고, 사용자가 11월 25일 다섯 파일의 제출 결과를 제공했다.
+
+### 결합 후보 Public 결과 (2026-11-25)
+
+사용자가 제공한 Kaggle 제출 완료 스크린샷에서 다섯 점수를 기록했다. API로 조회한 결과가 아니며, 공동 최고는 화면의 소수점 다섯 자리 표시 기준이다. [원본 점수 기록](../runs/dse_rerank/public_scores_20261125.json).
+
+| 파일 | Public | 이전 최고 tgt12 대비 | 로컬 합산 적중 차이 |
+|---|---:|---:|---:|
+| `cb_score_t80_main.csv` | **0.08960** | +0.00002 | +4 |
+| `cb_rank_t50_main.csv` | **0.08960** | +0.00002 | +9 |
+| `cb_rank_t65_main.csv` | 0.08957 | −0.00001 | +10 |
+| `cb_rank_t80_main.csv` | 0.08956 | −0.00002 | +2 |
+| `cb_score_t65_main.csv` | 0.08954 | −0.00004 | +1 |
+
+현재 최고는 `score_t80`과 `rank_t50`의 0.08960이고, 0.09까지 차이는 0.00040이다. 로컬 합산 최고였던 rank_t65는 Public 최고가 아니며, dev −1이었던 rank_t50은 공동 최고다. 로컬 적중 차이로 Public 순위를 예측하지 않는다.
+
+`scripts/publish_models.py`는 최신 점수 기록의 SHA256을 기존 export 영수증과 대조하고, 두 최고 레시피를 `is_best_public=true`로 표시한다. 저장소 루트에서 `PYTHONPATH=.:scripts python scripts/publish_models.py best`로 두 레시피를 조회할 수 있다. 이 명령은 학습이나 파일 생성을 하지 않는다. 사용자 지시에 따라 추가 제출 CSV 생성은 중단했다.
 
 ### Saved-model Release 20261124
 
-[비공개 GitHub Release](https://github.com/myunhh/ssu-amazon-topk-rec/releases/tag/submission-models-20261124)에 최고점 `pc_tgt12_main.csv`와 위의 미제출 후보 다섯 개를 개별 CSV로 제공한다. 최고점의 Public은 0.08958이며 나머지 다섯 개의 Public은 미측정이다. GitHub 게시와 Kaggle 제출은 별개다.
+[비공개 GitHub Release](https://github.com/myunhh/ssu-amazon-topk-rec/releases/tag/submission-models-20261124)에 당시 최고점 `pc_tgt12_main.csv`와 결합 후보 다섯 개를 개별 CSV로 제공한다. 11월 25일 사용자 제출로 `cb_score_t80_main.csv`와 `cb_rank_t50_main.csv`가 Public 0.08960으로 공동 최고가 됐다. Release에 포함된 manifest와 검증 영수증은 11월 24일 게시 당시의 스냅샷이다. main의 manifest와 [최신 Public 기록](../runs/dse_rerank/public_scores_20261125.json)은 다섯 제출의 실제 점수를 반영한다.
 
 현재 main에는 위 여섯 CSV와 공통 재랭커 가중치 24개가 원래 경로로 직접 포함돼 있다. [README의 파일·모델 링크](../README.md)에서 접근한다. 대용량 candidate 가중치와 특징 파일은 Release에 유지한다. 기존 실패 실행 백업과 실험 기록은 사용자 선택에 따라 삭제하지 않았다.
 

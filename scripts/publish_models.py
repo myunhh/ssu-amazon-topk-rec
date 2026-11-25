@@ -1,4 +1,4 @@
-"""Persist and replay the six 2026-11-24 submissions; package verified GitHub Release assets."""
+"""Inspect current Public winners with `best`, or replay and package the six saved submissions."""
 from __future__ import annotations
 
 import argparse
@@ -29,14 +29,24 @@ CASE = C.ROOT / "cases/final"
 TAG = "submission-models-20261124"
 RELEASE = f"https://github.com/myunhh/ssu-amazon-topk-rec/releases/tag/{TAG}"
 FAMILIES = {"pointwise": ("", D.fit_mlp), "listwise": ("list_", L.fit_list_mlp)}
+PUBLIC_RESULTS = D.EXPORT / "public_scores_20261125.json"
 
 
 def submissions() -> list[dict]:
     exports = json.loads((B.OUT / "export.json").read_text())["exports"]
-    return [{"file": "runs/dse_rerank/pc_tgt12_main.csv", "csv_sha256": B.PARENTS["tgt12"],
-             "kaggle_public_score": .08958, "recipe": "tgt12"}] + [
-        {"file": row["file"], "csv_sha256": row["csv_sha256"], "kaggle_public_score": None,
+    observed = json.loads(PUBLIC_RESULTS.read_text())
+    scores = {row["file"]: row for row in [observed["reference"], *observed["scores"]]}
+    best_score = max(row["public_score"] for row in scores.values())
+    rows = [{"file": "runs/dse_rerank/pc_tgt12_main.csv", "csv_sha256": B.PARENTS["tgt12"],
+             "recipe": "tgt12"}] + [
+        {"file": row["file"], "csv_sha256": row["csv_sha256"],
          "recipe": f'{row["method"]}_t{row["tgt12_percent"]}', "cv": row["cv"]} for row in exports]
+    for row in rows:
+        result = scores[row["file"]]
+        if result["csv_sha256"] != row["csv_sha256"]:
+            raise ValueError(f"Public score refers to different CSV bytes: {row['file']}")
+        row.update(kaggle_public_score=result["public_score"], is_best_public=result["public_score"] == best_score)
+    return rows
 
 
 def checkpoint_rows():
@@ -245,7 +255,8 @@ def package(directory: Path, code_commit: str) -> None:
         "shared_rerankers": {"xgboost": 3, "catboost": 1, "pointwise_mlp": 10, "listwise_mlp": 10,
                              "group_weights": [.20, .20, .30, .30]},
         "candidate_weight_files": sum(path.suffix in {".pt", ".npz"} for path in candidate_files),
-        "submissions": submissions(), "assets": assets, "required_kaggle_data_sha256": protocol["data_sha256"],
+        "submissions": submissions(), "public_results_record": str(PUBLIC_RESULTS.relative_to(C.REPO)),
+        "assets": assets, "required_kaggle_data_sha256": protocol["data_sha256"],
         "evaluation": "two_local_splits; overlapping resplits, both used for selection, not independent confirmation",
         "replay": "scripts/publish_models.py replay (from frozen execution cwd; see docs/GPU_VERIFICATION.md)",
         "verification": {"mlp_predictions_equal": 20, "csv_hashes_equal": 6, "validators_ok": 6},
@@ -260,13 +271,15 @@ def package(directory: Path, code_commit: str) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("build", "replay", "in-train", "in-replay", "package"))
+    parser.add_argument("command", choices=("best", "build", "replay", "in-train", "in-replay", "package"))
     parser.add_argument("--family", choices=tuple(FAMILIES))
     parser.add_argument("--compare-training", action="store_true")
     parser.add_argument("--directory", type=Path, default=Path("/dev/shm") / TAG)
     parser.add_argument("--code-commit")
     args = parser.parse_args()
-    if args.command in {"build", "replay"}:
+    if args.command == "best":
+        print(json.dumps([row for row in submissions() if row["is_best_public"]], indent=2))
+    elif args.command in {"build", "replay"}:
         build(args.command)
     elif args.command == "in-train":
         if args.family is None:
