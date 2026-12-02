@@ -1,0 +1,8 @@
+{"state": "running", "case": "final", "stage": "worker-init", "args": [], "updated": 1796107211.0242937, "pid": 1194983}
+{"state": "running", "case": "final", "stage": "worker-frame", "args": ["--world", "test"], "updated": 1796107213.710481, "pid": 1194983}
+{"state": "running", "case": "final", "stage": "combined_winners.py", "args": ["in-final"], "updated": 1796107681.7139423, "pid": 1194983}
+{"state": "failed", "error": "CalledProcessError(1, ['/home/yhmin/miniconda3/bin/python', '-u', '/home/yhmin/ssu-amazon-topk-rec/scripts/combined_winners.py', 'in-final'])", "updated": 1796107931.5756998, "pid": 1194983}
+{"state": "running", "case": "final", "stage": "worker-init", "args": [], "updated": 1796108525.0155306, "pid": 1198688}
+{"state": "running", "case": "final", "stage": "worker-frame", "args": ["--world", "test"], "updated": 1796108527.6446087, "pid": 1198688}
+{"state": "running", "case": "final", "stage": "combined_winners.py", "args": ["in-final"], "updated": 1796108993.7302084, "pid": 1198688}
+{"state": "complete", "seconds": 737.42, "frame_match": {"test": false}, "updated": 1796109262.329701, "pid": 1198688}
