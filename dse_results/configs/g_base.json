@@ -1,7 +1,0 @@
-{
-  "name": "g_base",
-  "seed": 0,
-  "xgb": {
-    "device": "cuda"
-  }
-}

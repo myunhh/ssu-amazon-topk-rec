@@ -1,8 +1,0 @@
-{
-  "state": "failed",
-  "command": "export",
-  "case": "final",
-  "error": "CalledProcessError(1, ['/home/yhmin/anaconda3/bin/python', '-u', '/home/yhmin/ssu-amazon-topk-rec/scripts/calib_blend.py', 'in-export', '--case', 'final'])",
-  "updated": 1795506090.414469,
-  "pid": 1191298
-}

@@ -1,9 +1,0 @@
-{
-  "name": "mlp_i16_wd4",
-  "seed": 0,
-  "model": "mlp",
-  "mlp": {
-    "item_embedding": 16,
-    "item_decay": 0.0001
-  }
-}

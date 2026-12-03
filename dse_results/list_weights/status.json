@@ -1,7 +1,0 @@
-{
-  "state": "failed",
-  "command": "export",
-  "error": "CalledProcessError(1, ['/home/yhmin/anaconda3/bin/python', '-u', '/home/yhmin/ssu-amazon-topk-rec/scripts/list_weights.py', 'in-export', '--case', 'final'])",
-  "updated": 1795186471.2291677,
-  "pid": 4006777
-}

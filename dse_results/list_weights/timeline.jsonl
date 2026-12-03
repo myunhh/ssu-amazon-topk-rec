@@ -1,6 +1,0 @@
-{"state": "running", "case": "dev", "stage": "list_weights.py", "args": ["in-dev", "--case", "dev"], "updated": 1795185093.796993, "pid": 3982611}
-{"state": "done", "command": "dev", "case": "dev", "updated": 1795186462.1035895, "pid": 3982611}
-{"state": "running", "case": "holdout", "stage": "list_weights.py", "args": ["in-apply", "--case", "holdout"], "updated": 1795186467.5865247, "pid": 4006697}
-{"state": "done", "command": "apply", "case": "holdout", "updated": 1795186468.8456793, "pid": 4006697}
-{"state": "running", "case": "final", "stage": "list_weights.py", "args": ["in-export", "--case", "final"], "updated": 1795186470.0459557, "pid": 4006777}
-{"state": "failed", "command": "export", "error": "CalledProcessError(1, ['/home/yhmin/anaconda3/bin/python', '-u', '/home/yhmin/ssu-amazon-topk-rec/scripts/list_weights.py', 'in-export', '--case', 'final'])", "updated": 1795186471.2291677, "pid": 4006777}

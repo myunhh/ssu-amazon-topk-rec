@@ -1,8 +1,0 @@
-{
-  "name": "g_neg100",
-  "seed": 0,
-  "xgb": {
-    "device": "cuda"
-  },
-  "negative_rate": 1.0
-}

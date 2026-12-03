@@ -1,8 +1,0 @@
-{
-  "name": "g_d4",
-  "seed": 0,
-  "xgb": {
-    "device": "cuda",
-    "max_depth": 4
-  }
-}

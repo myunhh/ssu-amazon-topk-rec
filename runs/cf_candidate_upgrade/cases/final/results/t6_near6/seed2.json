@@ -1,0 +1,27 @@
+{
+  "sampling": [
+    {
+      "world": "s0",
+      "novel": false,
+      "rows": 2183095,
+      "positives": 29560,
+      "weighted_rows": 10797235.0
+    },
+    {
+      "world": "s1",
+      "novel": false,
+      "rows": 2182005,
+      "positives": 29401,
+      "weighted_rows": 10792421.0
+    },
+    {
+      "world": "s2",
+      "novel": false,
+      "rows": 2181548,
+      "positives": 29175,
+      "weighted_rows": 10791040.0
+    }
+  ],
+  "model_sha256": "fe5bd076461af80ed72441e4f537a1b3c8623e0fd2cfded4e160efd5608419f3",
+  "prediction_sha256": "c0bff89deb5333820a2a33731aec445744ed5651b408cf4146cb98bb779bddf0"
+}

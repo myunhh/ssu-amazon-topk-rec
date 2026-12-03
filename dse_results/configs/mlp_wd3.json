@@ -1,8 +1,0 @@
-{
-  "name": "mlp_wd3",
-  "seed": 0,
-  "model": "mlp",
-  "mlp": {
-    "weight_decay": 0.001
-  }
-}

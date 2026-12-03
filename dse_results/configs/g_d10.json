@@ -1,8 +1,0 @@
-{
-  "name": "g_d10",
-  "seed": 0,
-  "xgb": {
-    "device": "cuda",
-    "max_depth": 10
-  }
-}

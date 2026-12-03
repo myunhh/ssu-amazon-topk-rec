@@ -1,8 +1,0 @@
-{
-  "name": "mlp_i64",
-  "seed": 0,
-  "model": "mlp",
-  "mlp": {
-    "item_embedding": 64
-  }
-}

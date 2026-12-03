@@ -1,7 +1,0 @@
-{
-  "state": "failed",
-  "command": "export",
-  "error": "CalledProcessError(1, ['/home/yhmin/anaconda3/bin/python', '-u', '/home/yhmin/ssu-amazon-topk-rec/scripts/post_calib.py', 'in-export'])",
-  "updated": 1795399395.2927184,
-  "pid": 2158120
-}

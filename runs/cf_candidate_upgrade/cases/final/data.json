@@ -1,0 +1,13 @@
+{
+  "outer": "final",
+  "seed": null,
+  "observed_rows": 615942,
+  "train_sha256": "183de854f15b440ebbdf332dfa5c4b9a13812009fc637a043e09dc18f378d800",
+  "reviews": {
+    "file": "train_reviews.jsonl",
+    "rows": 615942,
+    "users": 36043,
+    "bytes": 195864005,
+    "sha256": "033c56b09376255539d801f7f9cb6eac59fa1e55d0f64cb4e1477d02caeb1611"
+  }
+}

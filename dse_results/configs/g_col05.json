@@ -1,8 +1,0 @@
-{
-  "name": "g_col05",
-  "seed": 0,
-  "xgb": {
-    "device": "cuda",
-    "colsample_bytree": 0.5
-  }
-}

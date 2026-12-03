@@ -1,0 +1,24 @@
+{
+  "model_sha256": "85d754dc139fd9c1467fb7ce5b2abaefae6599a6a73ab088d50159e5885ecd63",
+  "sampling": [
+    {
+      "world": "s0",
+      "rows": 2181325,
+      "positives": 29560,
+      "weighted_rows": 10788385.0
+    },
+    {
+      "world": "s1",
+      "rows": 2182092,
+      "positives": 29401,
+      "weighted_rows": 10792856.0
+    },
+    {
+      "world": "s2",
+      "rows": 2179994,
+      "positives": 29175,
+      "weighted_rows": 10783270.0
+    }
+  ],
+  "prediction_sha256": "c464bd83abb709ea09d1e6b4894138e0f105ebd6583864db29570c3b391f9948"
+}

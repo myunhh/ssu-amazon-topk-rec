@@ -1,8 +1,0 @@
-{
-  "name": "g_r3000",
-  "seed": 0,
-  "xgb": {
-    "device": "cuda"
-  },
-  "rounds": 3000
-}
